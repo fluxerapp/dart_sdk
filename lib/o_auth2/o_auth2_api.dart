@@ -69,9 +69,9 @@ abstract class OAuth2Api {
   /// Revokes user authorization for a third-party application. Immediately invalidates all tokens issued to that application. User regains control of delegated access.
   ///
   /// [applicationId] - The ID of the application.
-  @DELETE('/oauth2/@me/authorizations/{applicationId}')
+  @DELETE('/oauth2/@me/authorizations/{application_id}')
   Future<void> deleteUserOauth2Authorization({
-    @Path('applicationId') required SnowflakeType applicationId,
+    @Path('application_id') required SnowflakeType applicationId,
   });
 
   /// Create OAuth2 application.

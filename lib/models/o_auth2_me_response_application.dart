@@ -5,7 +5,6 @@
 import 'package:json_annotation/json_annotation.dart';
 
 import 'snowflake_string_type.dart';
-import 'application_flags.dart';
 
 part 'o_auth2_me_response_application.g.dart';
 
@@ -18,7 +17,6 @@ class OAuth2MeResponseApplication {
     required this.description,
     required this.botPublic,
     required this.botRequireCodeGrant,
-    required this.flags,
   });
 
   factory OAuth2MeResponseApplication.fromJson(Map<String, Object?> json) =>
@@ -47,8 +45,6 @@ class OAuth2MeResponseApplication {
   /// Whether the bot requires OAuth2 code grant
   @JsonKey(name: 'bot_require_code_grant', defaultValue: false)
   final bool botRequireCodeGrant;
-  @JsonKey(defaultValue: 0)
-  final ApplicationFlags flags;
 
   Map<String, Object?> toJson() => _$OAuth2MeResponseApplicationToJson(this);
 }

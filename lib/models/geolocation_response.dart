@@ -42,7 +42,7 @@ class GeolocationResponse {
   @JsonKey(defaultValue: <GeoEntry>[])
   final List<GeoEntry> ageRestrictedGeos;
 
-  /// Locations where age restricted content is unavailable
+  /// Locations where mature content is unavailable
   @JsonKey(defaultValue: <GeoEntry>[])
   final List<GeoEntry> ageBlockedGeos;
 

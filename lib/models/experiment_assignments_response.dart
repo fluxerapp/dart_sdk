@@ -21,6 +21,8 @@ class ExperimentAssignmentsResponse {
 
   @JsonKey(name: 'poll_interval_seconds', defaultValue: 0)
   final int pollIntervalSeconds;
+
+  /// Most that each app shifts a check earlier or later, as a percentage of the poll interval
   @JsonKey(name: 'poll_jitter_percent', defaultValue: 0)
   final int pollJitterPercent;
   @JsonKey(defaultValue: _$missingExperimentAssignmentsResponseAssignments)

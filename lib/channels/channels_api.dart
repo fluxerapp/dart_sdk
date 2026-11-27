@@ -65,6 +65,7 @@ import '../models/thread_post_data_response.dart';
 import '../models/thread_search_result.dart';
 import '../models/thread_search_sort_by_schema.dart';
 import '../models/thread_search_sort_order_schema.dart';
+import '../models/typing_cooldown_response.dart';
 
 part 'channels_api.g.dart';
 
@@ -1013,7 +1014,7 @@ abstract class ChannelsApi {
   ///
   /// [channelId] - The ID of the channel.
   @POST('/channels/{channel_id}/typing')
-  Future<void> indicateTyping({
+  Future<TypingCooldownResponse?> indicateTyping({
     @Path('channel_id') required SnowflakeType channelId,
   });
 

@@ -16,8 +16,11 @@ class VoiceP2pAssignmentResponse {
   factory VoiceP2pAssignmentResponse.fromJson(Map<String, Object?> json) =>
       _$VoiceP2pAssignmentResponseFromJson(json);
 
+  /// Whether this account can start peer-to-peer calls
   @JsonKey(defaultValue: false)
   final bool enabled;
+
+  /// Most people in one peer-to-peer call
   @JsonKey(name: 'max_participants', defaultValue: 0)
   final int maxParticipants;
 

@@ -17,12 +17,10 @@ class OperatorPassStateResponse {
   const OperatorPassStateResponse({
     required this.phase,
     required this.now,
-    required this.priceRisesAt,
     required this.currency,
     required this.priceMinor,
     required this.maxQuantity,
     required this.withdrawalRule,
-    required this.standardPriceMinor,
     required this.quote,
     required this.holder,
     required this.purchaseBlockedReason,
@@ -37,14 +35,10 @@ class OperatorPassStateResponse {
   /// The server time the state was computed at
   @JsonKey(defaultValue: _$missingDateTime)
   final DateTime now;
-
-  /// When the early bird price ends, null while no sale date is set
-  @JsonKey(includeIfNull: true, name: 'price_rises_at')
-  final DateTime? priceRisesAt;
   @JsonKey(defaultValue: OperatorPassCurrencySchema.$unknown)
   final OperatorPassCurrencySchema currency;
 
-  /// Current price of one pass in minor units
+  /// Price of one pass in minor units
   @JsonKey(name: 'price_minor', defaultValue: 0)
   final int priceMinor;
 
@@ -55,10 +49,6 @@ class OperatorPassStateResponse {
   /// A country rule that keeps the right of withdrawal after delivery, null when the right ends once the certificate is delivered
   @JsonKey(includeIfNull: true, name: 'withdrawal_rule')
   final OperatorPassWithdrawalRuleResponse? withdrawalRule;
-
-  /// Price of one pass after the early bird phase in minor units, null when no standard price is set
-  @JsonKey(includeIfNull: true, name: 'standard_price_minor')
-  final int? standardPriceMinor;
 
   /// Signed price quote to send back with checkout
   @JsonKey(defaultValue: '')

@@ -14,6 +14,7 @@ class DomainMigrationAssignmentResponse {
     Map<String, Object?> json,
   ) => _$DomainMigrationAssignmentResponseFromJson(json);
 
+  /// Whether this account moves to the new domain
   @JsonKey(defaultValue: false)
   final bool enabled;
 

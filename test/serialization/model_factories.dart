@@ -844,6 +844,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'ThrottledError': ThrottledError.fromJson,
   'ThrottledErrorErrors': ThrottledErrorErrors.fromJson,
   'TicketResponse': TicketResponse.fromJson,
+  'TypingCooldownResponse': TypingCooldownResponse.fromJson,
   'UnfurlRequest': UnfurlRequest.fromJson,
   'UnregisterMobileDeviceRequest': UnregisterMobileDeviceRequest.fromJson,
   'UpdateConnectionRequest': UpdateConnectionRequest.fromJson,

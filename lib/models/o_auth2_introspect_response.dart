@@ -15,7 +15,6 @@ class OAuth2IntrospectResponse {
     required this.active,
     this.scope,
     this.clientId,
-    this.username,
     this.tokenType,
     this.exp,
     this.iat,
@@ -36,10 +35,6 @@ class OAuth2IntrospectResponse {
   /// The client identifier for the token
   @JsonKey(includeIfNull: false, name: 'client_id')
   final SnowflakeStringType? clientId;
-
-  /// The username of the token owner
-  @JsonKey(includeIfNull: false)
-  final String? username;
 
   /// The type of token
   @JsonKey(includeIfNull: false, name: 'token_type')

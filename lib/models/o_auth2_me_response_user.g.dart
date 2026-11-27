@@ -13,6 +13,7 @@ OAuth2MeResponseUser _$OAuth2MeResponseUserFromJson(
   json,
   ($checkedConvert) {
     final val = OAuth2MeResponseUser(
+      sub: $checkedConvert('sub', (v) => v as SnowflakeStringType? ?? ''),
       id: $checkedConvert('id', (v) => v as SnowflakeStringType? ?? ''),
       username: $checkedConvert('username', (v) => v as String? ?? ''),
       discriminator: $checkedConvert(
@@ -22,9 +23,9 @@ OAuth2MeResponseUser _$OAuth2MeResponseUserFromJson(
       globalName: $checkedConvert('global_name', (v) => v as String?),
       avatar: $checkedConvert('avatar', (v) => v as String?),
       avatarColor: $checkedConvert('avatar_color', (v) => (v as num?)?.toInt()),
+      bot: $checkedConvert('bot', (v) => v as bool? ?? false),
+      system: $checkedConvert('system', (v) => v as bool? ?? false),
       flags: $checkedConvert('flags', (v) => (v as num?)?.toInt() ?? 0),
-      bot: $checkedConvert('bot', (v) => v as bool?),
-      system: $checkedConvert('system', (v) => v as bool?),
       email: $checkedConvert('email', (v) => v as String?),
       verified: $checkedConvert('verified', (v) => v as bool?),
     );
@@ -39,14 +40,15 @@ OAuth2MeResponseUser _$OAuth2MeResponseUserFromJson(
 Map<String, dynamic> _$OAuth2MeResponseUserToJson(
   OAuth2MeResponseUser instance,
 ) => <String, dynamic>{
+  'sub': instance.sub,
   'id': instance.id,
   'username': instance.username,
   'discriminator': instance.discriminator,
   'global_name': instance.globalName,
   'avatar': instance.avatar,
   'avatar_color': instance.avatarColor,
-  'bot': ?instance.bot,
-  'system': ?instance.system,
+  'bot': instance.bot,
+  'system': instance.system,
   'flags': instance.flags,
   'email': ?instance.email,
   'verified': ?instance.verified,

@@ -23,10 +23,6 @@ OperatorPassStateResponse _$OperatorPassStateResponseFromJson(
         'now',
         (v) => v == null ? _$missingDateTime() : DateTime.parse(v as String),
       ),
-      priceRisesAt: $checkedConvert(
-        'price_rises_at',
-        (v) => v == null ? null : DateTime.parse(v as String),
-      ),
       currency: $checkedConvert(
         'currency',
         (v) => v == null
@@ -49,10 +45,6 @@ OperatorPassStateResponse _$OperatorPassStateResponseFromJson(
                 v as Map<String, dynamic>,
               ),
       ),
-      standardPriceMinor: $checkedConvert(
-        'standard_price_minor',
-        (v) => (v as num?)?.toInt(),
-      ),
       quote: $checkedConvert('quote', (v) => v as String? ?? ''),
       holder: $checkedConvert(
         'holder',
@@ -70,11 +62,9 @@ OperatorPassStateResponse _$OperatorPassStateResponseFromJson(
     return val;
   },
   fieldKeyMap: const {
-    'priceRisesAt': 'price_rises_at',
     'priceMinor': 'price_minor',
     'maxQuantity': 'max_quantity',
     'withdrawalRule': 'withdrawal_rule',
-    'standardPriceMinor': 'standard_price_minor',
     'purchaseBlockedReason': 'purchase_blocked_reason',
   },
 );
@@ -84,12 +74,10 @@ Map<String, dynamic> _$OperatorPassStateResponseToJson(
 ) => <String, dynamic>{
   'phase': instance.phase,
   'now': instance.now.toIso8601String(),
-  'price_rises_at': instance.priceRisesAt?.toIso8601String(),
   'currency': instance.currency,
   'price_minor': instance.priceMinor,
   'max_quantity': instance.maxQuantity,
   'withdrawal_rule': instance.withdrawalRule,
-  'standard_price_minor': instance.standardPriceMinor,
   'quote': instance.quote,
   'holder': instance.holder,
   'purchase_blocked_reason': instance.purchaseBlockedReason,

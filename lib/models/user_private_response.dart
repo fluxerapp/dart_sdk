@@ -312,7 +312,7 @@ class UserPrivateResponse {
   final UserPrivateResponsePendingBulkMessageDeletion?
   pendingBulkMessageDeletion;
 
-  /// Whether mature content is unlocked for the account in regions where a date of birth typed in is not enough for mature content. It is true when the iOS or Android app sent an age range of 18 or over, when staff set it, or when the account already had mature content unlocked before. Never true from an age range on a self-hosted instance
+  /// Whether mature content is unlocked for the account in regions where a date of birth typed in is not enough for mature content. It is true when the account unlocked mature content in the iOS or Android app, when staff set it, or when the account already had mature content unlocked before. The app unlock never applies on a self-hosted instance
   @JsonKey(includeIfNull: false, name: 'mature_content_unlocked')
   final bool? matureContentUnlocked;
 
@@ -344,7 +344,7 @@ class UserPrivateResponse {
   @JsonKey(includeIfNull: false, name: 'date_of_birth_required')
   final bool? dateOfBirthRequired;
 
-  /// Whether Fluxer keeps an age range for the account that the iOS or Android app sent from the Apple or Google account. The range itself is not included
+  /// Whether the account unlocked mature content in the iOS or Android app, where the Apple or Google account confirmed that the person is an adult. What the account shared is not included
   @JsonKey(includeIfNull: false, name: 'has_age_range')
   final bool? hasAgeRange;
 

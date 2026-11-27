@@ -141,9 +141,9 @@ abstract class UsersApi {
   /// [harvestId] - The ID of the harvest request.
   ///
   /// [token] - The signed download token from the harvest download URL.
-  @GET('/harvest-downloads/{harvestId}')
+  @GET('/harvest-downloads/{harvest_id}')
   Future<HarvestArchiveResponse> downloadDataHarvestArchive({
-    @Path('harvestId') required SnowflakeType harvestId,
+    @Path('harvest_id') required SnowflakeType harvestId,
     @Query('token') required String token,
   });
 
@@ -546,9 +546,9 @@ abstract class UsersApi {
   /// Retrieves detailed status information for a specific data harvest. Shows progress, completion status, and other metadata about the harvest request.
   ///
   /// [harvestId] - The ID of the harvest request.
-  @GET('/users/@me/harvest/{harvestId}')
+  @GET('/users/@me/harvest/{harvest_id}')
   Future<HarvestStatusResponseSchema> getDataHarvestStatus({
-    @Path('harvestId') required SnowflakeType harvestId,
+    @Path('harvest_id') required SnowflakeType harvestId,
   });
 
   /// Get data harvest download URL.
@@ -556,9 +556,9 @@ abstract class UsersApi {
   /// Retrieves the download URL for a completed data harvest. The URL is temporary and expires after a set time. Can only be accessed for completed harvests.
   ///
   /// [harvestId] - The ID of the harvest request.
-  @GET('/users/@me/harvest/{harvestId}/download')
+  @GET('/users/@me/harvest/{harvest_id}/download')
   Future<HarvestDownloadUrlResponse> getDataHarvestDownloadUrl({
-    @Path('harvestId') required SnowflakeType harvestId,
+    @Path('harvest_id') required SnowflakeType harvestId,
   });
 
   /// List mentions for current user.

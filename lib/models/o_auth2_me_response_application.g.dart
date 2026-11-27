@@ -22,7 +22,6 @@ OAuth2MeResponseApplication _$OAuth2MeResponseApplicationFromJson(
         'bot_require_code_grant',
         (v) => v as bool? ?? false,
       ),
-      flags: $checkedConvert('flags', (v) => (v as num?)?.toInt() ?? 0),
     );
     return val;
   },
@@ -41,5 +40,4 @@ Map<String, dynamic> _$OAuth2MeResponseApplicationToJson(
   'description': instance.description,
   'bot_public': instance.botPublic,
   'bot_require_code_grant': instance.botRequireCodeGrant,
-  'flags': instance.flags,
 };

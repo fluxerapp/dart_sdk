@@ -28,6 +28,15 @@ InstanceSetupSchema _$InstanceSetupSchemaFromJson(Map<String, dynamic> json) =>
             'setup_token_required',
             (v) => v as bool?,
           ),
+          installMethod: $checkedConvert(
+            'install_method',
+            (v) => v == null
+                ? null
+                : InstanceSetupSchemaInstallMethodInstallMethod.fromJson(
+                    v as String,
+                  ),
+          ),
+          setupCommand: $checkedConvert('setup_command', (v) => v as String?),
         );
         return val;
       },
@@ -36,6 +45,8 @@ InstanceSetupSchema _$InstanceSetupSchemaFromJson(Map<String, dynamic> json) =>
         'accountIdentityLocked': 'account_identity_locked',
         'accountIdentityLockReason': 'account_identity_lock_reason',
         'setupTokenRequired': 'setup_token_required',
+        'installMethod': 'install_method',
+        'setupCommand': 'setup_command',
       },
     );
 
@@ -47,4 +58,6 @@ Map<String, dynamic> _$InstanceSetupSchemaToJson(
   'account_identity_locked': ?instance.accountIdentityLocked,
   'account_identity_lock_reason': ?instance.accountIdentityLockReason,
   'setup_token_required': ?instance.setupTokenRequired,
+  'install_method': ?instance.installMethod,
+  'setup_command': ?instance.setupCommand,
 };

@@ -5,6 +5,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
 import 'account_identity_lock_reason_schema.dart';
+import 'instance_setup_schema_install_method_install_method.dart';
 
 part 'instance_setup_schema.g.dart';
 
@@ -17,6 +18,8 @@ class InstanceSetupSchema {
     this.accountIdentityLocked,
     this.accountIdentityLockReason,
     this.setupTokenRequired,
+    this.installMethod,
+    this.setupCommand,
   });
 
   factory InstanceSetupSchema.fromJson(Map<String, Object?> json) =>
@@ -41,6 +44,14 @@ class InstanceSetupSchema {
   /// Present only while a self-hosted instance is unconfigured. True when registration needs the setup token
   @JsonKey(includeIfNull: false, name: 'setup_token_required')
   final bool? setupTokenRequired;
+
+  /// Present only while a self-hosted instance is unconfigured. How Fluxer was installed, or null when it is unknown
+  @JsonKey(includeIfNull: false, name: 'install_method')
+  final InstanceSetupSchemaInstallMethodInstallMethod? installMethod;
+
+  /// Present only while a self-hosted instance is unconfigured. The terminal command that prints the setup token on this install, or null when it is unknown
+  @JsonKey(includeIfNull: false, name: 'setup_command')
+  final String? setupCommand;
 
   Map<String, Object?> toJson() => _$InstanceSetupSchemaToJson(this);
 }
