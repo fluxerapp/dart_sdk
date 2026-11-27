@@ -80,7 +80,7 @@ echo "Fetched $(wc -c < openapi.json) bytes"
 end_group
 
 start_group "Generating SDK"
-find lib/ -mindepth 1 -maxdepth 1 ! -name '.*' ! -name 'gateway_client' ! -name 'gateway.dart' -exec rm -rf {} + 2>/dev/null || true
+find lib/ -mindepth 1 -maxdepth 1 ! -name '.*' ! -name 'gateway_client' ! -name 'gateway.dart' ! -name 'rest_client' ! -name 'rest.dart' -exec rm -rf {} + 2>/dev/null || true
 dart pub get
 dart run openapi_sdk_gen --file openapi_generator.yaml
 end_group
