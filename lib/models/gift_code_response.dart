@@ -4,6 +4,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'gift_claim_rules_response.dart';
 import 'gift_code_duration_type_schema.dart';
 import 'user_partial_response.dart';
 
@@ -16,13 +17,15 @@ class GiftCodeResponse {
     required this.durationType,
     required this.durationQuantity,
     required this.redeemed,
+    required this.rules,
+    required this.expired,
     this.createdBy,
   });
 
   factory GiftCodeResponse.fromJson(Map<String, Object?> json) =>
       _$GiftCodeResponseFromJson(json);
 
-  /// The unique gift code string
+  /// The code from the gift link
   @JsonKey(defaultValue: '')
   final String code;
 
@@ -45,5 +48,16 @@ class GiftCodeResponse {
   @JsonKey(includeIfNull: false, name: 'created_by')
   final UserPartialResponse? createdBy;
 
+  /// Who can claim the gift
+  @JsonKey(defaultValue: _$missingGiftClaimRulesResponse)
+  final GiftClaimRulesResponse rules;
+
+  /// Whether the gift link has expired
+  @JsonKey(defaultValue: false)
+  final bool expired;
+
   Map<String, Object?> toJson() => _$GiftCodeResponseToJson(this);
 }
+
+GiftClaimRulesResponse _$missingGiftClaimRulesResponse() =>
+    GiftClaimRulesResponse.fromJson(const <String, dynamic>{});

@@ -12,6 +12,8 @@ enum StoreSlot {
   yearly('yearly'),
   @JsonValue('gift_1_month')
   gift1Month('gift_1_month'),
+  @JsonValue('gift_6_month')
+  gift6Month('gift_6_month'),
   @JsonValue('gift_1_year')
   gift1Year('gift_1_year'),
 

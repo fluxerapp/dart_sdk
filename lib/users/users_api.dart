@@ -18,6 +18,7 @@ import '../models/channel_list_response.dart';
 import '../models/channel_response.dart';
 import '../models/claim_account_request.dart';
 import '../models/claim_account_response.dart';
+import '../models/create_gift_link_request.dart';
 import '../models/create_private_channel_request.dart';
 import '../models/date_of_birth_update_request.dart';
 import '../models/date_of_birth_update_response.dart';
@@ -46,6 +47,7 @@ import '../models/entrance_sound_upload_request.dart';
 import '../models/friend_request_by_tag_request.dart';
 import '../models/friend_request_create_request.dart';
 import '../models/gift_code_metadata_list_response.dart';
+import '../models/gift_code_metadata_response.dart';
 import '../models/guild_response.dart';
 import '../models/guild_visit_list_response.dart';
 import '../models/harvest_archive_response.dart';
@@ -102,6 +104,7 @@ import '../models/sudo_email_code_response.dart';
 import '../models/sudo_mfa_methods_response.dart';
 import '../models/sudo_verification_schema.dart';
 import '../models/unregister_mobile_device_request.dart';
+import '../models/update_gift_claim_rules_request.dart';
 import '../models/user_account_delete_request.dart';
 import '../models/user_account_delete_response.dart';
 import '../models/user_guild_settings_response.dart';
@@ -466,9 +469,49 @@ abstract class UsersApi {
 
   /// List user gifts.
   ///
-  /// Lists all gift codes created by the authenticated user.
+  /// Lists all gift codes created by the authenticated user. Send gift_links in the X-Fluxer-Capabilities header to get each gift as it is. Without it, every unredeemed gift that has no working link gets a link that never expires and keeps its claim rules, and code holds the link code instead of the gift ID, so a client made before gift links shares a link that works.
+  ///
+  /// [xFluxerCapabilities] - Comma-separated client capabilities. A client that lists gift_links gets each gift as it is. Without it, every unredeemed gift with no working link gets one, and code holds the link code, so the client shares a link that works.
   @GET('/users/@me/gifts')
-  Future<GiftCodeMetadataListResponse> listUserGifts();
+  Future<GiftCodeMetadataListResponse> listUserGifts({
+    @Header('x-fluxer-capabilities') String? xFluxerCapabilities,
+  });
+
+  /// Update gift claim rules.
+  ///
+  /// Sets who can claim one of your unredeemed gifts. A gift can be for one user (recipient_user_id) or for members of one community you are in (guild_id), and non_premium_only refuses people who already have premium. Fields left out keep their value and null clears them. Setting a user clears the community and setting a community clears the user. The rules apply to anyone but you, and you can change them until the gift is redeemed.
+  ///
+  /// [code] - The gift code.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @PATCH('/users/@me/gifts/{code}')
+  Future<GiftCodeMetadataResponse> updateUserGiftClaimRules({
+    @Path('code') required String code,
+    @Body() UpdateGiftClaimRulesRequest? body,
+  });
+
+  /// Create gift link.
+  ///
+  /// Creates a new link for one of your unredeemed gifts and stops the previous one. After this the gift code itself works only for you, and other people claim the gift through share_code. expires_in sets when the link stops working, and the gift then waits in your inventory again.
+  ///
+  /// [code] - The gift code.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @POST('/users/@me/gifts/{code}/link')
+  Future<GiftCodeMetadataResponse> createUserGiftLink({
+    @Path('code') required String code,
+    @Body() CreateGiftLinkRequest? body,
+  });
+
+  /// Stop gift link.
+  ///
+  /// Stops the link of one of your unredeemed gifts. The gift waits in your inventory with no working link until you create a new one, and its claim rules stay as they are.
+  ///
+  /// [code] - The gift code.
+  @DELETE('/users/@me/gifts/{code}/link')
+  Future<GiftCodeMetadataResponse> deleteUserGiftLink({
+    @Path('code') required String code,
+  });
 
   /// List guild visits.
   ///

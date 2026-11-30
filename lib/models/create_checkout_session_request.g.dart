@@ -38,6 +38,8 @@ CreateCheckoutSessionRequest _$CreateCheckoutSessionRequestFromJson(
         'distribution_token',
         (v) => v as DistributionTokenParam?,
       ),
+      quantity: $checkedConvert('quantity', (v) => (v as num?)?.toInt()),
+      giftLinks: $checkedConvert('gift_links', (v) => v as bool?),
     );
     return val;
   },
@@ -49,6 +51,7 @@ CreateCheckoutSessionRequest _$CreateCheckoutSessionRequestFromJson(
     'paymentMethod': 'payment_method',
     'isBusiness': 'is_business',
     'distributionToken': 'distribution_token',
+    'giftLinks': 'gift_links',
   },
 );
 
@@ -64,4 +67,6 @@ Map<String, dynamic> _$CreateCheckoutSessionRequestToJson(
   'cnpj': ?instance.cnpj,
   'distribution': ?instance.distribution,
   'distribution_token': ?instance.distributionToken,
+  'quantity': ?instance.quantity,
+  'gift_links': ?instance.giftLinks,
 };

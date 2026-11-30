@@ -23,6 +23,8 @@ class CreateCheckoutSessionRequest {
     this.cnpj,
     this.distribution,
     this.distributionToken,
+    this.quantity,
+    this.giftLinks,
   });
 
   factory CreateCheckoutSessionRequest.fromJson(Map<String, Object?> json) =>
@@ -57,6 +59,14 @@ class CreateCheckoutSessionRequest {
   final DistributionQueryParam? distribution;
   @JsonKey(includeIfNull: false, name: 'distribution_token')
   final DistributionTokenParam? distributionToken;
+
+  /// How many gifts of the chosen length to buy, from 1 to 20. Only gift checkouts accept it, and the instance billing config can set a lower limit.
+  @JsonKey(includeIfNull: false)
+  final int? quantity;
+
+  /// Whether the client can send gifts through gift links. When true, the gifts start held and only their owner can redeem their own codes. When false or omitted, they get codes anyone can redeem. Only gift checkouts use it.
+  @JsonKey(includeIfNull: false, name: 'gift_links')
+  final bool? giftLinks;
 
   Map<String, Object?> toJson() => _$CreateCheckoutSessionRequestToJson(this);
 }

@@ -19,6 +19,7 @@ ClaimGooglePlayPurchaseRequest _$ClaimGooglePlayPurchaseRequestFromJson(
       ),
       productId: $checkedConvert('product_id', (v) => v as String? ?? ''),
       packageName: $checkedConvert('package_name', (v) => v as String?),
+      giftLinks: $checkedConvert('gift_links', (v) => v as bool?),
     );
     return val;
   },
@@ -26,6 +27,7 @@ ClaimGooglePlayPurchaseRequest _$ClaimGooglePlayPurchaseRequestFromJson(
     'purchaseToken': 'purchase_token',
     'productId': 'product_id',
     'packageName': 'package_name',
+    'giftLinks': 'gift_links',
   },
 );
 
@@ -35,4 +37,5 @@ Map<String, dynamic> _$ClaimGooglePlayPurchaseRequestToJson(
   'purchase_token': instance.purchaseToken,
   'product_id': instance.productId,
   'package_name': ?instance.packageName,
+  'gift_links': ?instance.giftLinks,
 };

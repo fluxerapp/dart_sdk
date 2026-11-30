@@ -24,6 +24,13 @@ GiftCodeResponse _$GiftCodeResponseFromJson(Map<String, dynamic> json) =>
             (v) => (v as num?)?.toInt() ?? 0,
           ),
           redeemed: $checkedConvert('redeemed', (v) => v as bool? ?? false),
+          rules: $checkedConvert(
+            'rules',
+            (v) => v == null
+                ? _$missingGiftClaimRulesResponse()
+                : GiftClaimRulesResponse.fromJson(v as Map<String, dynamic>),
+          ),
+          expired: $checkedConvert('expired', (v) => v as bool? ?? false),
           createdBy: $checkedConvert(
             'created_by',
             (v) => v == null
@@ -47,4 +54,6 @@ Map<String, dynamic> _$GiftCodeResponseToJson(GiftCodeResponse instance) =>
       'duration_quantity': instance.durationQuantity,
       'redeemed': instance.redeemed,
       'created_by': ?instance.createdBy,
+      'rules': instance.rules,
+      'expired': instance.expired,
     };

@@ -30,9 +30,26 @@ GiftCodeMetadataResponse _$GiftCodeMetadataResponseFromJson(
             ? _$missingUserPartialResponse()
             : UserPartialResponse.fromJson(v as Map<String, dynamic>),
       ),
+      rules: $checkedConvert(
+        'rules',
+        (v) => v == null
+            ? _$missingGiftClaimRulesResponse()
+            : GiftClaimRulesResponse.fromJson(v as Map<String, dynamic>),
+      ),
       createdAt: $checkedConvert(
         'created_at',
         (v) => v == null ? _$missingDateTime() : DateTime.parse(v as String),
+      ),
+      state: $checkedConvert(
+        'state',
+        (v) => v == null
+            ? GiftShareStateSchema.$unknown
+            : GiftShareStateSchema.fromJson(v as String),
+      ),
+      shareCode: $checkedConvert('share_code', (v) => v as String?),
+      linkExpiresAt: $checkedConvert(
+        'link_expires_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
       ),
       redeemedAt: $checkedConvert(
         'redeemed_at',
@@ -52,6 +69,8 @@ GiftCodeMetadataResponse _$GiftCodeMetadataResponseFromJson(
     'durationQuantity': 'duration_quantity',
     'createdBy': 'created_by',
     'createdAt': 'created_at',
+    'shareCode': 'share_code',
+    'linkExpiresAt': 'link_expires_at',
     'redeemedAt': 'redeemed_at',
     'redeemedBy': 'redeemed_by',
   },
@@ -64,7 +83,11 @@ Map<String, dynamic> _$GiftCodeMetadataResponseToJson(
   'duration_type': instance.durationType,
   'duration_quantity': instance.durationQuantity,
   'created_by': instance.createdBy,
+  'rules': instance.rules,
   'created_at': instance.createdAt.toIso8601String(),
   'redeemed_at': ?instance.redeemedAt?.toIso8601String(),
   'redeemed_by': ?instance.redeemedBy,
+  'state': instance.state,
+  'share_code': instance.shareCode,
+  'link_expires_at': instance.linkExpiresAt?.toIso8601String(),
 };

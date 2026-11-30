@@ -261,6 +261,14 @@ enum ApiErrorCode {
   gone('GONE'),
   @JsonValue('GIFT_CODE_ALREADY_REDEEMED')
   giftCodeAlreadyRedeemed('GIFT_CODE_ALREADY_REDEEMED'),
+  @JsonValue('GIFT_CODE_COMMUNITY_MEMBERS_ONLY')
+  giftCodeCommunityMembersOnly('GIFT_CODE_COMMUNITY_MEMBERS_ONLY'),
+  @JsonValue('GIFT_CODE_NON_PREMIUM_ONLY')
+  giftCodeNonPremiumOnly('GIFT_CODE_NON_PREMIUM_ONLY'),
+  @JsonValue('GIFT_CODE_RECIPIENT_ONLY')
+  giftCodeRecipientOnly('GIFT_CODE_RECIPIENT_ONLY'),
+  @JsonValue('GIFT_LINK_EXPIRED')
+  giftLinkExpired('GIFT_LINK_EXPIRED'),
   @JsonValue('GUILD_TEMPLATE_INVALID')
   guildTemplateInvalid('GUILD_TEMPLATE_INVALID'),
   @JsonValue('GUILD_VERIFICATION_REQUIRED')

@@ -161,6 +161,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'CreateFavoriteMemeBodySchema': CreateFavoriteMemeBodySchema.fromJson,
   'CreateFavoriteMemeFromUrlBodySchema':
       CreateFavoriteMemeFromUrlBodySchema.fromJson,
+  'CreateGiftLinkRequest': CreateGiftLinkRequest.fromJson,
   'CreatePrivateChannelRequest': CreatePrivateChannelRequest.fromJson,
   'CrosspostSourceGuildResponse': CrosspostSourceGuildResponse.fromJson,
   'CrosspostSourceResponse': CrosspostSourceResponse.fromJson,
@@ -277,6 +278,8 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'GifMediaFormatInput': GifMediaFormatInput.fromJson,
   'GifRegisterShareRequest': GifRegisterShareRequest.fromJson,
   'GifResponse': GifResponse.fromJson,
+  'GiftClaimGuildResponse': GiftClaimGuildResponse.fromJson,
+  'GiftClaimRulesResponse': GiftClaimRulesResponse.fromJson,
   'GiftCodeMetadataResponse': GiftCodeMetadataResponse.fromJson,
   'GiftCodeResponse': GiftCodeResponse.fromJson,
   'GitHubWebhook': GitHubWebhook.fromJson,
@@ -849,6 +852,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'UnregisterMobileDeviceRequest': UnregisterMobileDeviceRequest.fromJson,
   'UpdateConnectionRequest': UpdateConnectionRequest.fromJson,
   'UpdateFavoriteMemeBodySchema': UpdateFavoriteMemeBodySchema.fromJson,
+  'UpdateGiftClaimRulesRequest': UpdateGiftClaimRulesRequest.fromJson,
   'UpdatePremiumPerksDisabledRequest':
       UpdatePremiumPerksDisabledRequest.fromJson,
   'UpdateVoiceNodeRequest': UpdateVoiceNodeRequest.fromJson,

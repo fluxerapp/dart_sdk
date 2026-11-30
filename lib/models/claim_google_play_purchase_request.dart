@@ -12,6 +12,7 @@ class ClaimGooglePlayPurchaseRequest {
     required this.purchaseToken,
     required this.productId,
     this.packageName,
+    this.giftLinks,
   });
 
   factory ClaimGooglePlayPurchaseRequest.fromJson(Map<String, Object?> json) =>
@@ -28,6 +29,10 @@ class ClaimGooglePlayPurchaseRequest {
   /// Package name of the app that made the purchase. Must be one of the accepted package names
   @JsonKey(includeIfNull: false, name: 'package_name')
   final String? packageName;
+
+  /// Whether the client can send gifts through gift links. When true, a gift this claim creates starts held. When false or omitted, it gets a code anyone can redeem.
+  @JsonKey(includeIfNull: false, name: 'gift_links')
+  final bool? giftLinks;
 
   Map<String, Object?> toJson() => _$ClaimGooglePlayPurchaseRequestToJson(this);
 }
