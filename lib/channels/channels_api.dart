@@ -108,7 +108,7 @@ abstract class ChannelsApi {
 
   /// Delete a channel.
   ///
-  /// Permanently removes a channel and all its content. Only server administrators or the channel owner can delete channels. When `delete_messages` is set on a group DM, the caller's authored messages in the group are deleted before leaving and sudo mode verification is required.
+  /// Permanently removes a channel and all its content. Only server administrators or the channel owner can delete channels. When `delete_messages` is set on a group DM, the caller's authored messages in the group are deleted in the background and sudo mode verification is required.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -331,7 +331,7 @@ abstract class ChannelsApi {
 
   /// Bulk delete my messages in channel.
   ///
-  /// Deletes every message the caller has authored in the specified channel and in its threads, active and archived. When the channel is a thread, only that thread is cleared. Requires sudo mode verification. Returns 202 Accepted once matching messages have been removed.
+  /// Deletes every message the caller has authored in the specified channel and in its threads, active and archived. When the channel is a thread, only that thread is cleared. Requires sudo mode verification. Returns 202 Accepted and deletes the matching messages in the background.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -736,7 +736,7 @@ abstract class ChannelsApi {
 
   /// Remove recipient from group DM.
   ///
-  /// Removes a user from a group direct message channel. The requesting user must be a member with appropriate permissions. When the caller removes themself with `delete_messages`, their authored messages in the group are deleted before leaving and sudo mode verification is required.
+  /// Removes a user from a group direct message channel. The requesting user must be a member with appropriate permissions. When the caller removes themself with `delete_messages`, their authored messages in the group are deleted in the background and sudo mode verification is required.
   ///
   /// [channelId] - The ID of the channel.
   ///

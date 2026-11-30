@@ -650,7 +650,7 @@ abstract class GuildsApi {
 
   /// Leave guild.
   ///
-  /// Removes the current user from the specified guild membership. When `delete_messages` is true, the caller's authored messages in the guild are deleted before leaving; that path requires sudo mode verification.
+  /// Removes the current user from the specified guild membership. When `delete_messages` is true, the caller's authored messages in the guild are deleted in the background, and that path requires sudo mode verification.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -666,7 +666,7 @@ abstract class GuildsApi {
 
   /// Bulk delete my messages in guild.
   ///
-  /// Deletes every message the caller has authored across all channels of the specified guild. Caller must be a member of the guild and pass sudo mode verification.
+  /// Deletes every message the caller has authored across all channels of the specified guild. Caller must be a member of the guild and pass sudo mode verification. Returns 202 Accepted and deletes the messages in the background.
   ///
   /// [guildId] - The ID of the guild.
   ///
