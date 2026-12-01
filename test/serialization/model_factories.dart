@@ -162,6 +162,8 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'CreateFavoriteMemeFromUrlBodySchema':
       CreateFavoriteMemeFromUrlBodySchema.fromJson,
   'CreateGiftLinkRequest': CreateGiftLinkRequest.fromJson,
+  'CreateGiftLinksRequest': CreateGiftLinksRequest.fromJson,
+  'CreateGiftLinksResponse': CreateGiftLinksResponse.fromJson,
   'CreatePrivateChannelRequest': CreatePrivateChannelRequest.fromJson,
   'CrosspostSourceGuildResponse': CrosspostSourceGuildResponse.fromJson,
   'CrosspostSourceResponse': CrosspostSourceResponse.fromJson,

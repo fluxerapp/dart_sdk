@@ -19,6 +19,8 @@ import '../models/channel_response.dart';
 import '../models/claim_account_request.dart';
 import '../models/claim_account_response.dart';
 import '../models/create_gift_link_request.dart';
+import '../models/create_gift_links_request.dart';
+import '../models/create_gift_links_response.dart';
 import '../models/create_private_channel_request.dart';
 import '../models/date_of_birth_update_request.dart';
 import '../models/date_of_birth_update_response.dart';
@@ -475,6 +477,16 @@ abstract class UsersApi {
   @GET('/users/@me/gifts')
   Future<GiftCodeMetadataListResponse> listUserGifts({
     @Header('x-fluxer-capabilities') String? xFluxerCapabilities,
+  });
+
+  /// Create gift links in bulk.
+  ///
+  /// Makes links for up to 99 of your gifts that are ready to send, with the same claim rules and link expiry for each. A bulk send can be for members of one community or anyone with the link,, and it can refuse people who already have premium. It is never for one person, so recipient_user_id is refused. Pick the gifts by length (duration_type, duration_quantity and count, oldest first) or by ID (codes). Gifts that were sent, redeemed or are being changed at the same moment are left out, so the response can have fewer gifts than requested. Send an idempotency_key to make a retry return the same gifts.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @POST('/users/@me/gifts/links')
+  Future<CreateGiftLinksResponse> createUserGiftLinks({
+    @Body() required CreateGiftLinksRequest body,
   });
 
   /// Update gift claim rules.

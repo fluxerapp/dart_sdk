@@ -152,6 +152,8 @@ export 'models/guild_visit_list_response.dart';
 export 'models/gift_code_metadata_response.dart';
 export 'models/create_gift_link_request.dart';
 export 'models/update_gift_claim_rules_request.dart';
+export 'models/create_gift_links_request.dart';
+export 'models/create_gift_links_response.dart';
 export 'models/gift_code_metadata_list_response.dart';
 export 'models/resolve_gif_urls_body_schema.dart';
 export 'models/resolve_gif_urls_response.dart';
