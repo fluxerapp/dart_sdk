@@ -43,6 +43,7 @@ class ReadyEvent extends GatewayEvent {
     this.longitude,
     this.droppedItems = 0,
     this.prepared,
+    this.stageChannels = false,
   });
 
   final String sessionId;
@@ -68,6 +69,7 @@ class ReadyEvent extends GatewayEvent {
   final String? longitude;
   final int droppedItems;
   final Object? prepared;
+  final bool stageChannels;
 
   ReadyEvent withPrepared(Object? prepared) => ReadyEvent(
     sessionId: sessionId,
@@ -92,6 +94,7 @@ class ReadyEvent extends GatewayEvent {
     longitude: longitude,
     droppedItems: droppedItems,
     prepared: prepared,
+    stageChannels: stageChannels,
   );
 }
 
@@ -384,11 +387,13 @@ class PassiveUpdatesEvent extends GatewayEvent {
     required this.guildId,
     required this.channels,
     this.voiceStates,
+    this.stageCounts,
   });
 
   final String guildId;
   final Map<String, String> channels;
   final List<VoiceState>? voiceStates;
+  final List<GatewayStageCounts>? stageCounts;
 }
 
 class ThreadCreateEvent extends GatewayEvent {
@@ -681,6 +686,7 @@ class VoiceServerUpdateEvent extends GatewayEvent {
     this.guildId,
     this.channelId,
     this.e2eeKey,
+    this.room,
   });
 
   final String token;
@@ -689,6 +695,7 @@ class VoiceServerUpdateEvent extends GatewayEvent {
   final String? guildId;
   final String? channelId;
   final String? e2eeKey;
+  final String? room;
 }
 
 class VoiceIceServer {
@@ -915,6 +922,69 @@ class OperatorPassUpdateEvent extends GatewayEvent {
   const OperatorPassUpdateEvent({required this.passes});
 
   final OperatorPassPassesResponse passes;
+}
+
+class StageInstanceCreateEvent extends GatewayEvent {
+  const StageInstanceCreateEvent({required this.instance});
+
+  final GatewayStageInstance instance;
+}
+
+class StageInstanceUpdateEvent extends GatewayEvent {
+  const StageInstanceUpdateEvent({required this.instance});
+
+  final GatewayStageInstance instance;
+}
+
+class StageInstanceDeleteEvent extends GatewayEvent {
+  const StageInstanceDeleteEvent({required this.instance});
+
+  final GatewayStageInstance instance;
+}
+
+class StageCountsUpdateEvent extends GatewayEvent {
+  const StageCountsUpdateEvent({required this.guildId, required this.counts});
+
+  final String guildId;
+  final GatewayStageCounts counts;
+}
+
+class StageAudienceListUpdateEvent extends GatewayEvent {
+  const StageAudienceListUpdateEvent({
+    required this.guildId,
+    required this.channelId,
+    required this.count,
+    required this.ops,
+  });
+
+  final String guildId;
+  final String channelId;
+  final int count;
+  final List<GatewayStageAudienceOp> ops;
+}
+
+class StageVoiceStatesSyncEvent extends GatewayEvent {
+  const StageVoiceStatesSyncEvent({
+    required this.guildId,
+    required this.channelId,
+    required this.voiceStates,
+  });
+
+  final String guildId;
+  final String channelId;
+  final List<VoiceState> voiceStates;
+}
+
+class VoiceJoinQueuedEvent extends GatewayEvent {
+  const VoiceJoinQueuedEvent({
+    required this.channelId,
+    required this.retryAfterMs,
+    this.guildId,
+  });
+
+  final String? guildId;
+  final String channelId;
+  final int retryAfterMs;
 }
 
 class GatewayErrorEvent extends GatewayEvent {

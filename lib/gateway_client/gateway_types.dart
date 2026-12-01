@@ -20,6 +20,7 @@ class VoiceState {
     this.mute = false,
     this.deaf = false,
     this.suppress = false,
+    this.requestToSpeakTimestamp,
     this.isMobile = false,
     this.e2eeCapable,
     this.p2p = false,
@@ -39,6 +40,7 @@ class VoiceState {
   final bool mute;
   final bool deaf;
   final bool suppress;
+  final String? requestToSpeakTimestamp;
   final bool isMobile;
   final bool? e2eeCapable;
   final bool p2p;
@@ -62,6 +64,7 @@ class VoiceState {
           mute == other.mute &&
           deaf == other.deaf &&
           suppress == other.suppress &&
+          requestToSpeakTimestamp == other.requestToSpeakTimestamp &&
           isMobile == other.isMobile &&
           e2eeCapable == other.e2eeCapable &&
           p2p == other.p2p &&
@@ -80,6 +83,7 @@ class VoiceState {
     mute,
     deaf,
     suppress,
+    requestToSpeakTimestamp,
     isMobile,
     e2eeCapable,
     p2p,
@@ -100,6 +104,7 @@ class VoiceState {
       mute: json['mute'] as bool? ?? false,
       deaf: json['deaf'] as bool? ?? false,
       suppress: json['suppress'] as bool? ?? false,
+      requestToSpeakTimestamp: json['request_to_speak_timestamp'] as String?,
       isMobile: json['is_mobile'] as bool? ?? false,
       e2eeCapable: json['e2ee_capable'] as bool?,
       p2p: json['p2p'] as bool? ?? false,
@@ -107,6 +112,36 @@ class VoiceState {
       member: _voiceStateMember(json['member']),
     );
   }
+}
+
+extension VoiceStateCopy on VoiceState {
+  VoiceState withChannelId(String? channelId) =>
+      _copy(channelId: channelId, guildId: guildId);
+
+  VoiceState withGuildId(String guildId) =>
+      _copy(channelId: channelId, guildId: guildId);
+
+  VoiceState _copy({required String? channelId, required String? guildId}) =>
+      VoiceState(
+        userId: userId,
+        channelId: channelId,
+        guildId: guildId,
+        sessionId: sessionId,
+        connectionId: connectionId,
+        selfMute: selfMute,
+        selfDeaf: selfDeaf,
+        selfVideo: selfVideo,
+        selfStream: selfStream,
+        mute: mute,
+        deaf: deaf,
+        suppress: suppress,
+        requestToSpeakTimestamp: requestToSpeakTimestamp,
+        isMobile: isMobile,
+        e2eeCapable: e2eeCapable,
+        p2p: p2p,
+        version: version,
+        member: member,
+      );
 }
 
 GuildMemberResponse? _voiceStateMember(Object? member) {
@@ -338,6 +373,8 @@ class LazyRequestSubscription {
     this.memberListChannels,
     this.threads,
     this.threadMemberLists,
+    this.stageAudience,
+    this.stageWatch,
   });
 
   final bool? active;
@@ -347,6 +384,8 @@ class LazyRequestSubscription {
   final Map<String, List<List<int>>>? memberListChannels;
   final bool? threads;
   final List<String>? threadMemberLists;
+  final Map<String, List<List<int>>>? stageAudience;
+  final List<String>? stageWatch;
 
   Map<String, Object?> toJson() {
     final json = <String, Object?>{};
@@ -361,6 +400,8 @@ class LazyRequestSubscription {
     if (threadMemberLists != null) {
       json['thread_member_lists'] = threadMemberLists;
     }
+    if (stageAudience != null) json['stage_audience'] = stageAudience;
+    if (stageWatch != null) json['stage_watch'] = stageWatch;
     return json;
   }
 }
@@ -421,6 +462,8 @@ class GuildCreateData {
     this.hasCompletePayload = true,
     this.threads,
     this.degraded,
+    this.stageInstances,
+    this.stageCounts,
   });
 
   factory GuildCreateData.fromJson(Map<String, dynamic> json) {
@@ -466,6 +509,18 @@ class GuildCreateData {
             )
           : null,
       degraded: json['degraded'] as bool?,
+      stageInstances: json['stage_instances'] is List
+          ? _parseListSafe(
+              json['stage_instances'],
+              (e) => GatewayStageInstance.fromJson(e as Map<String, dynamic>),
+            )
+          : null,
+      stageCounts: json['stage_counts'] is List
+          ? _parseListSafe(
+              json['stage_counts'],
+              (e) => GatewayStageCounts.fromJson(e as Map<String, dynamic>),
+            )
+          : null,
     );
   }
 
@@ -484,6 +539,8 @@ class GuildCreateData {
   final bool hasCompletePayload;
   final List<ChannelResponse>? threads;
   final bool? degraded;
+  final List<GatewayStageInstance>? stageInstances;
+  final List<GatewayStageCounts>? stageCounts;
 
   bool get shouldTreatAsUnavailable => unavailable || !hasCompletePayload;
 
@@ -537,4 +594,146 @@ class GuildCreateData {
     }
     return result;
   }
+}
+
+class GatewayStageInstance {
+  const GatewayStageInstance({
+    required this.id,
+    required this.guildId,
+    required this.channelId,
+    required this.topic,
+    required this.privacyLevel,
+  });
+
+  factory GatewayStageInstance.fromJson(Map<String, dynamic> json) {
+    return GatewayStageInstance(
+      id: json['id'] as String,
+      guildId: json['guild_id'] as String? ?? '',
+      channelId: json['channel_id'] as String,
+      topic: json['topic'] as String? ?? '',
+      privacyLevel: (json['privacy_level'] as num?)?.toInt() ?? 2,
+    );
+  }
+
+  final String id;
+  final String guildId;
+  final String channelId;
+  final String topic;
+  final int privacyLevel;
+}
+
+class GatewayStageCounts {
+  const GatewayStageCounts({
+    required this.channelId,
+    required this.listenerCount,
+    required this.speakerCount,
+    required this.requestCount,
+    this.videoEnabled,
+  });
+
+  factory GatewayStageCounts.fromJson(Map<String, dynamic> json) {
+    return GatewayStageCounts(
+      channelId: json['channel_id'] as String,
+      listenerCount: (json['listener_count'] as num?)?.toInt() ?? 0,
+      speakerCount: (json['speaker_count'] as num?)?.toInt() ?? 0,
+      requestCount: (json['request_count'] as num?)?.toInt() ?? 0,
+      videoEnabled: json['video_enabled'] as bool?,
+    );
+  }
+
+  final String channelId;
+  final int listenerCount;
+  final int speakerCount;
+  final int requestCount;
+  final bool? videoEnabled;
+}
+
+class GatewayStageAudienceItem {
+  const GatewayStageAudienceItem({required this.voiceState, this.member});
+
+  factory GatewayStageAudienceItem.fromJson(Map<String, dynamic> json) {
+    final Object? member = json['member'];
+    return GatewayStageAudienceItem(
+      voiceState: VoiceState.fromJson(
+        json['voice_state'] as Map<String, dynamic>,
+      ),
+      member: member is Map ? _voiceStateMember(member) : null,
+    );
+  }
+
+  final VoiceState voiceState;
+  final GuildMemberResponse? member;
+}
+
+sealed class GatewayStageAudienceOp {
+  const GatewayStageAudienceOp();
+
+  static GatewayStageAudienceOp? fromJson(Map<String, dynamic> json) {
+    switch (json['op']) {
+      case 'SYNC':
+        final List<dynamic> range = json['range'] as List<dynamic>;
+        return GatewayStageAudienceSyncOp(
+          start: (range[0] as num).toInt(),
+          end: (range[1] as num).toInt(),
+          items: (json['items'] as List<dynamic>? ?? const <dynamic>[])
+              .map(
+                (e) => GatewayStageAudienceItem.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+              )
+              .toList(),
+        );
+      case 'INSERT':
+        return GatewayStageAudienceInsertOp(
+          index: (json['index'] as num).toInt(),
+          item: GatewayStageAudienceItem.fromJson(
+            json['item'] as Map<String, dynamic>,
+          ),
+        );
+      case 'UPDATE':
+        return GatewayStageAudienceUpdateOp(
+          index: (json['index'] as num).toInt(),
+          item: GatewayStageAudienceItem.fromJson(
+            json['item'] as Map<String, dynamic>,
+          ),
+        );
+      case 'DELETE':
+        return GatewayStageAudienceDeleteOp(
+          index: (json['index'] as num).toInt(),
+        );
+    }
+    return null;
+  }
+}
+
+class GatewayStageAudienceSyncOp extends GatewayStageAudienceOp {
+  const GatewayStageAudienceSyncOp({
+    required this.start,
+    required this.end,
+    required this.items,
+  });
+
+  final int start;
+  final int end;
+  final List<GatewayStageAudienceItem> items;
+}
+
+class GatewayStageAudienceInsertOp extends GatewayStageAudienceOp {
+  const GatewayStageAudienceInsertOp({required this.index, required this.item});
+
+  final int index;
+  final GatewayStageAudienceItem item;
+}
+
+class GatewayStageAudienceUpdateOp extends GatewayStageAudienceOp {
+  const GatewayStageAudienceUpdateOp({required this.index, required this.item});
+
+  final int index;
+  final GatewayStageAudienceItem item;
+}
+
+class GatewayStageAudienceDeleteOp extends GatewayStageAudienceOp {
+  const GatewayStageAudienceDeleteOp({required this.index});
+
+  final int index;
 }

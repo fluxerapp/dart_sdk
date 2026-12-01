@@ -358,6 +358,33 @@ class EventParser {
           guildId: data['guild_id'] as String?,
           channelId: data['channel_id'] as String?,
           e2eeKey: data['e2ee_key'] as String?,
+          room: data['room'] as String?,
+        ),
+        'VOICE_JOIN_QUEUED' => VoiceJoinQueuedEvent(
+          guildId: data['guild_id'] as String?,
+          channelId: data['channel_id'] as String,
+          retryAfterMs: (data['retry_after_ms'] as num?)?.toInt() ?? 0,
+        ),
+        'STAGE_INSTANCE_CREATE' => StageInstanceCreateEvent(
+          instance: GatewayStageInstance.fromJson(data),
+        ),
+        'STAGE_INSTANCE_UPDATE' => StageInstanceUpdateEvent(
+          instance: GatewayStageInstance.fromJson(data),
+        ),
+        'STAGE_INSTANCE_DELETE' => StageInstanceDeleteEvent(
+          instance: GatewayStageInstance.fromJson(data),
+        ),
+        'STAGE_COUNTS_UPDATE' => StageCountsUpdateEvent(
+          guildId: data['guild_id'] as String,
+          counts: GatewayStageCounts.fromJson(data),
+        ),
+        'STAGE_AUDIENCE_LIST_UPDATE' => _parseStageAudienceListUpdate(data),
+        'STAGE_VOICE_STATES_SYNC' => StageVoiceStatesSyncEvent(
+          guildId: data['guild_id'] as String,
+          channelId: data['channel_id'] as String,
+          voiceStates: (data['voice_states'] as List<dynamic>? ?? const [])
+              .map((e) => VoiceState.fromJson(e as Map<String, dynamic>))
+              .toList(),
         ),
         'VOICE_SIGNAL' => VoiceSignalEvent(
           channelId: data['channel_id'] as String,
@@ -630,6 +657,7 @@ class EventParser {
         _ => null,
       },
       droppedItems: drops.count,
+      stageChannels: data['stage_channels'] == true,
     );
   }
 
@@ -824,6 +852,30 @@ class EventParser {
       voiceStates: (data['voice_states'] as List<dynamic>?)
           ?.map((e) => VoiceState.fromJson(e as Map<String, dynamic>))
           .toList(),
+      stageCounts: (data['stage_counts'] as List<dynamic>?)
+          ?.map((e) => GatewayStageCounts.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+  }
+
+  StageAudienceListUpdateEvent _parseStageAudienceListUpdate(
+    Map<String, dynamic> data,
+  ) {
+    final List<GatewayStageAudienceOp> ops = <GatewayStageAudienceOp>[];
+    for (final Object? raw in data['ops'] as List<dynamic>? ?? const []) {
+      if (raw is! Map<String, dynamic>) {
+        continue;
+      }
+      final GatewayStageAudienceOp? op = GatewayStageAudienceOp.fromJson(raw);
+      if (op != null) {
+        ops.add(op);
+      }
+    }
+    return StageAudienceListUpdateEvent(
+      guildId: data['guild_id'] as String,
+      channelId: data['channel_id'] as String,
+      count: (data['count'] as num?)?.toInt() ?? 0,
+      ops: ops,
     );
   }
 }
