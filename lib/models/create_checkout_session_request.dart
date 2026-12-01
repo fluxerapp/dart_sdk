@@ -60,7 +60,7 @@ class CreateCheckoutSessionRequest {
   @JsonKey(includeIfNull: false, name: 'distribution_token')
   final DistributionTokenParam? distributionToken;
 
-  /// How many gifts of the chosen length to buy, from 1 to 20. Only gift checkouts accept it, and the instance billing config can set a lower limit.
+  /// How many gifts of the chosen length to buy, from 1 to 99. Only gift checkouts accept it, and the instance billing config can set a lower limit.
   @JsonKey(includeIfNull: false)
   final int? quantity;
 
