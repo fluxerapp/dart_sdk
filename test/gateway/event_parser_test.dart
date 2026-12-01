@@ -1330,6 +1330,68 @@ void main() {
       expect(e.ops[0].item, isNotNull);
       expect(e.ops[0].item!.member!.member.user.id, 'u2');
     });
+
+    test('GUILD_MEMBER_LIST_UPDATE with ordered frame fields', () {
+      final data = <String, Object?>{
+        'guild_id': 'g1',
+        'id': 'members',
+        'channel_id': 'ch1',
+        'member_count': 11,
+        'online_count': 6,
+        'groups': [
+          {'id': 'online', 'count': 6},
+        ],
+        'ops': [
+          {'op': 'DELETE', 'index': 4},
+          {
+            'op': 'INSERT',
+            'index': 1,
+            'item': {'member': _guildMemberJson(userId: 'u2')},
+          },
+          {
+            'op': 'INVALIDATE',
+            'range': [100, 199],
+          },
+        ],
+        'ranges': [
+          [0, 99],
+        ],
+        'version': 7,
+        'base': 6,
+        'steps': [2, 1],
+        'digest': 4294967295,
+      };
+      final event = parser.parse('GUILD_MEMBER_LIST_UPDATE', data);
+
+      expect(event, isA<GuildMemberListUpdateEvent>());
+      final e = event as GuildMemberListUpdateEvent;
+      expect(e.isOrdered, isTrue);
+      expect(e.ranges, [
+        [0, 99],
+      ]);
+      expect(e.version, 7);
+      expect(e.base, 6);
+      expect(e.steps, [2, 1]);
+      expect(e.digest, 4294967295);
+      expect(e.ops.map((op) => op.op), ['DELETE', 'INSERT', 'INVALIDATE']);
+      expect(e.ops[2].range, [100, 199]);
+    });
+
+    test('GUILD_MEMBER_LIST_UPDATE without ordered fields is legacy', () {
+      final event = parser.parse('GUILD_MEMBER_LIST_UPDATE', <String, Object?>{
+        'guild_id': 'g1',
+        'id': 'members',
+        'member_count': 0,
+        'online_count': 0,
+        'groups': <Object?>[],
+        'ops': <Object?>[],
+      });
+
+      final e = event as GuildMemberListUpdateEvent;
+      expect(e.isOrdered, isFalse);
+      expect(e.ranges, isNull);
+      expect(e.base, isNull);
+    });
   });
 
   group('Presence (new events)', () {
@@ -2469,6 +2531,26 @@ void main() {
       expect(sub.toJson(), {
         'threads': false,
         'thread_member_lists': <String>[],
+      });
+    });
+
+    test('emits member_list_ops next to member_list_channels', () {
+      const sub = LazyRequestSubscription(
+        memberListChannels: <String, List<List<int>>>{
+          '700': <List<int>>[
+            <int>[0, 99],
+          ],
+        },
+        memberListOps: 1,
+      );
+
+      expect(sub.toJson(), {
+        'member_list_channels': {
+          '700': [
+            [0, 99],
+          ],
+        },
+        'member_list_ops': 1,
       });
     });
   });

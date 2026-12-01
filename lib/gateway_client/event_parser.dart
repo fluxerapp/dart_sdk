@@ -817,6 +817,17 @@ class EventParser {
       ops: (data['ops'] as List<dynamic>)
           .map((e) => MemberListOp.fromJson(e as Map<String, dynamic>))
           .toList(),
+      ranges: (data['ranges'] as List<dynamic>?)
+          ?.map(
+            (e) => (e as List<dynamic>).map((v) => (v as num).toInt()).toList(),
+          )
+          .toList(),
+      version: (data['version'] as num?)?.toInt(),
+      base: (data['base'] as num?)?.toInt(),
+      steps: (data['steps'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList(),
+      digest: (data['digest'] as num?)?.toInt(),
     );
   }
 

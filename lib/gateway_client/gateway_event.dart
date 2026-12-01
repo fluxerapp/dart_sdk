@@ -600,6 +600,11 @@ class GuildMemberListUpdateEvent extends GatewayEvent {
     required this.onlineCount,
     required this.groups,
     required this.ops,
+    this.ranges,
+    this.version,
+    this.base,
+    this.steps,
+    this.digest,
   });
 
   final String guildId;
@@ -609,6 +614,13 @@ class GuildMemberListUpdateEvent extends GatewayEvent {
   final int onlineCount;
   final List<MemberListGroup> groups;
   final List<MemberListOp> ops;
+  final List<List<int>>? ranges;
+  final int? version;
+  final int? base;
+  final List<int>? steps;
+  final int? digest;
+
+  bool get isOrdered => version != null;
 }
 
 class GuildMemberAddEvent extends GatewayEvent {

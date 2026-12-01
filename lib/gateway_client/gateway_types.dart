@@ -371,6 +371,7 @@ class LazyRequestSubscription {
     this.sync,
     this.members,
     this.memberListChannels,
+    this.memberListOps,
     this.threads,
     this.threadMemberLists,
     this.stageAudience,
@@ -382,6 +383,7 @@ class LazyRequestSubscription {
   final bool? sync;
   final List<String>? members;
   final Map<String, List<List<int>>>? memberListChannels;
+  final int? memberListOps;
   final bool? threads;
   final List<String>? threadMemberLists;
   final Map<String, List<List<int>>>? stageAudience;
@@ -396,6 +398,7 @@ class LazyRequestSubscription {
     if (memberListChannels != null) {
       json['member_list_channels'] = memberListChannels;
     }
+    if (memberListOps != null) json['member_list_ops'] = memberListOps;
     if (threads != null) json['threads'] = threads;
     if (threadMemberLists != null) {
       json['thread_member_lists'] = threadMemberLists;
