@@ -13,11 +13,11 @@ GuildResponse _$GuildResponseFromJson(
   json,
   ($checkedConvert) {
     final val = GuildResponse(
-      badgeIds: $checkedConvert(
-        'badge_ids',
+      features: $checkedConvert(
+        'features',
         (v) =>
             (v as List<dynamic>?)
-                ?.map((e) => e as SnowflakeStringType)
+                ?.map((e) => e as GuildFeatureSchema)
                 .toList() ??
             [],
       ),
@@ -35,22 +35,22 @@ GuildResponse _$GuildResponseFromJson(
               ),
       ),
       id: $checkedConvert('id', (v) => v as SnowflakeStringType? ?? ''),
+      contentWarningLevel: $checkedConvert(
+        'content_warning_level',
+        (v) => v == null
+            ? ContentWarningLevel.$unknown
+            : ContentWarningLevel.fromJson((v as num).toInt()),
+      ),
       nsfw: $checkedConvert('nsfw', (v) => v as bool? ?? false),
+      disabledOperations: $checkedConvert(
+        'disabled_operations',
+        (v) => (v as num?)?.toInt() ?? 0,
+      ),
       nsfwLevel: $checkedConvert(
         'nsfw_level',
         (v) => v == null
             ? NsfwLevel.$unknown
             : NsfwLevel.fromJson((v as num).toInt()),
-      ),
-      disabledOperations: $checkedConvert(
-        'disabled_operations',
-        (v) => (v as num?)?.toInt() ?? 0,
-      ),
-      mfaLevel: $checkedConvert(
-        'mfa_level',
-        (v) => v == null
-            ? GuildMfaLevel.$unknown
-            : GuildMfaLevel.fromJson((v as num).toInt()),
       ),
       defaultMessageNotifications: $checkedConvert(
         'default_message_notifications',
@@ -58,23 +58,23 @@ GuildResponse _$GuildResponseFromJson(
             ? DefaultMessageNotifications.$unknown
             : DefaultMessageNotifications.fromJson((v as num).toInt()),
       ),
+      mfaLevel: $checkedConvert(
+        'mfa_level',
+        (v) => v == null
+            ? GuildMfaLevel.$unknown
+            : GuildMfaLevel.fromJson((v as num).toInt()),
+      ),
       verificationLevel: $checkedConvert(
         'verification_level',
         (v) => v == null
             ? GuildVerificationLevel.$unknown
             : GuildVerificationLevel.fromJson((v as num).toInt()),
       ),
-      explicitContentFilter: $checkedConvert(
-        'explicit_content_filter',
-        (v) => v == null
-            ? GuildExplicitContentFilter.$unknown
-            : GuildExplicitContentFilter.fromJson((v as num).toInt()),
-      ),
-      features: $checkedConvert(
-        'features',
+      badgeIds: $checkedConvert(
+        'badge_ids',
         (v) =>
             (v as List<dynamic>?)
-                ?.map((e) => e as GuildFeatureSchema)
+                ?.map((e) => e as SnowflakeStringType)
                 .toList() ??
             [],
       ),
@@ -82,11 +82,11 @@ GuildResponse _$GuildResponseFromJson(
         'afk_timeout',
         (v) => (v as num?)?.toInt() ?? 0,
       ),
-      contentWarningLevel: $checkedConvert(
-        'content_warning_level',
+      explicitContentFilter: $checkedConvert(
+        'explicit_content_filter',
         (v) => v == null
-            ? ContentWarningLevel.$unknown
-            : ContentWarningLevel.fromJson((v as num).toInt()),
+            ? GuildExplicitContentFilter.$unknown
+            : GuildExplicitContentFilter.fromJson((v as num).toInt()),
       ),
       systemChannelFlags: $checkedConvert(
         'system_channel_flags',
@@ -105,6 +105,11 @@ GuildResponse _$GuildResponseFromJson(
         (v) => v as SnowflakeStringType?,
       ),
       vanityUrlCode: $checkedConvert('vanity_url_code', (v) => v as String?),
+      maxStageVideoChannelUsers: $checkedConvert(
+        'max_stage_video_channel_users',
+        (v) => (v as num?)?.toInt(),
+      ),
+      splashWidth: $checkedConvert('splash_width', (v) => (v as num?)?.toInt()),
       embedSplashHeight: $checkedConvert(
         'embed_splash_height',
         (v) => (v as num?)?.toInt(),
@@ -123,12 +128,8 @@ GuildResponse _$GuildResponseFromJson(
         'banner_height',
         (v) => (v as num?)?.toInt(),
       ),
-      bannerWidth: $checkedConvert('banner_width', (v) => (v as num?)?.toInt()),
-      contentWarningText: $checkedConvert(
-        'content_warning_text',
-        (v) => v as String?,
-      ),
       visiting: $checkedConvert('visiting', (v) => v as bool?),
+      bannerWidth: $checkedConvert('banner_width', (v) => (v as num?)?.toInt()),
       banner: $checkedConvert('banner', (v) => v as String?),
       icon: $checkedConvert('icon', (v) => v as String?),
       messageHistoryCutoff: $checkedConvert(
@@ -173,41 +174,45 @@ GuildResponse _$GuildResponseFromJson(
         (v) => (v as num?)?.toInt(),
       ),
       threadsActive: $checkedConvert('threads_active', (v) => v as bool?),
-      splashWidth: $checkedConvert('splash_width', (v) => (v as num?)?.toInt()),
+      contentWarningText: $checkedConvert(
+        'content_warning_text',
+        (v) => v as String?,
+      ),
     );
     return val;
   },
   fieldKeyMap: const {
-    'badgeIds': 'badge_ids',
     'ownerId': 'owner_id',
     'splashCardAlignment': 'splash_card_alignment',
-    'nsfwLevel': 'nsfw_level',
-    'disabledOperations': 'disabled_operations',
-    'mfaLevel': 'mfa_level',
-    'defaultMessageNotifications': 'default_message_notifications',
-    'verificationLevel': 'verification_level',
-    'explicitContentFilter': 'explicit_content_filter',
-    'afkTimeout': 'afk_timeout',
     'contentWarningLevel': 'content_warning_level',
+    'disabledOperations': 'disabled_operations',
+    'nsfwLevel': 'nsfw_level',
+    'defaultMessageNotifications': 'default_message_notifications',
+    'mfaLevel': 'mfa_level',
+    'verificationLevel': 'verification_level',
+    'badgeIds': 'badge_ids',
+    'afkTimeout': 'afk_timeout',
+    'explicitContentFilter': 'explicit_content_filter',
     'systemChannelFlags': 'system_channel_flags',
     'systemChannelId': 'system_channel_id',
     'rulesChannelId': 'rules_channel_id',
     'afkChannelId': 'afk_channel_id',
     'vanityUrlCode': 'vanity_url_code',
+    'maxStageVideoChannelUsers': 'max_stage_video_channel_users',
+    'splashWidth': 'splash_width',
     'embedSplashHeight': 'embed_splash_height',
     'embedSplashWidth': 'embed_splash_width',
     'embedSplash': 'embed_splash',
     'splashHeight': 'splash_height',
     'bannerHeight': 'banner_height',
     'bannerWidth': 'banner_width',
-    'contentWarningText': 'content_warning_text',
     'messageHistoryCutoff': 'message_history_cutoff',
     'memberCount': 'member_count',
     'onlineCount': 'online_count',
     'approximateMemberCount': 'approximate_member_count',
     'approximatePresenceCount': 'approximate_presence_count',
     'threadsActive': 'threads_active',
-    'splashWidth': 'splash_width',
+    'contentWarningText': 'content_warning_text',
   },
 );
 
@@ -234,6 +239,7 @@ Map<String, dynamic> _$GuildResponseToJson(
   'rules_channel_id': ?instance.rulesChannelId,
   'afk_channel_id': ?instance.afkChannelId,
   'afk_timeout': instance.afkTimeout,
+  'max_stage_video_channel_users': ?instance.maxStageVideoChannelUsers,
   'features': instance.features,
   'badge_ids': instance.badgeIds,
   'verification_level': instance.verificationLevel,

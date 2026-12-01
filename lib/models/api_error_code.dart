@@ -843,6 +843,36 @@ enum ApiErrorCode {
   guildVisitAgeRestricted('GUILD_VISIT_AGE_RESTRICTED'),
   @JsonValue('GUILD_VISIT_NOT_FOUND')
   guildVisitNotFound('GUILD_VISIT_NOT_FOUND'),
+  @JsonValue('CHANNEL_MUST_BE_STAGE')
+  channelMustBeStage('CHANNEL_MUST_BE_STAGE'),
+  @JsonValue('STAGE_ALREADY_OPEN')
+  stageAlreadyOpen('STAGE_ALREADY_OPEN'),
+  @JsonValue('UNKNOWN_STAGE_INSTANCE')
+  unknownStageInstance('UNKNOWN_STAGE_INSTANCE'),
+  @JsonValue('UNKNOWN_VOICE_STATE')
+  unknownVoiceState('UNKNOWN_VOICE_STATE'),
+  @JsonValue('USER_NOT_IN_STAGE')
+  userNotInStage('USER_NOT_IN_STAGE'),
+  @JsonValue('STAGE_SPEAKERS_FULL')
+  stageSpeakersFull('STAGE_SPEAKERS_FULL'),
+  @JsonValue('STAGE_REQUEST_QUEUE_FULL')
+  stageRequestQueueFull('STAGE_REQUEST_QUEUE_FULL'),
+  @JsonValue('STAGE_FULL')
+  stageFull('STAGE_FULL'),
+  @JsonValue('STAGE_PRIVACY_LEVEL_UNSUPPORTED')
+  stagePrivacyLevelUnsupported('STAGE_PRIVACY_LEVEL_UNSUPPORTED'),
+  @JsonValue('UNKNOWN_GUILD_SCHEDULED_EVENT')
+  unknownGuildScheduledEvent('UNKNOWN_GUILD_SCHEDULED_EVENT'),
+  @JsonValue('REQUEST_TO_SPEAK_TIMESTAMP_INVALID')
+  requestToSpeakTimestampInvalid('REQUEST_TO_SPEAK_TIMESTAMP_INVALID'),
+  @JsonValue('CANNOT_CHANGE_CHANNEL_TYPE')
+  cannotChangeChannelType('CANNOT_CHANGE_CHANNEL_TYPE'),
+  @JsonValue('STAGE_CHANNELS_UNAVAILABLE')
+  stageChannelsUnavailable('STAGE_CHANNELS_UNAVAILABLE'),
+  @JsonValue('STAGE_CLIENT_UNSUPPORTED')
+  stageClientUnsupported('STAGE_CLIENT_UNSUPPORTED'),
+  @JsonValue('STAGE_UNAVAILABLE')
+  stageUnavailable('STAGE_UNAVAILABLE'),
 
   /// Default value for all unparsed values, allows backward compatibility when adding new values on the backend.
   $unknown(null);

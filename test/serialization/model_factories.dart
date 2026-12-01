@@ -128,6 +128,9 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'ChannelUpdateRequestBodyVariant5PermissionOverwrites':
       ChannelUpdateRequestBodyVariant5PermissionOverwrites.fromJson,
   'ChannelUpdateRequestBodyVariant6': ChannelUpdateRequestBodyVariant6.fromJson,
+  'ChannelUpdateRequestBodyVariant6PermissionOverwrites':
+      ChannelUpdateRequestBodyVariant6PermissionOverwrites.fromJson,
+  'ChannelUpdateRequestBodyVariant7': ChannelUpdateRequestBodyVariant7.fromJson,
   'ChannelUpdateThreadParentRequestBody':
       ChannelUpdateThreadParentRequestBody.fromJson,
   'ClaimAccountRequest': ClaimAccountRequest.fromJson,
@@ -378,6 +381,10 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'GuildRolePositionsRequestItem': GuildRolePositionsRequestItem.fromJson,
   'GuildRoleResponse': GuildRoleResponse.fromJson,
   'GuildRoleUpdateRequest': GuildRoleUpdateRequest.fromJson,
+  'GuildStageVoiceChannelCreateRequest':
+      GuildStageVoiceChannelCreateRequest.fromJson,
+  'GuildStageVoiceChannelCreateRequestPermissionOverwrites':
+      GuildStageVoiceChannelCreateRequestPermissionOverwrites.fromJson,
   'GuildStickerBulkCreateRequest': GuildStickerBulkCreateRequest.fromJson,
   'GuildStickerBulkCreateResponse': GuildStickerBulkCreateResponse.fromJson,
   'GuildStickerBulkCreateResponseFailed':
@@ -783,6 +790,9 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'SsoStartRequest': SsoStartRequest.fromJson,
   'SsoStartResponse': SsoStartResponse.fromJson,
   'SsoStatusResponse': SsoStatusResponse.fromJson,
+  'StageInstanceCreateRequest': StageInstanceCreateRequest.fromJson,
+  'StageInstanceResponse': StageInstanceResponse.fromJson,
+  'StageInstanceUpdateRequest': StageInstanceUpdateRequest.fromJson,
   'StartForumThreadRequest': StartForumThreadRequest.fromJson,
   'StartForumThreadResponse': StartForumThreadResponse.fromJson,
   'StartThreadFromMessageRequest': StartThreadFromMessageRequest.fromJson,
@@ -914,6 +924,9 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'VoiceP2pConnectionReportsRequestReports':
       VoiceP2pConnectionReportsRequestReports.fromJson,
   'VoiceServerHealthResponse': VoiceServerHealthResponse.fromJson,
+  'VoiceStateResponse': VoiceStateResponse.fromJson,
+  'VoiceStateUpdateSelfRequest': VoiceStateUpdateSelfRequest.fromJson,
+  'VoiceStateUpdateUserRequest': VoiceStateUpdateUserRequest.fromJson,
   'VoiceTurnServer': VoiceTurnServer.fromJson,
   'WebAuthnAuthenticateRequest': WebAuthnAuthenticateRequest.fromJson,
   'WebAuthnAuthenticationOptionsResponse':

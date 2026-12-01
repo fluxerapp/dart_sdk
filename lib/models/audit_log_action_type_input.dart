@@ -77,6 +77,12 @@ enum AuditLogActionTypeInput {
   messagePin(74),
   @JsonValue(75)
   messageUnpin(75),
+  @JsonValue(83)
+  stageInstanceCreate(83),
+  @JsonValue(84)
+  stageInstanceUpdate(84),
+  @JsonValue(85)
+  stageInstanceDelete(85),
   @JsonValue(110)
   threadCreate(110),
   @JsonValue(111)

@@ -25,6 +25,8 @@ enum ChannelType {
   publicThread(11),
   @JsonValue(12)
   privateThread(12),
+  @JsonValue(13)
+  guildStageVoice(13),
   @JsonValue(15)
   guildForum(15),
   @JsonValue(16)

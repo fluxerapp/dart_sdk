@@ -48,6 +48,9 @@ import '../models/reaction_users_page_response.dart';
 import '../models/rich_embed_request.dart';
 import '../models/rtc_region_list_response.dart';
 import '../models/snowflake_type.dart';
+import '../models/stage_instance_create_request.dart';
+import '../models/stage_instance_response.dart';
+import '../models/stage_instance_update_request.dart';
 import '../models/start_forum_thread_response.dart';
 import '../models/start_thread_from_message_request.dart';
 import '../models/stream_preview_response.dart';
@@ -1042,6 +1045,52 @@ abstract class ChannelsApi {
   @GET('/guilds/{guild_id}/threads/active')
   Future<ActiveThreadsResponse> listGuildActiveThreads({
     @Path('guild_id') required SnowflakeType guildId,
+  });
+
+  /// Start a stage.
+  ///
+  /// Start a stage in a stage channel. Needs MANAGE_CHANNELS, MUTE_MEMBERS and MOVE_MEMBERS on the channel. send_start_notification also needs MENTION_EVERYONE. Fires STAGE_INSTANCE_CREATE and supports X-Audit-Log-Reason.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @POST('/stage-instances')
+  Future<StageInstanceResponse> createStageInstance({
+    @Body() required StageInstanceCreateRequest body,
+  });
+
+  /// Get a stage.
+  ///
+  /// Get the stage instance of a stage channel while the stage is live. Needs VIEW_CHANNEL.
+  ///
+  /// [channelId] - The ID of the channel.
+  @GET('/stage-instances/{channel_id}')
+  Future<StageInstanceResponse> getStageInstance({
+    @Path('channel_id') required SnowflakeType channelId,
+  });
+
+  /// Update a stage.
+  ///
+  /// Change the topic of a live stage. Needs MANAGE_CHANNELS, MUTE_MEMBERS and MOVE_MEMBERS on the channel. Fires STAGE_INSTANCE_UPDATE and supports X-Audit-Log-Reason.
+  ///
+  /// [channelId] - The ID of the channel.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @PATCH('/stage-instances/{channel_id}')
+  Future<StageInstanceResponse> updateStageInstance({
+    @Path('channel_id') required SnowflakeType channelId,
+    @Body() StageInstanceUpdateRequest? body,
+  });
+
+  /// End a stage.
+  ///
+  /// End a live stage. Speakers move to the audience and nobody is disconnected. With disconnect_all=true everyone in the stage is disconnected, which also needs MOVE_MEMBERS. Needs MANAGE_CHANNELS, MUTE_MEMBERS and MOVE_MEMBERS on the channel. Fires STAGE_INSTANCE_DELETE and supports X-Audit-Log-Reason.
+  ///
+  /// [channelId] - The ID of the channel.
+  ///
+  /// [disconnectAll] - Fluxer extension. Also disconnects everyone in the stage. Needs MOVE_MEMBERS.
+  @DELETE('/stage-instances/{channel_id}')
+  Future<void> deleteStageInstance({
+    @Path('channel_id') required SnowflakeType channelId,
+    @Query('disconnect_all') String? disconnectAll = 'false',
   });
 
   /// Get stream preview image.

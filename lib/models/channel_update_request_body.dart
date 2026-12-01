@@ -13,6 +13,7 @@ import 'channel_update_request_body_variant2_permission_overwrites.dart';
 import 'channel_update_request_body_variant3_permission_overwrites.dart';
 import 'channel_update_request_body_variant4_permission_overwrites.dart';
 import 'channel_update_request_body_variant5_permission_overwrites.dart';
+import 'channel_update_request_body_variant6_permission_overwrites.dart';
 import 'thread_auto_archive_duration_schema.dart';
 import 'int32_type.dart';
 import 'channel_update_forum_request_body_permission_overwrites.dart';
@@ -47,6 +48,8 @@ class ChannelUpdateRequestBody {
       ChannelUpdateRequestBodyVariant5.fromJson(_json);
   ChannelUpdateRequestBodyVariant6 toVariant6() =>
       ChannelUpdateRequestBodyVariant6.fromJson(_json);
+  ChannelUpdateRequestBodyVariant7 toVariant7() =>
+      ChannelUpdateRequestBodyVariant7.fromJson(_json);
   ChannelUpdateRequestBodyChannelUpdatePublicThreadRequestBody
   toChannelUpdatePublicThreadRequestBody() =>
       ChannelUpdateRequestBodyChannelUpdatePublicThreadRequestBody.fromJson(
@@ -424,6 +427,75 @@ class ChannelUpdateRequestBodyVariant5 {
 @JsonSerializable()
 class ChannelUpdateRequestBodyVariant6 {
   @JsonKey(includeIfNull: false)
+  final String? topic;
+  @JsonKey(includeIfNull: false)
+  final String? url;
+  @JsonKey(includeIfNull: false, name: 'parent_id')
+  final SnowflakeType? parentId;
+  @JsonKey(includeIfNull: false)
+  final int? bitrate;
+  @JsonKey(includeIfNull: false, name: 'user_limit')
+  final int? userLimit;
+  @JsonKey(includeIfNull: false, name: 'voice_connection_limit')
+  final int? voiceConnectionLimit;
+  @JsonKey(includeIfNull: false, name: 'permission_overwrites')
+  final List<ChannelUpdateRequestBodyVariant6PermissionOverwrites>?
+  permissionOverwrites;
+  @JsonKey(includeIfNull: false, name: 'rate_limit_per_user')
+  final int? rateLimitPerUser;
+  @JsonKey(includeIfNull: false)
+  final bool? nsfw;
+  @JsonKey(includeIfNull: false, name: 'nsfw_override')
+  final bool? nsfwOverride;
+  @JsonKey(includeIfNull: false, name: 'content_warning_level')
+  final ContentWarningLevelInput? contentWarningLevel;
+  @JsonKey(includeIfNull: false, name: 'content_warning_text')
+  final String? contentWarningText;
+  @JsonKey(includeIfNull: false)
+  final Base64ImageType? icon;
+  @JsonKey(includeIfNull: false, name: 'owner_id')
+  final SnowflakeType? ownerId;
+  @JsonKey(includeIfNull: false)
+  final ChannelNicknameOverrides? nicks;
+  @JsonKey(includeIfNull: false, name: 'rtc_region')
+  final String? rtcRegion;
+  @JsonKey(includeIfNull: false, name: 'rtc_p2p')
+  final bool? rtcP2p;
+  @JsonKey(includeIfNull: false)
+  final String? name;
+
+  const ChannelUpdateRequestBodyVariant6({
+    this.topic,
+    this.url,
+    this.parentId,
+    this.bitrate,
+    this.userLimit,
+    this.voiceConnectionLimit,
+    this.permissionOverwrites,
+    this.rateLimitPerUser,
+    this.nsfw,
+    this.nsfwOverride,
+    this.contentWarningLevel,
+    this.contentWarningText,
+    this.icon,
+    this.ownerId,
+    this.nicks,
+    this.rtcRegion,
+    this.rtcP2p,
+    this.name,
+  });
+
+  factory ChannelUpdateRequestBodyVariant6.fromJson(
+    Map<String, dynamic> json,
+  ) => _$ChannelUpdateRequestBodyVariant6FromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$ChannelUpdateRequestBodyVariant6ToJson(this);
+}
+
+@JsonSerializable()
+class ChannelUpdateRequestBodyVariant7 {
+  @JsonKey(includeIfNull: false)
   final String? name;
   @JsonKey(includeIfNull: false)
   final Base64ImageType? icon;
@@ -434,7 +506,7 @@ class ChannelUpdateRequestBodyVariant6 {
   @JsonKey(includeIfNull: false)
   final bool? nsfw;
 
-  const ChannelUpdateRequestBodyVariant6({
+  const ChannelUpdateRequestBodyVariant7({
     this.name,
     this.icon,
     this.ownerId,
@@ -442,12 +514,12 @@ class ChannelUpdateRequestBodyVariant6 {
     this.nsfw,
   });
 
-  factory ChannelUpdateRequestBodyVariant6.fromJson(
+  factory ChannelUpdateRequestBodyVariant7.fromJson(
     Map<String, dynamic> json,
-  ) => _$ChannelUpdateRequestBodyVariant6FromJson(json);
+  ) => _$ChannelUpdateRequestBodyVariant7FromJson(json);
 
   Map<String, dynamic> toJson() =>
-      _$ChannelUpdateRequestBodyVariant6ToJson(this);
+      _$ChannelUpdateRequestBodyVariant7ToJson(this);
 }
 
 @JsonSerializable()

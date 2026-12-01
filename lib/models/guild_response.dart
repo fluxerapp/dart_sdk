@@ -28,35 +28,36 @@ part 'guild_response.g.dart';
 @JsonSerializable()
 class GuildResponse {
   const GuildResponse({
-    required this.badgeIds,
+    required this.features,
     required this.name,
     required this.ownerId,
     required this.splashCardAlignment,
     required this.id,
-    required this.nsfw,
-    required this.nsfwLevel,
-    required this.disabledOperations,
-    required this.mfaLevel,
-    required this.defaultMessageNotifications,
-    required this.verificationLevel,
-    required this.explicitContentFilter,
-    required this.features,
-    required this.afkTimeout,
     required this.contentWarningLevel,
+    required this.nsfw,
+    required this.disabledOperations,
+    required this.nsfwLevel,
+    required this.defaultMessageNotifications,
+    required this.mfaLevel,
+    required this.verificationLevel,
+    required this.badgeIds,
+    required this.afkTimeout,
+    required this.explicitContentFilter,
     required this.systemChannelFlags,
     this.systemChannelId,
     this.rulesChannelId,
     this.afkChannelId,
     this.vanityUrlCode,
+    this.maxStageVideoChannelUsers,
+    this.splashWidth,
     this.embedSplashHeight,
     this.embedSplashWidth,
     this.embedSplash,
     this.splashHeight,
     this.splash,
     this.bannerHeight,
-    this.bannerWidth,
-    this.contentWarningText,
     this.visiting,
+    this.bannerWidth,
     this.banner,
     this.icon,
     this.messageHistoryCutoff,
@@ -70,7 +71,7 @@ class GuildResponse {
     this.approximateMemberCount,
     this.approximatePresenceCount,
     this.threadsActive,
-    this.splashWidth,
+    this.contentWarningText,
   });
 
   factory GuildResponse.fromJson(Map<String, Object?> json) =>
@@ -156,6 +157,10 @@ class GuildResponse {
   /// AFK timeout in seconds before moving users to the AFK channel
   @JsonKey(name: 'afk_timeout', defaultValue: 0)
   final Int32Type afkTimeout;
+
+  /// Most participants a stage channel can have while speakers use video
+  @JsonKey(includeIfNull: false, name: 'max_stage_video_channel_users')
+  final Int32Type? maxStageVideoChannelUsers;
 
   /// Array of guild feature flags
   @JsonKey(defaultValue: <String>[])

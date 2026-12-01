@@ -14,6 +14,8 @@ import 'guild_announcement_channel_create_request_permission_overwrites.dart';
 import 'guild_announcement_channel_create_request_type_type.dart';
 import 'guild_voice_channel_create_request_permission_overwrites.dart';
 import 'guild_voice_channel_create_request_type_type.dart';
+import 'guild_stage_voice_channel_create_request_permission_overwrites.dart';
+import 'guild_stage_voice_channel_create_request_type_type.dart';
 import 'guild_category_channel_create_request_permission_overwrites.dart';
 import 'guild_category_channel_create_request_type_type.dart';
 import 'guild_link_channel_create_request_permission_overwrites.dart';
@@ -50,6 +52,7 @@ extension ChannelCreateRequestUnionDeserializer on ChannelCreateRequest {
       ChannelCreateRequest0: '0',
       ChannelCreateRequest5: '5',
       ChannelCreateRequest2: '2',
+      ChannelCreateRequest13: '13',
       ChannelCreateRequest4: '4',
       ChannelCreateRequest998: '998',
       ChannelCreateRequest15: '15',
@@ -71,6 +74,10 @@ extension ChannelCreateRequestUnionDeserializer on ChannelCreateRequest {
           when value == effective[ChannelCreateRequest2] ||
               valueAsString == effective[ChannelCreateRequest2]?.toString() =>
         ChannelCreateRequest2.fromJson(json),
+      _
+          when value == effective[ChannelCreateRequest13] ||
+              valueAsString == effective[ChannelCreateRequest13]?.toString() =>
+        ChannelCreateRequest13.fromJson(json),
       _
           when value == effective[ChannelCreateRequest4] ||
               valueAsString == effective[ChannelCreateRequest4]?.toString() =>
@@ -263,6 +270,59 @@ class ChannelCreateRequest2 extends ChannelCreateRequest {
 
   @override
   Map<String, dynamic> toJson() => _$ChannelCreateRequest2ToJson(this);
+}
+
+@JsonSerializable()
+class ChannelCreateRequest13 extends ChannelCreateRequest {
+  @JsonKey(includeIfNull: false)
+  final String? topic;
+  @JsonKey(includeIfNull: false)
+  final String? url;
+  @JsonKey(includeIfNull: false, name: 'parent_id')
+  final SnowflakeType? parentId;
+  @JsonKey(includeIfNull: false)
+  final int? bitrate;
+  @JsonKey(includeIfNull: false, name: 'user_limit')
+  final int? userLimit;
+  @JsonKey(includeIfNull: false, name: 'voice_connection_limit')
+  final int? voiceConnectionLimit;
+  @JsonKey(includeIfNull: false, name: 'permission_overwrites')
+  final List<GuildStageVoiceChannelCreateRequestPermissionOverwrites>?
+  permissionOverwrites;
+  @JsonKey(includeIfNull: false, name: 'rate_limit_per_user')
+  final int? rateLimitPerUser;
+  final bool nsfw;
+  @JsonKey(includeIfNull: false, name: 'nsfw_override')
+  final bool? nsfwOverride;
+  @JsonKey(includeIfNull: false, name: 'content_warning_level')
+  final ContentWarningLevelInput? contentWarningLevel;
+  @JsonKey(includeIfNull: false, name: 'content_warning_text')
+  final String? contentWarningText;
+  final GuildStageVoiceChannelCreateRequestTypeType type;
+  final String name;
+
+  const ChannelCreateRequest13({
+    this.topic,
+    this.url,
+    this.parentId,
+    this.bitrate,
+    this.userLimit,
+    this.voiceConnectionLimit,
+    this.permissionOverwrites,
+    this.rateLimitPerUser,
+    this.nsfw = false,
+    this.nsfwOverride,
+    this.contentWarningLevel,
+    this.contentWarningText,
+    required this.type,
+    required this.name,
+  });
+
+  factory ChannelCreateRequest13.fromJson(Map<String, dynamic> json) =>
+      _$ChannelCreateRequest13FromJson(json);
+
+  @override
+  Map<String, dynamic> toJson() => _$ChannelCreateRequest13ToJson(this);
 }
 
 @JsonSerializable()

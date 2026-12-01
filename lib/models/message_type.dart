@@ -32,6 +32,16 @@ enum MessageType {
   reply(19),
   @JsonValue(21)
   threadStarterMessage(21),
+  @JsonValue(27)
+  stageStart(27),
+  @JsonValue(28)
+  stageEnd(28),
+  @JsonValue(29)
+  stageSpeaker(29),
+  @JsonValue(30)
+  stageRaiseHand(30),
+  @JsonValue(31)
+  stageTopic(31),
 
   /// Default value for all unparsed values, allows backward compatibility when adding new values on the backend.
   $unknown(null);
