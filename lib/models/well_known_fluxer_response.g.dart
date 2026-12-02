@@ -90,6 +90,7 @@ WellKnownFluxerResponse _$WellKnownFluxerResponseFromJson(
             : InstanceAgePolicySchema.fromJson(v as Map<String, dynamic>),
       ),
       codename: $checkedConvert('codename', (v) => v as String?),
+      version: $checkedConvert('version', (v) => v as String?),
       notice: $checkedConvert(
         'notice',
         (v) => v == null
@@ -165,6 +166,7 @@ Map<String, dynamic> _$WellKnownFluxerResponseToJson(
 ) => <String, dynamic>{
   'codename': ?instance.codename,
   'api_code_version': instance.apiCodeVersion,
+  'version': ?instance.version,
   'endpoints': instance.endpoints,
   'captcha': instance.captcha,
   'features': instance.features,

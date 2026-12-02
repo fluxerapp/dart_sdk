@@ -41,6 +41,7 @@ class WellKnownFluxerResponse {
     required this.appPublic,
     required this.agePolicy,
     this.codename,
+    this.version,
     this.notice,
     this.domainMigration,
     this.guildBadges,
@@ -61,6 +62,10 @@ class WellKnownFluxerResponse {
   /// Version of the API server code
   @JsonKey(name: 'api_code_version', defaultValue: 0)
   final int apiCodeVersion;
+
+  /// Release version of the server, such as 2026.1201.31153, or dev for a local build
+  @JsonKey(includeIfNull: false)
+  final String? version;
   @JsonKey(defaultValue: _$missingInstanceEndpointsSchema)
   final InstanceEndpointsSchema endpoints;
   @JsonKey(defaultValue: _$missingInstanceCaptchaSchema)
