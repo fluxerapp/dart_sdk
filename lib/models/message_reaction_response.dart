@@ -14,7 +14,7 @@ class MessageReactionResponse {
   const MessageReactionResponse({
     required this.emoji,
     required this.count,
-    this.me,
+    required this.me,
   });
 
   factory MessageReactionResponse.fromJson(Map<String, Object?> json) =>
@@ -29,8 +29,8 @@ class MessageReactionResponse {
   final Int32Type count;
 
   /// Whether the current user has reacted with this emoji
-  @JsonKey(includeIfNull: false)
-  final bool? me;
+  @JsonKey(defaultValue: false)
+  final bool me;
 
   Map<String, Object?> toJson() => _$MessageReactionResponseToJson(this);
 }

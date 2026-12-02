@@ -17,7 +17,7 @@ MessageReactionResponse _$MessageReactionResponseFromJson(
           : MessageReactionResponseEmoji.fromJson(v as Map<String, dynamic>),
     ),
     count: $checkedConvert('count', (v) => (v as num?)?.toInt() ?? 0),
-    me: $checkedConvert('me', (v) => v as bool?),
+    me: $checkedConvert('me', (v) => v as bool? ?? false),
   );
   return val;
 });
@@ -27,5 +27,5 @@ Map<String, dynamic> _$MessageReactionResponseToJson(
 ) => <String, dynamic>{
   'emoji': instance.emoji,
   'count': instance.count,
-  'me': ?instance.me,
+  'me': instance.me,
 };
