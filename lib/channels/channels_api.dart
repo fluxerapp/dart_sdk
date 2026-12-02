@@ -8,6 +8,7 @@ import 'package:dio/dio.dart' hide Headers;
 import 'package:retrofit/retrofit.dart';
 import 'package:retrofit/error_logger.dart';
 
+import '../models/abort_multipart_attachment_upload_request.dart';
 import '../models/active_threads_response.dart';
 import '../models/allowed_mentions_request.dart';
 import '../models/archived_threads_response.dart';
@@ -140,6 +141,19 @@ abstract class ChannelsApi {
   requestPresignedMessageAttachmentUploads({
     @Path('channel_id') required SnowflakeType channelId,
     @Body() required PresignedAttachmentUploadRequest body,
+  });
+
+  /// Abort multipart attachment uploads.
+  ///
+  /// Aborts multipart attachment uploads that will not be completed, so their uploaded parts are discarded. Uploads that are unknown, already completed or not owned by the caller are ignored. Returns 204 No Content.
+  ///
+  /// [channelId] - The ID of the channel.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @POST('/channels/{channel_id}/attachments/abort')
+  Future<void> abortMultipartMessageAttachmentUploads({
+    @Path('channel_id') required SnowflakeType channelId,
+    @Body() required AbortMultipartAttachmentUploadRequest body,
   });
 
   /// Finalize multipart attachment uploads.

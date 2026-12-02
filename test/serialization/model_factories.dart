@@ -5,6 +5,8 @@ import 'package:fluxer_dart/export.dart';
 
 final Map<String, Object Function(Map<String, Object?>)>
 tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
+  'AbortMultipartAttachmentUploadRequest':
+      AbortMultipartAttachmentUploadRequest.fromJson,
   'AccountHandoffRedeemRequest': AccountHandoffRedeemRequest.fromJson,
   'AccountHandoffRequest': AccountHandoffRequest.fromJson,
   'AccountHandoffResponse': AccountHandoffResponse.fromJson,
