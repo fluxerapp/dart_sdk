@@ -651,61 +651,98 @@ class GatewayStageCounts {
   final bool? videoEnabled;
 }
 
-class GatewayStageAudienceItem {
-  const GatewayStageAudienceItem({required this.voiceState, this.member});
+class GatewayStageAudienceUser {
+  const GatewayStageAudienceUser({
+    this.username,
+    this.discriminator,
+    this.globalName,
+    this.avatar,
+    this.avatarColor,
+    this.bot = false,
+    this.flags = 0,
+  });
 
-  factory GatewayStageAudienceItem.fromJson(Map<String, dynamic> json) {
-    final Object? member = json['member'];
-    return GatewayStageAudienceItem(
-      voiceState: VoiceState.fromJson(
-        json['voice_state'] as Map<String, dynamic>,
-      ),
-      member: member is Map ? _voiceStateMember(member) : null,
+  factory GatewayStageAudienceUser.fromJson(Map<String, dynamic> json) {
+    return GatewayStageAudienceUser(
+      username: json['username'] as String?,
+      discriminator: json['discriminator'] as String?,
+      globalName: json['global_name'] as String?,
+      avatar: json['avatar'] as String?,
+      avatarColor: (json['avatar_color'] as num?)?.toInt(),
+      bot: json['bot'] as bool? ?? false,
+      flags: (json['flags'] as num?)?.toInt() ?? 0,
     );
   }
 
-  final VoiceState voiceState;
-  final GuildMemberResponse? member;
+  final String? username;
+  final String? discriminator;
+  final String? globalName;
+  final String? avatar;
+  final int? avatarColor;
+  final bool bot;
+  final int flags;
+}
+
+class GatewayStageAudienceRow {
+  const GatewayStageAudienceRow({
+    required this.userId,
+    required this.connectionId,
+    required this.suppress,
+    required this.user,
+    this.requestToSpeakTimestamp,
+    this.moderator = false,
+    this.nick,
+    this.avatar,
+  });
+
+  factory GatewayStageAudienceRow.fromJson(Map<String, dynamic> json) {
+    final Object? user = json['user'];
+    return GatewayStageAudienceRow(
+      userId: json['user_id'] as String,
+      connectionId: json['connection_id'] as String? ?? '',
+      suppress: json['suppress'] as bool? ?? true,
+      requestToSpeakTimestamp: json['request_to_speak_timestamp'] as String?,
+      moderator: json['moderator'] as bool? ?? false,
+      user: user is Map<String, dynamic>
+          ? GatewayStageAudienceUser.fromJson(user)
+          : const GatewayStageAudienceUser(),
+      nick: json['nick'] as String?,
+      avatar: json['avatar'] as String?,
+    );
+  }
+
+  final String userId;
+  final String connectionId;
+  final bool suppress;
+  final String? requestToSpeakTimestamp;
+  final bool moderator;
+  final GatewayStageAudienceUser user;
+  final String? nick;
+  final String? avatar;
 }
 
 sealed class GatewayStageAudienceOp {
   const GatewayStageAudienceOp();
 
   static GatewayStageAudienceOp? fromJson(Map<String, dynamic> json) {
-    switch (json['op']) {
-      case 'SYNC':
-        final List<dynamic> range = json['range'] as List<dynamic>;
-        return GatewayStageAudienceSyncOp(
-          start: (range[0] as num).toInt(),
-          end: (range[1] as num).toInt(),
-          items: (json['items'] as List<dynamic>? ?? const <dynamic>[])
-              .map(
-                (e) => GatewayStageAudienceItem.fromJson(
-                  e as Map<String, dynamic>,
-                ),
-              )
-              .toList(),
-        );
-      case 'INSERT':
-        return GatewayStageAudienceInsertOp(
-          index: (json['index'] as num).toInt(),
-          item: GatewayStageAudienceItem.fromJson(
-            json['item'] as Map<String, dynamic>,
-          ),
-        );
-      case 'UPDATE':
-        return GatewayStageAudienceUpdateOp(
-          index: (json['index'] as num).toInt(),
-          item: GatewayStageAudienceItem.fromJson(
-            json['item'] as Map<String, dynamic>,
-          ),
-        );
-      case 'DELETE':
-        return GatewayStageAudienceDeleteOp(
-          index: (json['index'] as num).toInt(),
-        );
+    if (json['op'] != 'SYNC') {
+      return null;
     }
-    return null;
+    final Object? range = json['range'];
+    if (range is! List || range.length < 2) {
+      return null;
+    }
+    final List<GatewayStageAudienceRow> items = <GatewayStageAudienceRow>[];
+    for (final Object? raw in json['items'] as List<dynamic>? ?? const []) {
+      if (raw is Map<String, dynamic> && raw['user_id'] is String) {
+        items.add(GatewayStageAudienceRow.fromJson(raw));
+      }
+    }
+    return GatewayStageAudienceSyncOp(
+      start: (range[0] as num).toInt(),
+      end: (range[1] as num).toInt(),
+      items: items,
+    );
   }
 }
 
@@ -718,25 +755,5 @@ class GatewayStageAudienceSyncOp extends GatewayStageAudienceOp {
 
   final int start;
   final int end;
-  final List<GatewayStageAudienceItem> items;
-}
-
-class GatewayStageAudienceInsertOp extends GatewayStageAudienceOp {
-  const GatewayStageAudienceInsertOp({required this.index, required this.item});
-
-  final int index;
-  final GatewayStageAudienceItem item;
-}
-
-class GatewayStageAudienceUpdateOp extends GatewayStageAudienceOp {
-  const GatewayStageAudienceUpdateOp({required this.index, required this.item});
-
-  final int index;
-  final GatewayStageAudienceItem item;
-}
-
-class GatewayStageAudienceDeleteOp extends GatewayStageAudienceOp {
-  const GatewayStageAudienceDeleteOp({required this.index});
-
-  final int index;
+  final List<GatewayStageAudienceRow> items;
 }

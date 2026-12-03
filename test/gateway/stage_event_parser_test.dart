@@ -35,15 +35,7 @@ void main() {
     expect((queued as VoiceJoinQueuedEvent).retryAfterMs, 1500);
   });
 
-  test('parses audience list ops and request timestamps', () {
-    final Map<String, dynamic> item = {
-      'voice_state': {
-        'user_id': 'u1',
-        'channel_id': 'c1',
-        'suppress': true,
-        'request_to_speak_timestamp': '2026-12-01T10:00:00.000Z',
-      },
-    };
+  test('parses flat audience rows from SYNC ops', () {
     final GatewayEvent event = parser.parse('STAGE_AUDIENCE_LIST_UPDATE', {
       'guild_id': 'g1',
       'channel_id': 'c1',
@@ -52,22 +44,44 @@ void main() {
         {
           'op': 'SYNC',
           'range': [0, 99],
-          'items': [item],
+          'items': [
+            {
+              'user_id': 'u1',
+              'connection_id': 'conn1',
+              'suppress': true,
+              'request_to_speak_timestamp': '2026-12-01T10:00:00.000Z',
+              'user': {'username': 'alice', 'global_name': 'Alice'},
+              'nick': 'Al',
+            },
+            {
+              'user_id': 'u2',
+              'connection_id': 'conn2',
+              'suppress': false,
+              'moderator': true,
+              'user': <String, dynamic>{},
+            },
+          ],
         },
-        {'op': 'INSERT', 'index': 1, 'item': item},
-        {'op': 'DELETE', 'index': 0},
+        {'op': 'INSERT', 'index': 1},
       ],
     });
     expect(event, isA<StageAudienceListUpdateEvent>());
     final StageAudienceListUpdateEvent update =
         event as StageAudienceListUpdateEvent;
-    expect(update.ops, hasLength(3));
+    expect(update.ops, hasLength(1));
     final GatewayStageAudienceSyncOp sync =
-        update.ops.first as GatewayStageAudienceSyncOp;
-    expect(
-      sync.items.single.voiceState.requestToSpeakTimestamp,
-      '2026-12-01T10:00:00.000Z',
-    );
+        update.ops.single as GatewayStageAudienceSyncOp;
+    expect(sync.start, 0);
+    expect(sync.end, 99);
+    final GatewayStageAudienceRow first = sync.items.first;
+    expect(first.requestToSpeakTimestamp, '2026-12-01T10:00:00.000Z');
+    expect(first.user.username, 'alice');
+    expect(first.nick, 'Al');
+    expect(first.moderator, isFalse);
+    final GatewayStageAudienceRow second = sync.items.last;
+    expect(second.suppress, isFalse);
+    expect(second.moderator, isTrue);
+    expect(second.user.username, isNull);
   });
 
   test('reads stage support from READY-adjacent payloads', () {
