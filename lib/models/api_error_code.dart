@@ -131,6 +131,8 @@ enum ApiErrorCode {
   channelHasThreads('CHANNEL_HAS_THREADS'),
   @JsonValue('CHANNEL_TYPE_CONVERSION_NOT_SUPPORTED')
   channelTypeConversionNotSupported('CHANNEL_TYPE_CONVERSION_NOT_SUPPORTED'),
+  @JsonValue('CLIENT_UPDATE_REQUIRED')
+  clientUpdateRequired('CLIENT_UPDATE_REQUIRED'),
   @JsonValue('COMMUNICATION_DISABLED')
   communicationDisabled('COMMUNICATION_DISABLED'),
   @JsonValue('COMMUNITY_MEMBER_DMS_DISABLED')
