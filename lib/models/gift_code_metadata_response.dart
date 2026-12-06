@@ -20,6 +20,7 @@ class GiftCodeMetadataResponse {
     required this.createdBy,
     required this.rules,
     required this.createdAt,
+    required this.purchasedAt,
     required this.state,
     required this.shareCode,
     required this.linkExpiresAt,
@@ -56,6 +57,10 @@ class GiftCodeMetadataResponse {
   /// Timestamp when the gift code was created
   @JsonKey(name: 'created_at', defaultValue: _$missingDateTime)
   final DateTime createdAt;
+
+  /// When the gift was bought, in UTC
+  @JsonKey(name: 'purchased_at', defaultValue: _$missingDateTime)
+  final DateTime purchasedAt;
 
   /// Timestamp when the gift code was redeemed
   @JsonKey(includeIfNull: false, name: 'redeemed_at')

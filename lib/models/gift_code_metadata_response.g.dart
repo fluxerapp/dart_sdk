@@ -40,6 +40,10 @@ GiftCodeMetadataResponse _$GiftCodeMetadataResponseFromJson(
         'created_at',
         (v) => v == null ? _$missingDateTime() : DateTime.parse(v as String),
       ),
+      purchasedAt: $checkedConvert(
+        'purchased_at',
+        (v) => v == null ? _$missingDateTime() : DateTime.parse(v as String),
+      ),
       state: $checkedConvert(
         'state',
         (v) => v == null
@@ -69,6 +73,7 @@ GiftCodeMetadataResponse _$GiftCodeMetadataResponseFromJson(
     'durationQuantity': 'duration_quantity',
     'createdBy': 'created_by',
     'createdAt': 'created_at',
+    'purchasedAt': 'purchased_at',
     'shareCode': 'share_code',
     'linkExpiresAt': 'link_expires_at',
     'redeemedAt': 'redeemed_at',
@@ -85,6 +90,7 @@ Map<String, dynamic> _$GiftCodeMetadataResponseToJson(
   'created_by': instance.createdBy,
   'rules': instance.rules,
   'created_at': instance.createdAt.toIso8601String(),
+  'purchased_at': instance.purchasedAt.toIso8601String(),
   'redeemed_at': ?instance.redeemedAt?.toIso8601String(),
   'redeemed_by': ?instance.redeemedBy,
   'state': instance.state,
