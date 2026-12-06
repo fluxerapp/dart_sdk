@@ -20,7 +20,7 @@ part 'user_private_response.g.dart';
 @JsonSerializable()
 class UserPrivateResponse {
   const UserPrivateResponse({
-    required this.banner,
+    required this.bannerColor,
     required this.username,
     required this.discriminator,
     required this.globalName,
@@ -29,7 +29,7 @@ class UserPrivateResponse {
     required this.privacyAgreedAt,
     required this.termsAgreedAt,
     required this.flags,
-    required this.pendingBulkMessageDeletion,
+    required this.unreadGiftInventoryCount,
     required this.isStaff,
     required this.acls,
     required this.traits,
@@ -41,8 +41,8 @@ class UserPrivateResponse {
     required this.accentColor,
     required this.hasEverPurchased,
     required this.hasDismissedPremiumOnboarding,
+    required this.banner,
     required this.id,
-    required this.bannerColor,
     required this.mfaEnabled,
     required this.nsfwAllowed,
     required this.verified,
@@ -64,18 +64,18 @@ class UserPrivateResponse {
     required this.premiumEnabledOverride,
     required this.premiumPerksDisabled,
     required this.lastVoiceActivitySharingChangeAt,
-    required this.unreadGiftInventoryCount,
+    required this.pendingBulkMessageDeletion,
     required this.passwordLastChangedAt,
     this.operatorPassSince,
-    this.operatorPassBadgeTimestampHidden,
     this.profileRestricted,
+    this.operatorPassBadgeHidden,
     this.accountLimited,
     this.authenticatorTypes,
     this.timezonePrivacyFlags,
     this.timezone,
     this.emailBounced,
-    this.operatorPassBadgeHidden,
     this.mentionFlags,
+    this.operatorPassBadgeTimestampHidden,
     this.matureContentUnlocked,
     this.system,
     this.bot,
@@ -84,6 +84,7 @@ class UserPrivateResponse {
     this.verificationNeed,
     this.hasPassword,
     this.dateOfBirthRequired,
+    this.dateOfBirthSkippable,
     this.hasAgeRange,
     this.operatorPassBadgeCountHidden,
   });
@@ -343,6 +344,10 @@ class UserPrivateResponse {
   /// Whether the account still has to enter its date of birth, which clients ask for before anything else
   @JsonKey(includeIfNull: false, name: 'date_of_birth_required')
   final bool? dateOfBirthRequired;
+
+  /// Whether clients ask for the date of birth with an option to skip it. An account that skips is treated as an adult and is not asked again
+  @JsonKey(includeIfNull: false, name: 'date_of_birth_skippable')
+  final bool? dateOfBirthSkippable;
 
   /// Whether the account unlocked mature content in the iOS or Android app, where the Apple or Google account confirmed that the person is an adult. What the account shared is not included
   @JsonKey(includeIfNull: false, name: 'has_age_range')

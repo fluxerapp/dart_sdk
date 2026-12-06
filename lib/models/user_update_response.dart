@@ -20,25 +20,33 @@ part 'user_update_response.g.dart';
 @JsonSerializable()
 class UserUpdateResponse {
   const UserUpdateResponse({
-    required this.bannerColor,
+    required this.mfaEnabled,
     required this.username,
     required this.discriminator,
     required this.globalName,
     required this.avatar,
     required this.avatarColor,
+    required this.privacyAgreedAt,
+    required this.pendingBulkMessageDeletion,
     required this.flags,
+    required this.unreadGiftInventoryCount,
     required this.isStaff,
     required this.acls,
     required this.traits,
     required this.email,
+    required this.hasUnreadGiftInventory,
     required this.hasVerifiedPhone,
     required this.bio,
     required this.pronouns,
     required this.accentColor,
+    required this.hasEverPurchased,
+    required this.hasDismissedPremiumOnboarding,
     required this.banner,
+    required this.bannerColor,
     required this.id,
-    required this.mfaEnabled,
+    required this.nsfwAllowed,
     required this.verified,
+    required this.requiredActions,
     required this.premiumType,
     required this.premiumSince,
     required this.premiumUntil,
@@ -55,20 +63,11 @@ class UserUpdateResponse {
     required this.premiumPurchaseDisabled,
     required this.premiumEnabledOverride,
     required this.premiumPerksDisabled,
-    required this.hasUnreadGiftInventory,
-    required this.hasEverPurchased,
-    required this.privacyAgreedAt,
-    required this.pendingBulkMessageDeletion,
-    required this.termsAgreedAt,
-    required this.hasDismissedPremiumOnboarding,
-    required this.unreadGiftInventoryCount,
-    required this.nsfwAllowed,
-    required this.requiredActions,
     required this.lastVoiceActivitySharingChangeAt,
+    required this.termsAgreedAt,
     required this.passwordLastChangedAt,
     this.operatorPassSince,
-    this.operatorPassBadgeCountHidden,
-    this.authSessionIdHash,
+    this.operatorPassBadgeTimestampHidden,
     this.operatorPassBadgeHidden,
     this.accountLimited,
     this.authenticatorTypes,
@@ -76,18 +75,20 @@ class UserUpdateResponse {
     this.timezone,
     this.emailBounced,
     this.mentionFlags,
-    this.matureContentUnlocked,
     this.system,
+    this.matureContentUnlocked,
+    this.operatorPassBadgeCountHidden,
     this.bot,
     this.claimed,
     this.accountTier,
     this.verificationNeed,
     this.hasPassword,
     this.dateOfBirthRequired,
+    this.dateOfBirthSkippable,
     this.hasAgeRange,
     this.profileRestricted,
     this.token,
-    this.operatorPassBadgeTimestampHidden,
+    this.authSessionIdHash,
   });
 
   factory UserUpdateResponse.fromJson(Map<String, Object?> json) =>
@@ -345,6 +346,10 @@ class UserUpdateResponse {
   /// Whether the account still has to enter its date of birth, which clients ask for before anything else
   @JsonKey(includeIfNull: false, name: 'date_of_birth_required')
   final bool? dateOfBirthRequired;
+
+  /// Whether clients ask for the date of birth with an option to skip it. An account that skips is treated as an adult and is not asked again
+  @JsonKey(includeIfNull: false, name: 'date_of_birth_skippable')
+  final bool? dateOfBirthSkippable;
 
   /// Whether the account unlocked mature content in the iOS or Android app, where the Apple or Google account confirmed that the person is an adult. What the account shared is not included
   @JsonKey(includeIfNull: false, name: 'has_age_range')

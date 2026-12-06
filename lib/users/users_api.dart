@@ -288,6 +288,12 @@ abstract class UsersApi {
     @Body() required DateOfBirthUpdateRequest body,
   });
 
+  /// Skip the date of birth.
+  ///
+  /// Skips the date of birth step when the instance asks for a date of birth but lets people skip it. The account is not asked again and is treated as an adult until it sets a date of birth. Returns 403 DATE_OF_BIRTH_REQUIRED when the instance requires a date of birth, and 409 DATE_OF_BIRTH_ALREADY_SET when the account has one. Returns the updated account and the community to open next, when an invite was used at sign-up.
+  @POST('/users/@me/date-of-birth/skip')
+  Future<DateOfBirthUpdateResponse> skipUserDateOfBirth();
+
   /// Delete current user account.
   ///
   /// Schedules the deletion of the current user's account and personal data after the instance's grace period, or right away when immediate is true. Signing in before the deletion runs cancels it. Messages the account sent are anonymized unless delete_messages is true, in which case they are deleted with the account. Requires sudo mode verification. The response has the time the deletion runs.
