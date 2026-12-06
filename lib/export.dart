@@ -263,7 +263,6 @@ export 'models/update_premium_perks_disabled_request.dart';
 export 'models/current_subscription_price_response.dart';
 export 'models/change_subscription_request.dart';
 export 'models/operator_pass_wall_response.dart';
-export 'models/operator_pass_waitlist_unsubscribe_response.dart';
 export 'models/operator_pass_visionary_turn_on_request.dart';
 export 'models/operator_pass_passes_response.dart';
 export 'models/operator_pass_state_response.dart';

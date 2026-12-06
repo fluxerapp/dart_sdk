@@ -627,8 +627,6 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
       OperatorPassVisionaryTurnOnRequestWallWallVariant1.fromJson,
   'OperatorPassVisionaryTurnOnRequestWallWallVariant2':
       OperatorPassVisionaryTurnOnRequestWallWallVariant2.fromJson,
-  'OperatorPassWaitlistUnsubscribeResponse':
-      OperatorPassWaitlistUnsubscribeResponse.fromJson,
   'OperatorPassWallOperatorResponse': OperatorPassWallOperatorResponse.fromJson,
   'OperatorPassWallResponse': OperatorPassWallResponse.fromJson,
   'OperatorPassWithdrawRequest': OperatorPassWithdrawRequest.fromJson,

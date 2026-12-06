@@ -25,7 +25,6 @@ import '../models/operator_pass_purchase_list_response.dart';
 import '../models/operator_pass_purchase_response.dart';
 import '../models/operator_pass_state_response.dart';
 import '../models/operator_pass_visionary_turn_on_request.dart';
-import '../models/operator_pass_waitlist_unsubscribe_response.dart';
 import '../models/operator_pass_wall_response.dart';
 import '../models/operator_pass_withdraw_request.dart';
 
@@ -240,21 +239,6 @@ abstract class OperatorPassApi {
   Future<OperatorPassPassesResponse> turnOnOperatorPassVisionary({
     @Body() required OperatorPassVisionaryTurnOnRequest body,
   });
-
-  /// Open Operator Pass waitlist unsubscribe page.
-  ///
-  /// Redirects a mail client that opens the unsubscribe link of the Operator Pass launch email to the unsubscribe page. Nothing changes until a mail client sends the one-click POST.
-  @GET('/operator-pass/waitlist/unsubscribe')
-  Future<void> openOperatorPassWaitlistUnsubscribe();
-
-  /// Leave Operator Pass waitlist.
-  ///
-  /// Deletes the waitlist entry that the token from the Operator Pass launch email belongs to. Supports one-click unsubscribe from mail clients.
-  ///
-  /// [token] - Unsubscribe token from the email.
-  @POST('/operator-pass/waitlist/unsubscribe')
-  Future<OperatorPassWaitlistUnsubscribeResponse>
-  unsubscribeOperatorPassWaitlist({@Query('token') String? token});
 
   /// Get Operators' wall.
   ///
