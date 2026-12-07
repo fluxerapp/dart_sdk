@@ -1063,7 +1063,7 @@ abstract class ChannelsApi {
 
   /// Start a stage.
   ///
-  /// Start a stage in a stage channel. Needs MANAGE_CHANNELS, MUTE_MEMBERS and MOVE_MEMBERS on the channel. send_start_notification also needs MENTION_EVERYONE. Fires STAGE_INSTANCE_CREATE and supports X-Audit-Log-Reason.
+  /// Start a stage in a stage channel. Needs MODERATE_STAGE, or MANAGE_CHANNELS, MUTE_MEMBERS and MOVE_MEMBERS together, on the channel. send_start_notification also needs MENTION_EVERYONE. Fires STAGE_INSTANCE_CREATE and supports X-Audit-Log-Reason.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/stage-instances')
@@ -1083,7 +1083,7 @@ abstract class ChannelsApi {
 
   /// Update a stage.
   ///
-  /// Change the topic of a live stage. Needs MANAGE_CHANNELS, MUTE_MEMBERS and MOVE_MEMBERS on the channel. Fires STAGE_INSTANCE_UPDATE and supports X-Audit-Log-Reason.
+  /// Change the topic of a live stage. Needs MODERATE_STAGE, or MANAGE_CHANNELS, MUTE_MEMBERS and MOVE_MEMBERS together, on the channel. Fires STAGE_INSTANCE_UPDATE and supports X-Audit-Log-Reason.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -1096,11 +1096,11 @@ abstract class ChannelsApi {
 
   /// End a stage.
   ///
-  /// End a live stage. Speakers move to the audience and nobody is disconnected. With disconnect_all=true everyone in the stage is disconnected, which also needs MOVE_MEMBERS. Needs MANAGE_CHANNELS, MUTE_MEMBERS and MOVE_MEMBERS on the channel. Fires STAGE_INSTANCE_DELETE and supports X-Audit-Log-Reason.
+  /// End a live stage. Speakers move to the audience and nobody is disconnected. With disconnect_all=true everyone in the stage is disconnected. Needs MODERATE_STAGE, or MANAGE_CHANNELS, MUTE_MEMBERS and MOVE_MEMBERS together, on the channel. Fires STAGE_INSTANCE_DELETE and supports X-Audit-Log-Reason.
   ///
   /// [channelId] - The ID of the channel.
   ///
-  /// [disconnectAll] - Fluxer extension. Also disconnects everyone in the stage. Needs MOVE_MEMBERS.
+  /// [disconnectAll] - Fluxer extension. Also disconnects everyone in the stage.
   @DELETE('/stage-instances/{channel_id}')
   Future<void> deleteStageInstance({
     @Path('channel_id') required SnowflakeType channelId,

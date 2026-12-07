@@ -45,7 +45,7 @@ class VoiceStateUpdateSelfRequest {
   @JsonKey(name: 'channel_id', defaultValue: '')
   final SnowflakeType channelId;
 
-  /// Whether the user is in the audience. Setting false needs MUTE_MEMBERS
+  /// Whether the user is in the audience. Setting false needs MUTE_MEMBERS or MODERATE_STAGE
   @JsonKey(includeIfNull: false)
   final bool? suppress;
   @JsonKey(includeFromJson: false, includeToJson: false)
