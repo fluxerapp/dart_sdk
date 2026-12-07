@@ -119,6 +119,8 @@ This SDK is generated from the [Fluxer OpenAPI spec](https://github.com/fluxerap
 
 The Regenerate SDK workflow is used to synchronise.
 
+Protocol constants in `package:fluxer_dart/constants.dart` and `GatewayOpcodes` are generated from `fluxer/packages/constants` by `scripts/constants_sdk.sh generate`, which needs Node.js and a fluxer checkout at `../fluxer` (or `FLUXER_DIR`). The Regenerate SDK workflow runs it too.
+
 ## Testing
 
 ```bash
