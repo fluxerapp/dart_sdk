@@ -15,7 +15,6 @@ class AppAttestChallengeRequest {
   factory AppAttestChallengeRequest.fromJson(Map<String, Object?> json) =>
       _$AppAttestChallengeRequestFromJson(json);
 
-  /// What the challenge will be used for
   @JsonKey(defaultValue: AppAttestChallengeRequestPurposePurpose.$unknown)
   final AppAttestChallengeRequestPurposePurpose purpose;
 

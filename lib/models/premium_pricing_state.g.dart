@@ -16,6 +16,12 @@ PremiumPricingState _$PremiumPricingStateFromJson(Map<String, dynamic> json) =>
               ? null
               : PriceIdsResponse.fromJson(v as Map<String, dynamic>),
         ),
+        announcement: $checkedConvert(
+          'announcement',
+          (v) => v == null
+              ? null
+              : PremiumPriceAnnouncement.fromJson(v as Map<String, dynamic>),
+        ),
       );
       return val;
     }, fieldKeyMap: const {'countryCode': 'country_code'});
@@ -25,4 +31,5 @@ Map<String, dynamic> _$PremiumPricingStateToJson(
 ) => <String, dynamic>{
   'country_code': instance.countryCode,
   'localized': instance.localized,
+  'announcement': instance.announcement,
 };

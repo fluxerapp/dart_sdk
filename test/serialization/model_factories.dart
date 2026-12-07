@@ -682,6 +682,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
       PremiumBillingPaymentMethodResponse.fromJson,
   'PremiumBillingSubscriptionResponse':
       PremiumBillingSubscriptionResponse.fromJson,
+  'PremiumPriceAnnouncement': PremiumPriceAnnouncement.fromJson,
   'PremiumPricingState': PremiumPricingState.fromJson,
   'PremiumStateResponse': PremiumStateResponse.fromJson,
   'PremiumStateResponseActual': PremiumStateResponseActual.fromJson,

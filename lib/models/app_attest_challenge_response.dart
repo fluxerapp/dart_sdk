@@ -16,11 +16,8 @@ class AppAttestChallengeResponse {
   factory AppAttestChallengeResponse.fromJson(Map<String, Object?> json) =>
       _$AppAttestChallengeResponseFromJson(json);
 
-  /// Single use challenge, 32 bytes as unpadded base64url
   @JsonKey(defaultValue: '')
   final String challenge;
-
-  /// When the challenge stops working
   @JsonKey(name: 'expires_at', defaultValue: _$missingDateTime)
   final DateTime expiresAt;
 

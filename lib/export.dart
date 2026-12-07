@@ -688,6 +688,7 @@ export 'models/user_premium_types.dart';
 export 'models/pending_subscription_change_kind.dart';
 export 'models/list_price_switch_ineligibility_reason.dart';
 export 'models/billing_document_kind.dart';
+export 'models/premium_price_announcement.dart';
 export 'models/store_environment.dart';
 export 'models/store_purchase_state.dart';
 export 'models/store_billing_cycle.dart';

@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// What the challenge will be used for
 @JsonEnum()
 enum AppAttestChallengeRequestPurposePurpose {
   @JsonValue('attest')
