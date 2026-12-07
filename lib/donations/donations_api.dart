@@ -6,6 +6,7 @@ import 'package:dio/dio.dart' hide Headers;
 import 'package:retrofit/retrofit.dart';
 import 'package:retrofit/error_logger.dart';
 
+import '../models/donation_cancel_request.dart';
 import '../models/donation_checkout_request.dart';
 import '../models/donation_checkout_response.dart';
 import '../models/donation_request_link_request.dart';
@@ -15,6 +16,16 @@ part 'donations_api.g.dart';
 @RestApi()
 abstract class DonationsApi {
   factory DonationsApi(Dio dio, {String? baseUrl}) = _DonationsApi;
+
+  /// Cancel a recurring donation with a receipt link.
+  ///
+  /// Checks the signed cancel link from a recurring donation receipt and sets the donation to end at the close of the current billing period. Opening a link for a donation that already ends changes nothing.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @POST('/donations/cancel')
+  Future<void> cancelDonationWithLink({
+    @Body() required DonationCancelRequest body,
+  });
 
   /// Create donation checkout session.
   ///

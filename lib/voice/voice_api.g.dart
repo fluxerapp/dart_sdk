@@ -181,14 +181,11 @@ class _VoiceApi implements VoiceApi {
   }
 
   @override
-  Future<void> createVoiceP2pConnectionReports({
-    required VoiceP2pConnectionReportsRequest body,
-  }) async {
+  Future<void> createVoiceP2pConnectionReports() async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(body.toJson());
+    const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<void>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(

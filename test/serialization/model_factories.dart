@@ -199,6 +199,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'DomainMigrationAssignmentResponse':
       DomainMigrationAssignmentResponse.fromJson,
   'DomainMigrationDiscoveryResponse': DomainMigrationDiscoveryResponse.fromJson,
+  'DonationCancelRequest': DonationCancelRequest.fromJson,
   'DonationCheckoutRequest': DonationCheckoutRequest.fromJson,
   'DonationCheckoutResponse': DonationCheckoutResponse.fromJson,
   'DonationRequestLinkRequest': DonationRequestLinkRequest.fromJson,
@@ -921,9 +922,6 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'VoiceJoinResponse': VoiceJoinResponse.fromJson,
   'VoiceNodeResponse': VoiceNodeResponse.fromJson,
   'VoiceP2pAssignmentResponse': VoiceP2pAssignmentResponse.fromJson,
-  'VoiceP2pConnectionReportsRequest': VoiceP2pConnectionReportsRequest.fromJson,
-  'VoiceP2pConnectionReportsRequestReports':
-      VoiceP2pConnectionReportsRequestReports.fromJson,
   'VoiceServerHealthResponse': VoiceServerHealthResponse.fromJson,
   'VoiceStateResponse': VoiceStateResponse.fromJson,
   'VoiceStateUpdateSelfRequest': VoiceStateUpdateSelfRequest.fromJson,

@@ -14,7 +14,6 @@ import '../models/voice_join_preview_response.dart';
 import '../models/voice_join_request.dart';
 import '../models/voice_join_response.dart';
 import '../models/voice_node_response.dart';
-import '../models/voice_p2p_connection_reports_request.dart';
 
 part 'voice_api.g.dart';
 
@@ -79,11 +78,8 @@ abstract class VoiceApi {
 
   /// Report peer-to-peer connection outcomes.
   ///
-  /// Records how peer connections of a peer-to-peer voice call settled, one report for each remote peer. Fluxer adds the request address, its country and the client platform of the session.
-  ///
-  /// [body] - Name not received - field will be skipped.
+  /// Deprecated. Stores nothing. Returns 204 No Content.
+  @Deprecated('This method is marked as deprecated')
   @POST('/voice/p2p/connection-reports')
-  Future<void> createVoiceP2pConnectionReports({
-    @Body() required VoiceP2pConnectionReportsRequest body,
-  });
+  Future<void> createVoiceP2pConnectionReports();
 }

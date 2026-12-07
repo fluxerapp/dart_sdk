@@ -12,19 +12,18 @@ part 'donation_checkout_request.g.dart';
 @JsonSerializable()
 class DonationCheckoutRequest {
   const DonationCheckoutRequest({
-    required this.email,
     required this.amountCents,
     required this.currency,
     required this.interval,
-    this.isBusiness,
+    this.email,
   });
 
   factory DonationCheckoutRequest.fromJson(Map<String, Object?> json) =>
       _$DonationCheckoutRequestFromJson(json);
 
-  /// Donor email address
-  @JsonKey(defaultValue: '')
-  final String email;
+  /// Donor email address. Required for a recurring donation. A one-time donation ignores it and Stripe Checkout asks for the email.
+  @JsonKey(includeIfNull: false)
+  final String? email;
 
   /// Donation amount in minor units for the selected currency
   @JsonKey(name: 'amount_cents', defaultValue: 0)
@@ -37,10 +36,6 @@ class DonationCheckoutRequest {
   /// Billing interval (null for one-time donation)
   @JsonKey(includeIfNull: true)
   final DonationCheckoutRequestIntervalInterval? interval;
-
-  /// Whether the donation is from a business. When true, Stripe Checkout requires a billing address for tax invoicing. When false or omitted, billing address collection is left to Stripe.
-  @JsonKey(includeIfNull: false, name: 'is_business')
-  final bool? isBusiness;
 
   Map<String, Object?> toJson() => _$DonationCheckoutRequestToJson(this);
 }
