@@ -331,6 +331,8 @@ enum ApiErrorCode {
   globalIpBanned('GLOBAL_IP_BANNED'),
   @JsonValue('GLOBAL_IP_TEMPORARILY_BANNED')
   globalIpTemporarilyBanned('GLOBAL_IP_TEMPORARILY_BANNED'),
+  @JsonValue('GLOBAL_NETWORK_NOT_ALLOWED')
+  globalNetworkNotAllowed('GLOBAL_NETWORK_NOT_ALLOWED'),
   @JsonValue('IP_BAN_DECLINED')
   ipBanDeclined('IP_BAN_DECLINED'),
   @JsonValue('IP_BAN_LINKED_TO_DECISION')
