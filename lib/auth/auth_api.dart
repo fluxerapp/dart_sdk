@@ -74,6 +74,12 @@ part 'auth_api.g.dart';
 abstract class AuthApi {
   factory AuthApi(Dio dio, {String? baseUrl}) = _AuthApi;
 
+  /// Revoke admin access.
+  ///
+  /// Signs the current user out of the admin panel and deletes the admin API keys they created, except keys the instance marks as service keys. Admin ACLs stay as they are. Logging out every other session does the same for users with admin ACLs.
+  @POST('/auth/admin-access/revoke')
+  Future<void> revokeAdminAccess();
+
   /// Authorize IP address.
   ///
   /// Verify and authorize a new IP address using the confirmation code sent via email. Completes IP authorization flow.
