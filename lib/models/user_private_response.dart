@@ -313,7 +313,7 @@ class UserPrivateResponse {
   final UserPrivateResponsePendingBulkMessageDeletion?
   pendingBulkMessageDeletion;
 
-  /// Whether mature content is unlocked for the account in regions where a date of birth typed in is not enough for mature content. It is true when the account unlocked mature content in the iOS or Android app, when staff set it, or when the account already had mature content unlocked before. The app unlock never applies on a self-hosted instance
+  /// Whether media in 18+ channels shows without blur for the account in regions where it is blurred by default. It is true when the iOS or Android app confirmed the account's age, when staff set it, or when the account already had it before. The app confirmation never applies on a self-hosted instance
   @JsonKey(includeIfNull: false, name: 'mature_content_unlocked')
   final bool? matureContentUnlocked;
 
@@ -349,7 +349,7 @@ class UserPrivateResponse {
   @JsonKey(includeIfNull: false, name: 'date_of_birth_skippable')
   final bool? dateOfBirthSkippable;
 
-  /// Whether the account unlocked mature content in the iOS or Android app, where the Apple or Google account confirmed that the person is an adult. What the account shared is not included
+  /// Whether the iOS or Android app confirmed through the Apple or Google account that the person is an adult. What the account shared is not included
   @JsonKey(includeIfNull: false, name: 'has_age_range')
   final bool? hasAgeRange;
 

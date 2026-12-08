@@ -17,6 +17,7 @@ class GeolocationResponse {
     required this.longitude,
     required this.ageRestrictedGeos,
     required this.ageBlockedGeos,
+    required this.ageBlurGeos,
   });
 
   factory GeolocationResponse.fromJson(Map<String, Object?> json) =>
@@ -38,13 +39,17 @@ class GeolocationResponse {
   @JsonKey(includeIfNull: true)
   final String? longitude;
 
-  /// Locations where a date of birth typed in is not enough for mature content
+  /// Always empty. Kept for older apps
   @JsonKey(defaultValue: <GeoEntry>[])
   final List<GeoEntry> ageRestrictedGeos;
 
-  /// Locations where mature content is unavailable
+  /// Always empty. Kept for older apps
   @JsonKey(defaultValue: <GeoEntry>[])
   final List<GeoEntry> ageBlockedGeos;
+
+  /// Locations where 18+ media is blurred by default for people who have not confirmed their age
+  @JsonKey(defaultValue: <GeoEntry>[])
+  final List<GeoEntry> ageBlurGeos;
 
   Map<String, Object?> toJson() => _$GeolocationResponseToJson(this);
 }

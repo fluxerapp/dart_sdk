@@ -170,7 +170,7 @@ abstract class UsersApi {
 
   /// Remove the stored age range.
   ///
-  /// Removes the stored age range with the time it was received. After that, mature content is locked again in regions where a date of birth typed in is not enough for mature content. The date of birth and settings do not change. When no age range is stored, the request still succeeds. Returns the updated user.
+  /// Removes the stored age range with the time it was received. After that, media in 18+ channels is blurred by default again in regions where that applies. The date of birth and settings do not change. When no age range is stored, the request still succeeds. Returns the updated user.
   @DELETE('/users/@me/age-range')
   Future<UserPrivateResponse> removeAgeRange();
 

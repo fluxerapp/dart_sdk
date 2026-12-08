@@ -28,7 +28,7 @@ class InstanceAgePolicyGeoSchema {
   @JsonKey(includeIfNull: true, name: 'region_code')
   final String? regionCode;
 
-  /// Whether the region restricts or blocks access
+  /// `restrict` when media in 18+ channels is blurred by default. `block` is never sent and is kept for older apps
   @JsonKey(defaultValue: InstanceAgePolicyActionSchema.$unknown)
   final InstanceAgePolicyActionSchema action;
 

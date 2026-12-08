@@ -29,6 +29,14 @@ GeolocationResponse _$GeolocationResponseFromJson(Map<String, dynamic> json) =>
                   .toList() ??
               [],
         ),
+        ageBlurGeos: $checkedConvert(
+          'ageBlurGeos',
+          (v) =>
+              (v as List<dynamic>?)
+                  ?.map((e) => GeoEntry.fromJson(e as Map<String, dynamic>))
+                  .toList() ??
+              [],
+        ),
       );
       return val;
     });
@@ -42,4 +50,5 @@ Map<String, dynamic> _$GeolocationResponseToJson(
   'longitude': instance.longitude,
   'ageRestrictedGeos': instance.ageRestrictedGeos,
   'ageBlockedGeos': instance.ageBlockedGeos,
+  'ageBlurGeos': instance.ageBlurGeos,
 };
