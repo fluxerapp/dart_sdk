@@ -423,6 +423,8 @@ enum ApiErrorCode {
   nsfwContentAgeRestricted('NSFW_CONTENT_AGE_RESTRICTED'),
   @JsonValue('PASSKEY_AUTHENTICATION_FAILED')
   passkeyAuthenticationFailed('PASSKEY_AUTHENTICATION_FAILED'),
+  @JsonValue('PASSKEY_CONFIRMATION_REQUIRED')
+  passkeyConfirmationRequired('PASSKEY_CONFIRMATION_REQUIRED'),
   @JsonValue('PREMIUM_PURCHASE_BLOCKED')
   premiumPurchaseBlocked('PREMIUM_PURCHASE_BLOCKED'),
   @JsonValue('PREVIEW_MUST_BE_JPEG')

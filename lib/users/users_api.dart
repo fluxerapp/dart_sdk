@@ -824,7 +824,7 @@ abstract class UsersApi {
 
   /// Set WebAuthn two-factor authentication.
   ///
-  /// Choose whether registered passkeys are required as a second factor when signing in with email and password. Enabling requires at least one registered credential and mints backup codes when the account has none. Requires sudo mode verification.
+  /// Choose whether registered passkeys are required as a second factor when signing in with email and password. Enabling requires a passkey check in the same request (mfa_method webauthn with webauthn_response and webauthn_challenge from the sudo WebAuthn options) and mints backup codes when the account has none. Disabling requires sudo mode verification.
   ///
   /// [body] - Name not received - field will be skipped.
   @PUT('/users/@me/mfa/webauthn/two-factor')
