@@ -18,19 +18,12 @@ class OperatorPassReleaseResponse {
   factory OperatorPassReleaseResponse.fromJson(Map<String, Object?> json) =>
       _$OperatorPassReleaseResponseFromJson(json);
 
-  /// The year of the list, as in The Operators of 2026
   @JsonKey(defaultValue: 0)
   final int year;
-
-  /// The tag of the Fluxer release the list shipped in
   @JsonKey(defaultValue: '')
   final String tag;
-
-  /// When the release shipped
   @JsonKey(name: 'released_at', defaultValue: _$missingDateTime)
   final DateTime releasedAt;
-
-  /// Names in the list, sorted
   @JsonKey(defaultValue: <String>[])
   final List<String> names;
 

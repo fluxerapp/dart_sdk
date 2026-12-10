@@ -13,7 +13,6 @@ class DonationRequestLinkRequest {
   factory DonationRequestLinkRequest.fromJson(Map<String, Object?> json) =>
       _$DonationRequestLinkRequestFromJson(json);
 
-  /// Email address to send the magic link to
   @JsonKey(defaultValue: '')
   final String email;
 

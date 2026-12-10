@@ -21,19 +21,12 @@ class DonationCheckoutRequest {
   factory DonationCheckoutRequest.fromJson(Map<String, Object?> json) =>
       _$DonationCheckoutRequestFromJson(json);
 
-  /// Donor email address. Required for a recurring donation. A one-time donation ignores it and Stripe Checkout asks for the email.
   @JsonKey(includeIfNull: false)
   final String? email;
-
-  /// Donation amount in minor units for the selected currency
   @JsonKey(name: 'amount_cents', defaultValue: 0)
   final int amountCents;
-
-  /// Currency for the donation
   @JsonKey(defaultValue: DonationCurrency.$unknown)
   final DonationCurrency currency;
-
-  /// Billing interval (null for one-time donation)
   @JsonKey(includeIfNull: true)
   final DonationCheckoutRequestIntervalInterval? interval;
 

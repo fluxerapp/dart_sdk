@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// Operator Pass sale phase
 @JsonEnum()
 enum OperatorPassPhaseSchema {
   @JsonValue('early_bird')

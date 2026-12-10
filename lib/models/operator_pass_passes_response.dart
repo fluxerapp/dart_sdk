@@ -27,35 +27,20 @@ class OperatorPassPassesResponse {
   factory OperatorPassPassesResponse.fromJson(Map<String, Object?> json) =>
       _$OperatorPassPassesResponseFromJson(json);
 
-  /// How many passes the account holds now
   @JsonKey(defaultValue: 0)
   final int count;
-
-  /// The public count of valid held passes and purchases passed on. It is zero without active benefits.
   @JsonKey(includeIfNull: false, name: 'recognition_count')
   final int? recognitionCount;
-
-  /// Passes the account holds, oldest first
   @JsonKey(defaultValue: <OperatorPassUnitResponse>[])
   final List<OperatorPassUnitResponse> passes;
-
-  /// Open offers to the account
   @JsonKey(name: 'incoming_offers', defaultValue: <OperatorPassOfferResponse>[])
   final List<OperatorPassOfferResponse> incomingOffers;
-
-  /// Open offers the account made
   @JsonKey(name: 'outgoing_offers', defaultValue: <OperatorPassOfferResponse>[])
   final List<OperatorPassOfferResponse> outgoingOffers;
-
-  /// Completed offers the account made, the passes it passed on, oldest first
   @JsonKey(includeIfNull: false, name: 'passed_on')
   final List<OperatorPassOfferResponse>? passedOn;
-
-  /// The Operator Pass that comes with Visionary. Left out when the account never had Visionary
   @JsonKey(includeIfNull: false)
   final OperatorPassVisionaryResponse? visionary;
-
-  /// The place in Fluxer Labs that comes with the pass
   @JsonKey(defaultValue: _$missingOperatorPassLabsResponse)
   final OperatorPassLabsResponse labs;
 

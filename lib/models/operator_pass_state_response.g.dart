@@ -58,6 +58,7 @@ OperatorPassStateResponse _$OperatorPassStateResponseFromJson(
             ? null
             : OperatorPassPurchaseBlockedReasonSchema.fromJson(v as String),
       ),
+      sellerPhone: $checkedConvert('seller_phone', (v) => v as String?),
     );
     return val;
   },
@@ -66,6 +67,7 @@ OperatorPassStateResponse _$OperatorPassStateResponseFromJson(
     'maxQuantity': 'max_quantity',
     'withdrawalRule': 'withdrawal_rule',
     'purchaseBlockedReason': 'purchase_blocked_reason',
+    'sellerPhone': 'seller_phone',
   },
 );
 
@@ -81,4 +83,5 @@ Map<String, dynamic> _$OperatorPassStateResponseToJson(
   'quote': instance.quote,
   'holder': instance.holder,
   'purchase_blocked_reason': instance.purchaseBlockedReason,
+  'seller_phone': ?instance.sellerPhone,
 };

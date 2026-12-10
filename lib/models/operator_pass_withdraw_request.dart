@@ -13,7 +13,6 @@ class OperatorPassWithdrawRequest {
   factory OperatorPassWithdrawRequest.fromJson(Map<String, Object?> json) =>
       _$OperatorPassWithdrawRequestFromJson(json);
 
-  /// Name of the buyer who withdraws
   @JsonKey(defaultValue: '')
   final String name;
 

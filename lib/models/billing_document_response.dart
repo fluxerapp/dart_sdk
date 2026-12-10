@@ -4,8 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-import 'billing_document_kind.dart';
-import 'billing_document_response_flow_flow.dart';
 import 'snowflake_string_type.dart';
 
 part 'billing_document_response.g.dart';
@@ -30,15 +28,17 @@ class BillingDocumentResponse {
   @JsonKey(defaultValue: '')
   final SnowflakeStringType id;
 
-  /// The document number, for example OP-000123
+  /// The document number
   @JsonKey(defaultValue: '')
   final String number;
-  @JsonKey(defaultValue: BillingDocumentKind.$unknown)
-  final BillingDocumentKind kind;
+
+  /// What the document is, such as a receipt, an invoice or a credit note
+  @JsonKey(defaultValue: '')
+  final String kind;
 
   /// What was bought or given
-  @JsonKey(defaultValue: BillingDocumentResponseFlowFlow.$unknown)
-  final BillingDocumentResponseFlowFlow flow;
+  @JsonKey(defaultValue: '')
+  final String flow;
 
   /// When the document was issued, in ISO 8601
   @JsonKey(name: 'issued_at', defaultValue: '')

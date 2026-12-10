@@ -18,11 +18,8 @@ class StorePurchaseClaimResponse {
   factory StorePurchaseClaimResponse.fromJson(Map<String, Object?> json) =>
       _$StorePurchaseClaimResponseFromJson(json);
 
-  /// The claimed purchase
   @JsonKey(defaultValue: _$missingStorePurchaseResponse)
   final StorePurchaseResponse purchase;
-
-  /// Gift code minted by a gift purchase, null otherwise
   @JsonKey(includeIfNull: true, name: 'gift_code')
   final String? giftCode;
 

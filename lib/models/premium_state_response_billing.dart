@@ -43,8 +43,6 @@ class PremiumStateResponseBilling {
   final ListPriceSwitchState listPriceSwitch;
   @JsonKey(includeIfNull: true)
   final PremiumBillingSubscriptionResponse? subscription;
-
-  /// Invoices, receipts, credit notes and refund notes Fluxer issued to the account, newest first
   @JsonKey(defaultValue: <BillingDocumentResponse>[])
   final List<BillingDocumentResponse> documents;
   @JsonKey(

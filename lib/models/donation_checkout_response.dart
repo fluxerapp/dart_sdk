@@ -13,7 +13,6 @@ class DonationCheckoutResponse {
   factory DonationCheckoutResponse.fromJson(Map<String, Object?> json) =>
       _$DonationCheckoutResponseFromJson(json);
 
-  /// Stripe checkout URL to redirect the user to
   @JsonKey(defaultValue: '')
   final String url;
 

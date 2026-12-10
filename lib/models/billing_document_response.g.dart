@@ -15,18 +15,8 @@ BillingDocumentResponse _$BillingDocumentResponseFromJson(
     final val = BillingDocumentResponse(
       id: $checkedConvert('id', (v) => v as SnowflakeStringType? ?? ''),
       number: $checkedConvert('number', (v) => v as String? ?? ''),
-      kind: $checkedConvert(
-        'kind',
-        (v) => v == null
-            ? BillingDocumentKind.$unknown
-            : BillingDocumentKind.fromJson(v as String),
-      ),
-      flow: $checkedConvert(
-        'flow',
-        (v) => v == null
-            ? BillingDocumentResponseFlowFlow.$unknown
-            : BillingDocumentResponseFlowFlow.fromJson(v as String),
-      ),
+      kind: $checkedConvert('kind', (v) => v as String? ?? ''),
+      flow: $checkedConvert('flow', (v) => v as String? ?? ''),
       issuedAt: $checkedConvert('issued_at', (v) => v as String? ?? ''),
       total: $checkedConvert('total', (v) => (v as num?)?.toInt() ?? 0),
       currency: $checkedConvert('currency', (v) => v as String? ?? ''),

@@ -23,23 +23,16 @@ class OperatorPassCertificateResponse {
   factory OperatorPassCertificateResponse.fromJson(Map<String, Object?> json) =>
       _$OperatorPassCertificateResponseFromJson(json);
 
-  /// The certificate number
   @JsonKey(defaultValue: 0)
   final int number;
   @JsonKey(defaultValue: OperatorPassCertificateStatusSchema.$unknown)
   final OperatorPassCertificateStatusSchema status;
-
-  /// The name on the newest copy of the page, null when the page is cancelled
   @JsonKey(includeIfNull: true)
   final String? name;
   @JsonKey(defaultValue: OperatorPassCertificateSourceSchema.$unknown)
   final OperatorPassCertificateSourceSchema source;
-
-  /// When the pass was paid for, or the date the account got Visionary for a Visionary page
   @JsonKey(name: 'paid_at', defaultValue: _$missingDateTime)
   final DateTime paidAt;
-
-  /// When the newest copy of the page, which carries this link, was issued, null when the page is cancelled
   @JsonKey(includeIfNull: true, name: 'issued_at')
   final DateTime? issuedAt;
 

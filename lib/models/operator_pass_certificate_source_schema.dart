@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// How the pass on an Operator certificate page was obtained
 @JsonEnum()
 enum OperatorPassCertificateSourceSchema {
   @JsonValue('purchase')

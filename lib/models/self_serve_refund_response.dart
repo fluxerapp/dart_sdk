@@ -34,24 +34,16 @@ class SelfServeRefundResponse {
   final String? chargeId;
   @JsonKey(includeIfNull: true, name: 'refund_id')
   final String? refundId;
-
-  /// Amount actually refunded so far across every refunded payment, in the currency minor unit; 0 until the provider confirms success, null when the store does not report it
   @JsonKey(includeIfNull: true, name: 'refunded_amount_cents')
   final int? refundedAmountCents;
   @JsonKey(includeIfNull: true, name: 'invoice_amount_paid_cents')
   final int? invoiceAmountPaidCents;
   @JsonKey(includeIfNull: true)
   final String? currency;
-
-  /// Subscription that was cancelled along with the refund, when applicable
   @JsonKey(includeIfNull: true, name: 'subscription_id')
   final String? subscriptionId;
-
-  /// Provider status of the refund (e.g. pending, succeeded, failed); money only moved once succeeded
   @JsonKey(includeIfNull: true)
   final String? status;
-
-  /// Who took the payment that was refunded
   @JsonKey(defaultValue: SelfServeRefundProvider.$unknown)
   final SelfServeRefundProvider provider;
 

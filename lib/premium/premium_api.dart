@@ -111,44 +111,24 @@ abstract class PremiumApi {
     @Query('distribution') DistributionQueryParam? distribution,
   });
 
-  /// Get in-app purchase context.
-  ///
-  /// Returns the account token and the App Store and Google Play products the mobile apps may sell, plus the reason a new subscription is blocked, if any.
   @GET('/premium/store')
   Future<StoreBillingContextResponse> getStoreBillingContext();
 
-  /// Claim App Store transaction.
-  ///
-  /// Verifies a StoreKit 2 signed transaction, links the purchase to the authenticated account and applies it. Calling it again for the same purchase returns the same result. Finish the transaction after a 200 or a 400 or 403 error. Leave it unfinished after a 429, a 5xx or a network failure.
-  ///
   /// [body] - Name not received - field will be skipped.
   @POST('/premium/store/app-store/transactions')
   Future<StorePurchaseClaimResponse> claimAppStoreTransaction({
     @Body() required ClaimAppStoreTransactionRequest body,
   });
 
-  /// Claim Google Play purchase.
-  ///
-  /// Verifies a Google Play purchase token, links the purchase to the authenticated account, acknowledges it and applies it. Calling it again for the same purchase returns the same result.
-  ///
   /// [body] - Name not received - field will be skipped.
   @POST('/premium/store/google-play/purchases')
   Future<StorePurchaseClaimResponse> claimGooglePlayPurchase({
     @Body() required ClaimGooglePlayPurchaseRequest body,
   });
 
-  /// List in-app purchases.
-  ///
-  /// Returns the App Store and Google Play purchases linked to the authenticated account.
   @GET('/premium/store/purchases')
   Future<StorePurchaseListResponse> listStorePurchases();
 
-  /// Release in-app subscription.
-  ///
-  /// Unlinks an App Store or Google Play subscription from the authenticated account so another account can claim it. Requires sudo mode.
-  ///
-  /// [purchaseId] - The ID of the store purchase.
-  ///
   /// [body] - Name not received - field will be skipped.
   @DELETE('/premium/store/purchases/{purchase_id}')
   Future<void> releaseStorePurchase({
@@ -162,9 +142,6 @@ abstract class PremiumApi {
   @POST('/premium/switch-to-list-price')
   Future<SwitchToListPriceResponse> switchSubscriptionToListPrice();
 
-  /// Rejoin visionary guild.
-  ///
-  /// Adds the authenticated user back to the visionary community guild after premium re-subscription.
   @POST('/premium/visionary/rejoin')
   Future<void> rejoinVisionaryGuild();
 }

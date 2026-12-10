@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// Operator Pass price currency
 @JsonEnum()
 enum OperatorPassCurrencySchema {
   @JsonValue('USD')

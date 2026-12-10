@@ -13,7 +13,6 @@ class OperatorPassLabsGreetingRequest {
   factory OperatorPassLabsGreetingRequest.fromJson(Map<String, Object?> json) =>
       _$OperatorPassLabsGreetingRequestFromJson(json);
 
-  /// Whether the system user welcomes the account by name in #operators in Fluxer Labs when a pass is delivered
   @JsonKey(defaultValue: false)
   final bool greeting;
 

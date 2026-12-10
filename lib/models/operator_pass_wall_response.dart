@@ -18,11 +18,8 @@ class OperatorPassWallResponse {
   factory OperatorPassWallResponse.fromJson(Map<String, Object?> json) =>
       _$OperatorPassWallResponseFromJson(json);
 
-  /// The wall version, it rises with every published change
   @JsonKey(defaultValue: 0)
   final int version;
-
-  /// Every Operator on the wall in display order: the highest tier first, then by when the Operator got their first pass, with business listings last in order of their first pass
   @JsonKey(defaultValue: <OperatorPassWallOperatorResponse>[])
   final List<OperatorPassWallOperatorResponse> operators;
 

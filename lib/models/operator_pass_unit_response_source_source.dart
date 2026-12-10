@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// How the account got the pass
 @JsonEnum()
 enum OperatorPassUnitResponseSourceSource {
   @JsonValue('purchase')

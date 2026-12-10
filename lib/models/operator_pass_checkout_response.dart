@@ -17,15 +17,10 @@ class OperatorPassCheckoutResponse {
   factory OperatorPassCheckoutResponse.fromJson(Map<String, Object?> json) =>
       _$OperatorPassCheckoutResponseFromJson(json);
 
-  /// Stripe checkout URL to redirect the buyer to
   @JsonKey(defaultValue: '')
   final String url;
-
-  /// ID of the Stripe checkout session, to look the purchase up with GET /operator-pass/purchases
   @JsonKey(name: 'session_id', defaultValue: '')
   final String sessionId;
-
-  /// When the checkout session expires if nobody pays
   @JsonKey(name: 'expires_at', defaultValue: _$missingDateTime)
   final DateTime expiresAt;
 

@@ -18,15 +18,10 @@ class OperatorPassPurchaseResponsePages {
     Map<String, Object?> json,
   ) => _$OperatorPassPurchaseResponsePagesFromJson(json);
 
-  /// ID of the pass the page belongs to
   @JsonKey(name: 'pass_id', defaultValue: '')
   final String passId;
-
-  /// The name on the newest copy of this page, which is the name chosen at checkout unless the page was issued again with a new name
   @JsonKey(defaultValue: '')
   final String name;
-
-  /// The private link of this page on the marketing site, which shows the page and opens its PDF. Null when the page has no link
   @JsonKey(includeIfNull: true, name: 'certificate_url')
   final String? certificateUrl;
 

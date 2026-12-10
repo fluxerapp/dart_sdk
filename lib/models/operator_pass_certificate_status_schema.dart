@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// Status of an Operator certificate page
 @JsonEnum()
 enum OperatorPassCertificateStatusSchema {
   @JsonValue('valid')

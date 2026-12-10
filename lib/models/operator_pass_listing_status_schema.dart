@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// Whether the holder is on the Operators' wall
 @JsonEnum()
 enum OperatorPassListingStatusSchema {
   @JsonValue('listed')

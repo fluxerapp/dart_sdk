@@ -22,10 +22,7 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
       globalName: $checkedConvert('global_name', (v) => v as String?),
       avatar: $checkedConvert('avatar', (v) => v as String?),
       avatarColor: $checkedConvert('avatar_color', (v) => (v as num?)?.toInt()),
-      privacyAgreedAt: $checkedConvert(
-        'privacy_agreed_at',
-        (v) => v as String?,
-      ),
+      termsAgreedAt: $checkedConvert('terms_agreed_at', (v) => v as String?),
       pendingBulkMessageDeletion: $checkedConvert(
         'pending_bulk_message_deletion',
         (v) => v == null
@@ -139,7 +136,10 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
         'last_voice_activity_sharing_change_at',
         (v) => v as String?,
       ),
-      termsAgreedAt: $checkedConvert('terms_agreed_at', (v) => v as String?),
+      privacyAgreedAt: $checkedConvert(
+        'privacy_agreed_at',
+        (v) => v as String?,
+      ),
       passwordLastChangedAt: $checkedConvert(
         'password_last_changed_at',
         (v) => v as String?,
@@ -180,11 +180,17 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
         'mature_content_unlocked',
         (v) => v as bool?,
       ),
+      bot: $checkedConvert('bot', (v) => v as bool?),
       operatorPassBadgeCountHidden: $checkedConvert(
         'operator_pass_badge_count_hidden',
         (v) => v as bool?,
       ),
-      bot: $checkedConvert('bot', (v) => v as bool?),
+      extensions: $checkedConvert(
+        'extensions',
+        (v) => (v as Map<String, dynamic>?)?.map(
+          (k, e) => MapEntry(k, e as Map<String, dynamic>),
+        ),
+      ),
       claimed: $checkedConvert('claimed', (v) => v as bool?),
       accountTier: $checkedConvert(
         'account_tier',
@@ -222,7 +228,7 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
     'mfaEnabled': 'mfa_enabled',
     'globalName': 'global_name',
     'avatarColor': 'avatar_color',
-    'privacyAgreedAt': 'privacy_agreed_at',
+    'termsAgreedAt': 'terms_agreed_at',
     'pendingBulkMessageDeletion': 'pending_bulk_message_deletion',
     'unreadGiftInventoryCount': 'unread_gift_inventory_count',
     'isStaff': 'is_staff',
@@ -251,7 +257,7 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
     'premiumEnabledOverride': 'premium_enabled_override',
     'premiumPerksDisabled': 'premium_perks_disabled',
     'lastVoiceActivitySharingChangeAt': 'last_voice_activity_sharing_change_at',
-    'termsAgreedAt': 'terms_agreed_at',
+    'privacyAgreedAt': 'privacy_agreed_at',
     'passwordLastChangedAt': 'password_last_changed_at',
     'operatorPassSince': 'operator_pass_since',
     'operatorPassBadgeTimestampHidden': 'operator_pass_badge_timestamp_hidden',
@@ -338,6 +344,7 @@ Map<String, dynamic> _$UserUpdateResponseToJson(
   'mature_content_unlocked': ?instance.matureContentUnlocked,
   'terms_agreed_at': instance.termsAgreedAt,
   'privacy_agreed_at': instance.privacyAgreedAt,
+  'extensions': ?instance.extensions,
   'claimed': ?instance.claimed,
   'account_tier': ?instance.accountTier,
   'verification_need': ?instance.verificationNeed,

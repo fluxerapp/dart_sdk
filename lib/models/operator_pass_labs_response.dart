@@ -23,31 +23,18 @@ class OperatorPassLabsResponse {
   factory OperatorPassLabsResponse.fromJson(Map<String, Object?> json) =>
       _$OperatorPassLabsResponseFromJson(json);
 
-  /// Whether the system user welcomes the account by name in #operators in Fluxer Labs when a pass is delivered. On unless the account turned it off
   @JsonKey(defaultValue: false)
   final bool greeting;
-
-  /// Whether the account gets the Fluxer Labs roles that open #operators. On unless the account turned it off. When off, no role update adds them back
   @JsonKey(name: 'show_operators', defaultValue: false)
   final bool showOperators;
-
-  /// Whether the account was already welcomed in #operators. Nobody is welcomed twice
   @JsonKey(defaultValue: false)
   final bool greeted;
-
-  /// Whether the account left Fluxer Labs or was removed from it, so passes no longer add it to Labs
   @JsonKey(defaultValue: false)
   final bool left;
-
-  /// Whether the account is in Fluxer Labs now
   @JsonKey(defaultValue: false)
   final bool member;
-
-  /// ID of the Fluxer Labs community, null when it is not set up
   @JsonKey(includeIfNull: true, name: 'guild_id')
   final SnowflakeStringType? guildId;
-
-  /// ID of the #operators channel in Fluxer Labs, null when it is not set up
   @JsonKey(includeIfNull: true, name: 'operators_channel_id')
   final SnowflakeStringType? operatorsChannelId;
 

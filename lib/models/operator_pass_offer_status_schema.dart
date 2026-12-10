@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// Pass it on offer status
 @JsonEnum()
 enum OperatorPassOfferStatusSchema {
   @JsonValue('pending')

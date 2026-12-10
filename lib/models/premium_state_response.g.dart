@@ -45,6 +45,12 @@ PremiumStateResponse _$PremiumStateResponseFromJson(
           ? null
           : PremiumStoreSubscriptionState.fromJson(v as Map<String, dynamic>),
     ),
+    extensions: $checkedConvert(
+      'extensions',
+      (v) => (v as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, e as Map<String, dynamic>),
+      ),
+    ),
   );
   return val;
 }, fieldKeyMap: const {'subscriptionProvider': 'subscription_provider'});
@@ -58,4 +64,5 @@ Map<String, dynamic> _$PremiumStateResponseToJson(
   'pricing': instance.pricing,
   'store': ?instance.store,
   'subscription_provider': instance.subscriptionProvider,
+  'extensions': ?instance.extensions,
 };

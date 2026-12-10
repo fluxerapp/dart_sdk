@@ -24,29 +24,20 @@ class StoreBillingContextResponse {
   factory StoreBillingContextResponse.fromJson(Map<String, Object?> json) =>
       _$StoreBillingContextResponseFromJson(json);
 
-  /// Lowercase UUID for this account. Pass it as appAccountToken on App Store purchases and as obfuscatedAccountId on Google Play purchases
   @JsonKey(name: 'app_account_token', defaultValue: '')
   final String appAccountToken;
-
-  /// App Store purchase settings
   @JsonKey(
     name: 'app_store',
     defaultValue: _$missingStoreBillingContextResponseAppStore,
   )
   final StoreBillingContextResponseAppStore appStore;
-
-  /// Google Play purchase settings
   @JsonKey(
     name: 'google_play',
     defaultValue: _$missingStoreBillingContextResponseGooglePlay,
   )
   final StoreBillingContextResponseGooglePlay googlePlay;
-
-  /// Why this account cannot buy a subscription right now, null when it can
   @JsonKey(includeIfNull: true, name: 'purchase_blocked_reason')
   final StorePurchaseBlockedReason? purchaseBlockedReason;
-
-  /// Provider of the active subscription that blocks a new one, null when nothing blocks
   @JsonKey(includeIfNull: true, name: 'blocking_provider')
   final StoreBlockingProvider? blockingProvider;
 

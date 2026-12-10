@@ -26,7 +26,7 @@ class UserUpdateResponse {
     required this.globalName,
     required this.avatar,
     required this.avatarColor,
-    required this.privacyAgreedAt,
+    required this.termsAgreedAt,
     required this.pendingBulkMessageDeletion,
     required this.flags,
     required this.unreadGiftInventoryCount,
@@ -64,7 +64,7 @@ class UserUpdateResponse {
     required this.premiumEnabledOverride,
     required this.premiumPerksDisabled,
     required this.lastVoiceActivitySharingChangeAt,
-    required this.termsAgreedAt,
+    required this.privacyAgreedAt,
     required this.passwordLastChangedAt,
     this.operatorPassSince,
     this.operatorPassBadgeTimestampHidden,
@@ -77,8 +77,9 @@ class UserUpdateResponse {
     this.mentionFlags,
     this.system,
     this.matureContentUnlocked,
-    this.operatorPassBadgeCountHidden,
     this.bot,
+    this.operatorPassBadgeCountHidden,
+    this.extensions,
     this.claimed,
     this.accountTier,
     this.verificationNeed,
@@ -222,7 +223,7 @@ class UserUpdateResponse {
   @JsonKey(includeIfNull: true, name: 'premium_lifetime_sequence')
   final Int32Type? premiumLifetimeSequence;
 
-  /// ISO8601 timestamp at which grace access ends after premium_until passes: after a failed renewal payment (7 days from the renewal for monthly plans, 14 for yearly), after a subscription ends (3 days), or during an App Store or Google Play grace period. Perks stay active and the original premium_since is kept on resubscribe until this timestamp passes. Null when no grace is recorded, in which case access lasts 3 days after premium_until.
+  /// ISO8601 timestamp at which grace access ends after premium_until passes: after a failed renewal payment (7 days from the renewal for monthly plans, 14 for yearly), after a subscription ends (3 days), or during an app store grace period. Perks stay active and the original premium_since is kept on resubscribe until this timestamp passes. Null when no grace is recorded, in which case access lasts 3 days after premium_until.
   @JsonKey(includeIfNull: true, name: 'premium_grace_ends_at')
   final String? premiumGraceEndsAt;
 
@@ -326,6 +327,8 @@ class UserUpdateResponse {
   /// ISO8601 timestamp of when the user was last shown the current privacy policy. People are informed of it, they do not agree to it
   @JsonKey(includeIfNull: true, name: 'privacy_agreed_at')
   final String? privacyAgreedAt;
+  @JsonKey(includeIfNull: false)
+  final Map<String, Map<String, dynamic>>? extensions;
 
   /// Whether the account can be signed in to again from another device: an email on instances that sign in with an email, a password otherwise
   @JsonKey(includeIfNull: false)

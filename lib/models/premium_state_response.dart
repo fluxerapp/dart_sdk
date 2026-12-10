@@ -22,6 +22,7 @@ class PremiumStateResponse {
     required this.pricing,
     required this.subscriptionProvider,
     this.store,
+    this.extensions,
   });
 
   factory PremiumStateResponse.fromJson(Map<String, Object?> json) =>
@@ -35,14 +36,14 @@ class PremiumStateResponse {
   final PremiumStateResponseBilling billing;
   @JsonKey(defaultValue: _$missingPremiumPricingState)
   final PremiumPricingState pricing;
-
-  /// Active App Store or Google Play subscription, null when no store subscription is active
   @JsonKey(includeIfNull: false)
   final PremiumStoreSubscriptionState? store;
 
   /// Billing platform that owns the current recurring subscription, null for gift, lifetime or no subscription. When a Stripe and a store subscription are both active, the one paid through later
   @JsonKey(includeIfNull: true, name: 'subscription_provider')
   final PremiumSubscriptionProvider? subscriptionProvider;
+  @JsonKey(includeIfNull: false)
+  final Map<String, Map<String, dynamic>>? extensions;
 
   Map<String, Object?> toJson() => _$PremiumStateResponseToJson(this);
 }

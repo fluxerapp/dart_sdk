@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// Operator Pass status
 @JsonEnum()
 enum OperatorPassUnitStatusSchema {
   @JsonValue('held')

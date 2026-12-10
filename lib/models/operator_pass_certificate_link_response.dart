@@ -14,7 +14,6 @@ class OperatorPassCertificateLinkResponse {
     Map<String, Object?> json,
   ) => _$OperatorPassCertificateLinkResponseFromJson(json);
 
-  /// The new private link of the certificate page
   @JsonKey(name: 'certificate_url', defaultValue: '')
   final String certificateUrl;
 

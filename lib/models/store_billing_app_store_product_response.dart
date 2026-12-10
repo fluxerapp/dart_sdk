@@ -19,11 +19,8 @@ class StoreBillingAppStoreProductResponse {
     Map<String, Object?> json,
   ) => _$StoreBillingAppStoreProductResponseFromJson(json);
 
-  /// App Store product identifier
   @JsonKey(name: 'product_id', defaultValue: '')
   final String productId;
-
-  /// Fluxer product this App Store product sells
   @JsonKey(defaultValue: StoreSlot.$unknown)
   final StoreSlot slot;
 

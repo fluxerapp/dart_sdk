@@ -34,55 +34,30 @@ class StorePurchaseResponse {
   factory StorePurchaseResponse.fromJson(Map<String, Object?> json) =>
       _$StorePurchaseResponseFromJson(json);
 
-  /// The unique identifier (snowflake) for this store purchase
   @JsonKey(defaultValue: '')
   final SnowflakeStringType id;
-
-  /// Store the purchase was made in
   @JsonKey(defaultValue: StoreProvider.$unknown)
   final StoreProvider provider;
-
-  /// Whether the purchase is a subscription or a gift
   @JsonKey(defaultValue: StorePurchaseKind.$unknown)
   final StorePurchaseKind kind;
-
-  /// Fluxer product the purchase is for
   @JsonKey(defaultValue: StoreSlot.$unknown)
   final StoreSlot slot;
-
-  /// Store product identifier
   @JsonKey(name: 'product_id', defaultValue: '')
   final String productId;
-
-  /// Whether the purchase was a real purchase or a test purchase
   @JsonKey(defaultValue: StoreEnvironment.$unknown)
   final StoreEnvironment environment;
-
-  /// Current state of the purchase
   @JsonKey(defaultValue: StorePurchaseState.$unknown)
   final StorePurchaseState state;
-
-  /// Whether the purchase currently grants Plutonium
   @JsonKey(defaultValue: false)
   final bool entitled;
-
-  /// When the paid period ends, null for gifts
   @JsonKey(includeIfNull: true, name: 'expires_at')
   final DateTime? expiresAt;
-
-  /// When access from this purchase ends, including any grace period, null when not entitled
   @JsonKey(includeIfNull: true, name: 'entitled_until')
   final DateTime? entitledUntil;
-
-  /// Whether the subscription renews automatically, null for gifts
   @JsonKey(includeIfNull: true, name: 'will_renew')
   final bool? willRenew;
-
-  /// Gift code minted by a gift purchase, null otherwise
   @JsonKey(includeIfNull: true, name: 'gift_code')
   final String? giftCode;
-
-  /// When Fluxer first saw the purchase
   @JsonKey(name: 'created_at', defaultValue: _$missingDateTime)
   final DateTime createdAt;
 

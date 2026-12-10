@@ -24,6 +24,7 @@ class OperatorPassStateResponse {
     required this.quote,
     required this.holder,
     required this.purchaseBlockedReason,
+    this.sellerPhone,
   });
 
   factory OperatorPassStateResponse.fromJson(Map<String, Object?> json) =>
@@ -31,36 +32,24 @@ class OperatorPassStateResponse {
 
   @JsonKey(defaultValue: OperatorPassPhaseSchema.$unknown)
   final OperatorPassPhaseSchema phase;
-
-  /// The server time the state was computed at
   @JsonKey(defaultValue: _$missingDateTime)
   final DateTime now;
   @JsonKey(defaultValue: OperatorPassCurrencySchema.$unknown)
   final OperatorPassCurrencySchema currency;
-
-  /// Price of one pass in minor units
   @JsonKey(name: 'price_minor', defaultValue: 0)
   final int priceMinor;
-
-  /// Most passes one checkout can buy, FLUXER_OPERATOR_PASS_MAX_QUANTITY, 25 by default
   @JsonKey(name: 'max_quantity', defaultValue: 0)
   final int maxQuantity;
-
-  /// A country rule that keeps the right of withdrawal after delivery, null when the right ends once the certificate is delivered
   @JsonKey(includeIfNull: true, name: 'withdrawal_rule')
   final OperatorPassWithdrawalRuleResponse? withdrawalRule;
-
-  /// Signed price quote to send back with checkout
   @JsonKey(defaultValue: '')
   final String quote;
-
-  /// The passes held by the current account, null otherwise
   @JsonKey(includeIfNull: true)
   final OperatorPassHolderResponse? holder;
-
-  /// Why the current account cannot buy passes, null when it can
   @JsonKey(includeIfNull: true, name: 'purchase_blocked_reason')
   final OperatorPassPurchaseBlockedReasonSchema? purchaseBlockedReason;
+  @JsonKey(includeIfNull: false, name: 'seller_phone')
+  final String? sellerPhone;
 
   Map<String, Object?> toJson() => _$OperatorPassStateResponseToJson(this);
 }

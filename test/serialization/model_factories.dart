@@ -199,6 +199,8 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'DomainMigrationAssignmentResponse':
       DomainMigrationAssignmentResponse.fromJson,
   'DomainMigrationDiscoveryResponse': DomainMigrationDiscoveryResponse.fromJson,
+  'DomainMigrationDiscoveryResponseMovedWebOrigins':
+      DomainMigrationDiscoveryResponseMovedWebOrigins.fromJson,
   'DonationCancelRequest': DonationCancelRequest.fromJson,
   'DonationCheckoutRequest': DonationCheckoutRequest.fromJson,
   'DonationCheckoutResponse': DonationCheckoutResponse.fromJson,

@@ -8,7 +8,6 @@ import 'operator_pass_wall_name_type.dart';
 
 part 'operator_pass_visionary_turn_on_request_wall_wall.g.dart';
 
-/// The choice for the Operators' wall. Ignored when the account already made a choice, and treated as not listed when left out
 class OperatorPassVisionaryTurnOnRequestWallWall {
   final Map<String, dynamic> _json;
 

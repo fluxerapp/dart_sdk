@@ -16,11 +16,8 @@ class ClaimAppStoreTransactionRequest {
   factory ClaimAppStoreTransactionRequest.fromJson(Map<String, Object?> json) =>
       _$ClaimAppStoreTransactionRequestFromJson(json);
 
-  /// JWS signed transaction from StoreKit 2 (Transaction.jwsRepresentation)
   @JsonKey(name: 'signed_transaction', defaultValue: '')
   final String signedTransaction;
-
-  /// Whether the client can send gifts through gift links. When true, a gift this claim creates starts held. When false or omitted, it gets a code anyone can redeem.
   @JsonKey(includeIfNull: false, name: 'gift_links')
   final bool? giftLinks;
 

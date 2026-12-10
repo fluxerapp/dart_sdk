@@ -13,7 +13,6 @@ class DonationCancelRequest {
   factory DonationCancelRequest.fromJson(Map<String, Object?> json) =>
       _$DonationCancelRequestFromJson(json);
 
-  /// Signed cancel link token from a recurring donation receipt
   @JsonKey(defaultValue: '')
   final String token;
 

@@ -4,6 +4,8 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'domain_migration_discovery_response_moved_web_origins.dart';
+
 part 'domain_migration_discovery_response.g.dart';
 
 @JsonSerializable()
@@ -13,6 +15,8 @@ class DomainMigrationDiscoveryResponse {
     required this.anonymousRolloutBasisPoints,
     required this.rolloutSalt,
     required this.standaloneForwarding,
+    required this.movedWebOrigins,
+    required this.passkeyMigrationRpId,
   });
 
   factory DomainMigrationDiscoveryResponse.fromJson(
@@ -34,6 +38,17 @@ class DomainMigrationDiscoveryResponse {
   /// Whether installed desktop web apps forward to the new domain after moving their session
   @JsonKey(name: 'standalone_forwarding', defaultValue: false)
   final bool standaloneForwarding;
+
+  /// Old web app origins and the new origins they moved to, from FLUXER_LEGACY_WEB_ORIGINS
+  @JsonKey(
+    name: 'moved_web_origins',
+    defaultValue: <DomainMigrationDiscoveryResponseMovedWebOrigins>[],
+  )
+  final List<DomainMigrationDiscoveryResponseMovedWebOrigins> movedWebOrigins;
+
+  /// The passkey relying party ID of the new origins, from FLUXER_PASSKEY_MIGRATION_RP_ID
+  @JsonKey(name: 'passkey_migration_rp_id', defaultValue: '')
+  final String passkeyMigrationRpId;
 
   Map<String, Object?> toJson() =>
       _$DomainMigrationDiscoveryResponseToJson(this);

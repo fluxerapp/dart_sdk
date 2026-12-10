@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// What the Operators' wall shows for the listing
 @JsonEnum()
 enum OperatorPassWallDisplayStateSchema {
   @JsonValue('live')

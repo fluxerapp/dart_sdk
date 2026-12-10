@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// Why the current account cannot buy passes
 @JsonEnum()
 enum OperatorPassPurchaseBlockedReasonSchema {
   @JsonValue('email_unverified')

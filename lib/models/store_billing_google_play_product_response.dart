@@ -20,15 +20,10 @@ class StoreBillingGooglePlayProductResponse {
     Map<String, Object?> json,
   ) => _$StoreBillingGooglePlayProductResponseFromJson(json);
 
-  /// Google Play product identifier
   @JsonKey(name: 'product_id', defaultValue: '')
   final String productId;
-
-  /// Google Play base plan identifier, null for one-time products
   @JsonKey(includeIfNull: true, name: 'base_plan_id')
   final String? basePlanId;
-
-  /// Fluxer product this Google Play product sells
   @JsonKey(defaultValue: StoreSlot.$unknown)
   final StoreSlot slot;
 

@@ -26,27 +26,19 @@ class UserPrivateResponse {
     required this.globalName,
     required this.avatar,
     required this.avatarColor,
-    required this.privacyAgreedAt,
-    required this.termsAgreedAt,
     required this.flags,
-    required this.unreadGiftInventoryCount,
     required this.isStaff,
     required this.acls,
     required this.traits,
     required this.email,
-    required this.hasUnreadGiftInventory,
     required this.hasVerifiedPhone,
     required this.bio,
     required this.pronouns,
     required this.accentColor,
-    required this.hasEverPurchased,
-    required this.hasDismissedPremiumOnboarding,
     required this.banner,
     required this.id,
     required this.mfaEnabled,
-    required this.nsfwAllowed,
     required this.verified,
-    required this.requiredActions,
     required this.premiumType,
     required this.premiumSince,
     required this.premiumUntil,
@@ -63,10 +55,19 @@ class UserPrivateResponse {
     required this.premiumPurchaseDisabled,
     required this.premiumEnabledOverride,
     required this.premiumPerksDisabled,
-    required this.lastVoiceActivitySharingChangeAt,
+    required this.hasUnreadGiftInventory,
+    required this.hasEverPurchased,
+    required this.privacyAgreedAt,
     required this.pendingBulkMessageDeletion,
+    required this.termsAgreedAt,
+    required this.hasDismissedPremiumOnboarding,
+    required this.unreadGiftInventoryCount,
+    required this.nsfwAllowed,
+    required this.requiredActions,
+    required this.lastVoiceActivitySharingChangeAt,
     required this.passwordLastChangedAt,
     this.operatorPassSince,
+    this.operatorPassBadgeCountHidden,
     this.profileRestricted,
     this.operatorPassBadgeHidden,
     this.accountLimited,
@@ -75,10 +76,10 @@ class UserPrivateResponse {
     this.timezone,
     this.emailBounced,
     this.mentionFlags,
-    this.operatorPassBadgeTimestampHidden,
     this.matureContentUnlocked,
     this.system,
     this.bot,
+    this.extensions,
     this.claimed,
     this.accountTier,
     this.verificationNeed,
@@ -86,7 +87,7 @@ class UserPrivateResponse {
     this.dateOfBirthRequired,
     this.dateOfBirthSkippable,
     this.hasAgeRange,
-    this.operatorPassBadgeCountHidden,
+    this.operatorPassBadgeTimestampHidden,
   });
 
   factory UserPrivateResponse.fromJson(Map<String, Object?> json) =>
@@ -220,7 +221,7 @@ class UserPrivateResponse {
   @JsonKey(includeIfNull: true, name: 'premium_lifetime_sequence')
   final Int32Type? premiumLifetimeSequence;
 
-  /// ISO8601 timestamp at which grace access ends after premium_until passes: after a failed renewal payment (7 days from the renewal for monthly plans, 14 for yearly), after a subscription ends (3 days), or during an App Store or Google Play grace period. Perks stay active and the original premium_since is kept on resubscribe until this timestamp passes. Null when no grace is recorded, in which case access lasts 3 days after premium_until.
+  /// ISO8601 timestamp at which grace access ends after premium_until passes: after a failed renewal payment (7 days from the renewal for monthly plans, 14 for yearly), after a subscription ends (3 days), or during an app store grace period. Perks stay active and the original premium_since is kept on resubscribe until this timestamp passes. Null when no grace is recorded, in which case access lasts 3 days after premium_until.
   @JsonKey(includeIfNull: true, name: 'premium_grace_ends_at')
   final String? premiumGraceEndsAt;
 
@@ -324,6 +325,8 @@ class UserPrivateResponse {
   /// ISO8601 timestamp of when the user was last shown the current privacy policy. People are informed of it, they do not agree to it
   @JsonKey(includeIfNull: true, name: 'privacy_agreed_at')
   final String? privacyAgreedAt;
+  @JsonKey(includeIfNull: false)
+  final Map<String, Map<String, dynamic>>? extensions;
 
   /// Whether the account can be signed in to again from another device: an email on instances that sign in with an email, a password otherwise
   @JsonKey(includeIfNull: false)

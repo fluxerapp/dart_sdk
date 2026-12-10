@@ -27,32 +27,18 @@ class OperatorPassVisionaryResponse {
 
   @JsonKey(defaultValue: OperatorPassVisionaryStateSchema.$unknown)
   final OperatorPassVisionaryStateSchema state;
-
-  /// Why state is unavailable, null otherwise
   @JsonKey(includeIfNull: true)
   final OperatorPassVisionaryUnavailableReasonSchema? reason;
-
-  /// The date the account got Visionary. The certificate, the badge and the wall order use this date
   @JsonKey(defaultValue: _$missingDateTime)
   final DateTime since;
-
-  /// ID of the pass once it is turned on, null before
   @JsonKey(includeIfNull: true, name: 'pass_id')
   final String? passId;
-
-  /// Number of the certificate page once the pass is turned on, null before
   @JsonKey(includeIfNull: true, name: 'certificate_number')
   final int? certificateNumber;
-
-  /// The private link of the certificate page on the marketing site once the pass is on, null before, after it ends or when the page has no link
   @JsonKey(includeIfNull: true, name: 'certificate_url')
   final String? certificateUrl;
-
-  /// Whether the account is in Fluxer Labs, where the pass gives the Operator role
   @JsonKey(name: 'labs_member', defaultValue: false)
   final bool labsMember;
-
-  /// The Operator Pass terms version to send back when turning the pass on, or the one accepted once on
   @JsonKey(name: 'terms_version', defaultValue: '')
   final String termsVersion;
 

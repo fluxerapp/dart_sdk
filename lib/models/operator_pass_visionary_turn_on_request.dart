@@ -29,36 +29,20 @@ class OperatorPassVisionaryTurnOnRequest {
 
   @JsonKey(name: 'certificate_name', defaultValue: '')
   final OperatorPassCertificateNameType certificateName;
-
-  /// Whether to show the Operator badge on the profile. Ignored when the account already has the badge
   @JsonKey(name: 'show_badge', defaultValue: false)
   final bool showBadge;
-
-  /// The choice for the Operators' wall. Ignored when the account already made a choice, and treated as not listed when left out
   @JsonKey(includeIfNull: false)
   final OperatorPassVisionaryTurnOnRequestWallWall? wall;
-
-  /// Whether the system user welcomes the account by name in #operators in Fluxer Labs once the pass is on. Left out, the choice the account made before stays, and a new account is welcomed
   @JsonKey(includeIfNull: false, name: 'labs_greeting')
   final bool? labsGreeting;
-
-  /// Whether the account ticked the box that accepts the Operator Pass terms. Must be true
   @JsonKey(name: 'terms_accepted', defaultValue: false)
   final bool termsAccepted;
-
-  /// Whether the account ticked "I'm 18 or older, or have a parent's or guardian's permission." Must be true
   @JsonKey(name: 'age_confirmed', defaultValue: false)
   final bool ageConfirmed;
-
-  /// The version of the Operator Pass terms the account was shown
   @JsonKey(name: 'terms_version', defaultValue: '')
   final String termsVersion;
-
-  /// The version of the terms box text the account was shown
   @JsonKey(name: 'box_text_version', defaultValue: '')
   final String boxTextVersion;
-
-  /// Locale the client used to show the box text. The activation records the box text in this locale
   @JsonKey(includeIfNull: false, name: 'consent_locale')
   final String? consentLocale;
 

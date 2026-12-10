@@ -16,7 +16,6 @@ class OperatorPassLatestReleaseResponse {
     Map<String, Object?> json,
   ) => _$OperatorPassLatestReleaseResponseFromJson(json);
 
-  /// The latest published list, null before the first one
   @JsonKey(includeIfNull: true)
   final OperatorPassReleaseResponse? release;
 

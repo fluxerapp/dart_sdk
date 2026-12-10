@@ -20,15 +20,10 @@ class StoreBillingContextResponseGooglePlay {
     Map<String, Object?> json,
   ) => _$StoreBillingContextResponseGooglePlayFromJson(json);
 
-  /// Whether Google Play purchases are accepted
   @JsonKey(defaultValue: false)
   final bool enabled;
-
-  /// App package names whose purchases are accepted
   @JsonKey(name: 'package_names', defaultValue: <String>[])
   final List<String> packageNames;
-
-  /// Google Play products on sale
   @JsonKey(defaultValue: <StoreBillingGooglePlayProductResponse>[])
   final List<StoreBillingGooglePlayProductResponse> products;
 

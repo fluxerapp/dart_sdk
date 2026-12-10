@@ -44,15 +44,10 @@ class OperatorPassOfferAcceptRequest {
     );
   }
 
-  /// Whether the recipient accepted the Operator Pass terms with the box next to Accept. Must be true
   @JsonKey(name: 'accept_terms', defaultValue: false)
   final bool acceptTerms;
-
-  /// Whether the recipient chose not to be listed on the Operators' wall
   @JsonKey(includeIfNull: false, name: 'wall_opt_out')
   final bool? wallOptOut;
-
-  /// Whether the system user welcomes the recipient by name in #operators in Fluxer Labs once the pass reaches them. Left out, the choice the account made before stays, and a new account is welcomed
   @JsonKey(includeIfNull: false, name: 'labs_greeting')
   final bool? labsGreeting;
   @JsonKey(includeFromJson: false, includeToJson: false)

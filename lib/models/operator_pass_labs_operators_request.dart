@@ -14,7 +14,6 @@ class OperatorPassLabsOperatorsRequest {
     Map<String, Object?> json,
   ) => _$OperatorPassLabsOperatorsRequestFromJson(json);
 
-  /// Whether the account gets the Fluxer Labs roles that open #operators
   @JsonKey(name: 'show_operators', defaultValue: false)
   final bool showOperators;
 

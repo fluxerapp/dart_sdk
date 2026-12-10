@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// How the Operator Pass was obtained
 @JsonEnum()
 enum OperatorPassHolderSourceSchema {
   @JsonValue('purchase')

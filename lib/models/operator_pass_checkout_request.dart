@@ -70,42 +70,23 @@ class OperatorPassCheckoutRequest {
     );
   }
 
-  /// How many passes to buy, all of them are delivered to the account of the buyer
   final int quantity;
-
-  /// Two-letter country code used to pick the price currency. The request GeoIP country is used when omitted.
   @JsonKey(includeIfNull: false, name: 'country_code')
   final String? countryCode;
-
-  /// Quote from the state response the buyer saw
   @JsonKey(includeIfNull: false)
   final String? quote;
-
-  /// Whether the buyer ticked the box asking for the certificate to be delivered as soon as they pay. Outside a withdrawal_rule country the box also acknowledges that the right of withdrawal ends once the certificate is delivered. Must be true
   @JsonKey(includeIfNull: false, name: 'delivery_consent')
   final bool? deliveryConsent;
-
-  /// The names printed on the certificate. Give one name to print it on every page, or one name per pass in page order. Left out or empty, every page gets the account display name, or the username when there is none
   @JsonKey(includeIfNull: false, name: 'certificate_names')
   final List<OperatorPassCertificateNameType>? certificateNames;
-
-  /// Whether the buyer chose not to be listed on the Operators' wall
   @JsonKey(includeIfNull: false, name: 'wall_opt_out')
   final bool? wallOptOut;
-
-  /// Whether the system user welcomes the buyer by name in #operators in Fluxer Labs once the certificate is delivered. Left out, the choice the account made before stays, and a new account is welcomed
   @JsonKey(includeIfNull: false, name: 'labs_greeting')
   final bool? labsGreeting;
-
-  /// Locale the client used to show the box texts. The purchase records the box text in this locale
   @JsonKey(includeIfNull: false, name: 'consent_locale')
   final String? consentLocale;
-
-  /// Whether the buyer ticked "I'm 18 or older, or have a parent's or guardian's permission." Must be true for every purchase
   @JsonKey(includeIfNull: false, name: 'age_confirmed')
   final bool? ageConfirmed;
-
-  /// Whether the pass is bought for a business. When true, the payment page requires a billing address for the invoice. When false or omitted, billing address collection is left to Stripe (auto)
   @JsonKey(includeIfNull: false, name: 'is_business')
   final bool? isBusiness;
   @JsonKey(includeIfNull: false)

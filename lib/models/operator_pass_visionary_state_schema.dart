@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// State of the Operator Pass that comes with Visionary
 @JsonEnum()
 enum OperatorPassVisionaryStateSchema {
   @JsonValue('available')

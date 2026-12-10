@@ -20,19 +20,12 @@ class OperatorPassOfferUserResponse {
   factory OperatorPassOfferUserResponse.fromJson(Map<String, Object?> json) =>
       _$OperatorPassOfferUserResponseFromJson(json);
 
-  /// ID of the user
   @JsonKey(defaultValue: '')
   final SnowflakeStringType id;
-
-  /// Username of the user
   @JsonKey(defaultValue: '')
   final String username;
-
-  /// Display name of the user
   @JsonKey(includeIfNull: true, name: 'global_name')
   final String? globalName;
-
-  /// Avatar hash of the user
   @JsonKey(includeIfNull: true)
   final String? avatar;
 

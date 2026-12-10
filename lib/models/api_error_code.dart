@@ -467,16 +467,6 @@ enum ApiErrorCode {
   ssoRequired('SSO_REQUIRED'),
   @JsonValue('LOCAL_SIGN_IN_METHOD_REQUIRED')
   localSignInMethodRequired('LOCAL_SIGN_IN_METHOD_REQUIRED'),
-  @JsonValue('STORE_BILLING_UNAVAILABLE')
-  storeBillingUnavailable('STORE_BILLING_UNAVAILABLE'),
-  @JsonValue('STORE_NOTIFICATION_UNAUTHORIZED')
-  storeNotificationUnauthorized('STORE_NOTIFICATION_UNAUTHORIZED'),
-  @JsonValue('STORE_PURCHASE_INVALID')
-  storePurchaseInvalid('STORE_PURCHASE_INVALID'),
-  @JsonValue('STORE_PURCHASE_OWNED_BY_OTHER_ACCOUNT')
-  storePurchaseOwnedByOtherAccount('STORE_PURCHASE_OWNED_BY_OTHER_ACCOUNT'),
-  @JsonValue('STORE_PURCHASE_SANDBOX_NOT_ENTITLED')
-  storePurchaseSandboxNotEntitled('STORE_PURCHASE_SANDBOX_NOT_ENTITLED'),
   @JsonValue('STREAM_KEY_CHANNEL_MISMATCH')
   streamKeyChannelMismatch('STREAM_KEY_CHANNEL_MISMATCH'),
   @JsonValue('STREAM_KEY_SCOPE_MISMATCH')
@@ -523,14 +513,6 @@ enum ApiErrorCode {
   personalNotesDisabled('PERSONAL_NOTES_DISABLED'),
   @JsonValue('NEW_CONVERSATIONS_LIMITED')
   newConversationsLimited('NEW_CONVERSATIONS_LIMITED'),
-  @JsonValue('DONATION_AMOUNT_INVALID')
-  donationAmountInvalid('DONATION_AMOUNT_INVALID'),
-  @JsonValue('DONATION_MAGIC_LINK_EXPIRED')
-  donationMagicLinkExpired('DONATION_MAGIC_LINK_EXPIRED'),
-  @JsonValue('DONATION_MAGIC_LINK_INVALID')
-  donationMagicLinkInvalid('DONATION_MAGIC_LINK_INVALID'),
-  @JsonValue('DONATION_MAGIC_LINK_USED')
-  donationMagicLinkUsed('DONATION_MAGIC_LINK_USED'),
   @JsonValue('OPERATOR_PASS_DELIVERY_CONSENT_REQUIRED')
   operatorPassDeliveryConsentRequired(
     'OPERATOR_PASS_DELIVERY_CONSENT_REQUIRED',
@@ -709,8 +691,6 @@ enum ApiErrorCode {
   unknownRole('UNKNOWN_ROLE'),
   @JsonValue('UNKNOWN_STICKER')
   unknownSticker('UNKNOWN_STICKER'),
-  @JsonValue('UNKNOWN_STORE_PURCHASE')
-  unknownStorePurchase('UNKNOWN_STORE_PURCHASE'),
   @JsonValue('UNKNOWN_THREAD_MEMBER')
   unknownThreadMember('UNKNOWN_THREAD_MEMBER'),
   @JsonValue('UNKNOWN_USER_FLAG')

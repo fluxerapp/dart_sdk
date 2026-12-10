@@ -54,15 +54,10 @@ class OperatorPassListingUpdateRequest {
     );
   }
 
-  /// Whether to stay off the Operators' wall
   @JsonKey(name: 'wall_opt_out', defaultValue: false)
   final bool wallOptOut;
-
-  /// Whether profile name and avatar changes stay off the wall, unchanged when omitted
   @JsonKey(includeIfNull: false, name: 'keep_as_is')
   final bool? keepAsIs;
-
-  /// Whether to put the wall name in every yearly The Operators of list, unchanged when omitted
   @JsonKey(includeIfNull: false, name: 'release_list_opt_in')
   final bool? releaseListOptIn;
   @JsonKey(includeFromJson: false, includeToJson: false)
