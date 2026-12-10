@@ -18,7 +18,7 @@ abstract class ReadStatesApi {
 
   /// Acknowledge read states.
   ///
-  /// Applies one or more read-state acknowledgements and returns the authoritative read states after the write.
+  /// Acknowledges read states and returns the updated read states.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/read-states/ack')
@@ -28,7 +28,7 @@ abstract class ReadStatesApi {
 
   /// Mark channels as read.
   ///
-  /// Marks multiple channels as read for the authenticated user in bulk.
+  /// Marks several channels as read.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/read-states/ack-bulk')

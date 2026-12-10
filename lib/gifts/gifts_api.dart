@@ -16,7 +16,7 @@ abstract class GiftsApi {
 
   /// Get gift code.
   ///
-  /// Retrieves information about a gift code, including sender details and premium entitlements.
+  /// Returns details about a gift code.
   ///
   /// [code] - The gift code.
   @GET('/gifts/{code}')
@@ -24,7 +24,7 @@ abstract class GiftsApi {
 
   /// Redeem gift code.
   ///
-  /// Redeems a gift code for the authenticated user, applying premium benefits.
+  /// Redeems a gift code for the current user.
   ///
   /// [code] - The gift code.
   @POST('/gifts/{code}/redeem')

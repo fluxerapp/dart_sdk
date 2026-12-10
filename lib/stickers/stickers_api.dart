@@ -18,7 +18,7 @@ abstract class StickersApi {
 
   /// Get sticker metadata.
   ///
-  /// Lookup minimal metadata for a custom sticker by id, including whether the source guild allows the in-app one-click clone shortcut. Does not require membership in the source guild.
+  /// Returns basic metadata for a custom sticker.
   ///
   /// [stickerId] - The ID of the sticker.
   @GET('/stickers/{sticker_id}/metadata')
@@ -28,7 +28,7 @@ abstract class StickersApi {
 
   /// Get sticker source guild.
   ///
-  /// Lookup the public presentation of the guild a custom sticker belongs to. Returned when the guild is discoverable or the caller is a member of it. Returns an unknown guild error when the guild is private and the caller is not a member, or when the guild is unavailable.
+  /// Returns the public details of the guild a sticker belongs to.
   ///
   /// [stickerId] - The ID of the sticker.
   @GET('/stickers/{sticker_id}/source')

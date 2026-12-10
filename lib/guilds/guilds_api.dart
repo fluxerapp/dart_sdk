@@ -65,7 +65,7 @@ abstract class GuildsApi {
 
   /// Create guild.
   ///
-  /// Only verified accounts that are not bots can create guilds. A self-hosted instance can restrict creation to admins and users granted the feature_guild_create limit.
+  /// Creates a new guild owned by the current user.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/guilds')
@@ -73,7 +73,7 @@ abstract class GuildsApi {
 
   /// Get guild information.
   ///
-  /// User must be a member of the guild, or visiting it, to access this endpoint. Someone visiting gets channels that @everyone can see, without members, and visiting set to true. Requires guilds OAuth scope if using bearer token.
+  /// Returns a guild the current user is a member of or visiting. Bearer tokens require the guilds scope.
   ///
   /// [guildId] - The ID of the guild.
   @GET('/guilds/{guild_id}')
@@ -83,7 +83,7 @@ abstract class GuildsApi {
 
   /// Update guild settings.
   ///
-  /// Requires manage_guild permission. Updates guild name, description, icon, banner, and other configuration options.
+  /// Updates the settings of a guild. Requires the MANAGE_GUILD permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -96,7 +96,7 @@ abstract class GuildsApi {
 
   /// List guild audit logs.
   ///
-  /// List guild audit logs. Requires view_audit_logs permission. Returns guild activity history with pagination and action filtering.
+  /// Lists audit log entries for the guild. Requires the VIEW_AUDIT_LOG permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -121,7 +121,7 @@ abstract class GuildsApi {
 
   /// List guild bans.
   ///
-  /// List guild bans. Requires ban_members permission. Returns all banned users for the guild including ban reasons and expiry times.
+  /// Lists the bans in a guild. Requires the BAN_MEMBERS permission.
   ///
   /// [guildId] - The ID of the guild.
   @GET('/guilds/{guild_id}/bans')
@@ -131,7 +131,7 @@ abstract class GuildsApi {
 
   /// Get guild ban.
   ///
-  /// Get guild ban. Requires ban_members permission. Returns the ban for the specified user including the ban reason and expiry time.
+  /// Returns the ban for a user in a guild. Requires the BAN_MEMBERS permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -144,7 +144,7 @@ abstract class GuildsApi {
 
   /// Ban guild member.
   ///
-  /// Ban guild member. Requires ban_members permission. Prevents user from joining; optionally deletes recent messages and sets ban expiry duration.
+  /// Bans a user from a guild. Requires the BAN_MEMBERS permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -160,7 +160,7 @@ abstract class GuildsApi {
 
   /// Unban guild member.
   ///
-  /// Unban guild member. Requires ban_members permission. Removes ban and allows user to rejoin the guild.
+  /// Removes a user's ban from a guild. Requires the BAN_MEMBERS permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -173,7 +173,7 @@ abstract class GuildsApi {
 
   /// List guild channels.
   ///
-  /// List guild channels. Returns all channels in the guild that the user has access to view. Someone visiting the guild gets the channels that @everyone can see, with only the @everyone permission overwrite.
+  /// Lists the channels in a guild the current user can view.
   ///
   /// [guildId] - The ID of the guild.
   @GET('/guilds/{guild_id}/channels')
@@ -183,7 +183,7 @@ abstract class GuildsApi {
 
   /// Create guild channel.
   ///
-  /// Create guild channel. Requires manage_channels permission. Creates a new text, voice, or category channel in the guild.
+  /// Creates a channel in a guild. Requires the MANAGE_CHANNELS permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -196,7 +196,7 @@ abstract class GuildsApi {
 
   /// Update channel positions.
   ///
-  /// Update channel positions. Requires manage_channels permission. Reorders channels and optionally changes parent categories and permission locks.
+  /// Reorders the channels of a guild. Requires the MANAGE_CHANNELS permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -209,7 +209,7 @@ abstract class GuildsApi {
 
   /// Delete guild.
   ///
-  /// Only guild owner can delete. Requires sudo mode verification (MFA). Permanently deletes the guild and all associated data.
+  /// Permanently deletes a guild. Requires guild ownership and sudo mode.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -222,7 +222,7 @@ abstract class GuildsApi {
 
   /// Create guild emoji.
   ///
-  /// Create guild emoji. Requires manage_emojis permission. Uploads and registers a new custom emoji for the guild.
+  /// Uploads a new custom emoji to the guild. Requires the CREATE_EXPRESSIONS permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -235,7 +235,7 @@ abstract class GuildsApi {
 
   /// List guild emojis.
   ///
-  /// List guild emojis. Returns all custom emojis for the guild including metadata about creators and timestamps.
+  /// Lists all custom emojis in the guild.
   ///
   /// [guildId] - The ID of the guild.
   @GET('/guilds/{guild_id}/emojis')
@@ -245,7 +245,7 @@ abstract class GuildsApi {
 
   /// Bulk create guild emojis.
   ///
-  /// Bulk create guild emojis. Requires manage_emojis permission. Creates multiple emojis in a single request for efficiency.
+  /// Creates several custom emojis in one request. Requires the CREATE_EXPRESSIONS permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -258,7 +258,7 @@ abstract class GuildsApi {
 
   /// Clone guild emoji.
   ///
-  /// Clone an existing emoji into this guild by referencing its id. Copies the source image server-side, so the client does not need to re-upload it. Requires manage_emojis permission in the target guild, and the source guild must permit cloning.
+  /// Copies an existing custom emoji into this guild. Requires the CREATE_EXPRESSIONS permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -271,7 +271,7 @@ abstract class GuildsApi {
 
   /// Update guild emoji.
   ///
-  /// Update guild emoji. Requires manage_emojis permission. Renames or updates properties of an existing emoji.
+  /// Updates the name of a custom emoji. Requires the MANAGE_EXPRESSIONS permission for emojis made by others.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -287,7 +287,7 @@ abstract class GuildsApi {
 
   /// Delete guild emoji.
   ///
-  /// Delete guild emoji. Requires manage_emojis permission. Removes a custom emoji from the guild; optionally purges all references.
+  /// Deletes a custom emoji from the guild. Requires the MANAGE_EXPRESSIONS permission for emojis made by others.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -303,7 +303,7 @@ abstract class GuildsApi {
 
   /// List guild members.
   ///
-  /// List guild members. Supports pagination with limit and after cursor. Returns member information for the specified guild.
+  /// Lists the members of a guild with pagination.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -319,7 +319,7 @@ abstract class GuildsApi {
 
   /// Search guild members.
   ///
-  /// Search and filter guild members with pagination support.
+  /// Searches and filters the members of a guild.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -332,7 +332,7 @@ abstract class GuildsApi {
 
   /// Get current user guild member.
   ///
-  /// Get current user guild member. Returns the member information for the authenticated user in the specified guild.
+  /// Returns the current user's member record in a guild.
   ///
   /// [guildId] - The ID of the guild.
   @GET('/guilds/{guild_id}/members/@me')
@@ -342,7 +342,7 @@ abstract class GuildsApi {
 
   /// Update current user guild member.
   ///
-  /// Update current user guild member. User can modify their own nickname within the guild.
+  /// Updates the current user's member settings in a guild, such as the nickname.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -355,7 +355,7 @@ abstract class GuildsApi {
 
   /// Get guild member by user ID.
   ///
-  /// Get guild member by user ID. Returns member information including roles, nickname, and join date for the specified user in the guild.
+  /// Returns a guild member by user ID.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -368,7 +368,7 @@ abstract class GuildsApi {
 
   /// Update guild member.
   ///
-  /// Update guild member. Requires manage_members permission. Can modify member nickname, voice state, and other member properties.
+  /// Updates a guild member, such as the nickname, roles or voice state.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -384,7 +384,7 @@ abstract class GuildsApi {
 
   /// Remove guild member.
   ///
-  /// Remove guild member. Requires kick_members permission. Removes the specified user from the guild.
+  /// Removes a member from a guild. Requires the KICK_MEMBERS permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -397,7 +397,7 @@ abstract class GuildsApi {
 
   /// Add role to guild member.
   ///
-  /// Add role to guild member. Requires manage_roles permission. Grants the specified role to the user in the guild.
+  /// Adds a role to a guild member. Requires the MANAGE_ROLES permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -413,7 +413,7 @@ abstract class GuildsApi {
 
   /// Remove role from guild member.
   ///
-  /// Remove role from guild member. Requires manage_roles permission. Revokes the specified role from the user in the guild.
+  /// Removes a role from a guild member. Requires the MANAGE_ROLES permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -429,7 +429,7 @@ abstract class GuildsApi {
 
   /// List guild roles.
   ///
-  /// List guild roles. Requires guilds OAuth scope if using bearer token. Returns all roles defined in the guild including their permissions and settings.
+  /// Lists the roles of the guild. Bearer tokens require the guilds scope.
   ///
   /// [guildId] - The ID of the guild.
   @GET('/guilds/{guild_id}/roles')
@@ -439,7 +439,7 @@ abstract class GuildsApi {
 
   /// Create guild role.
   ///
-  /// Create guild role. Requires manage_roles permission. Creates a new role with specified name, permissions, colour and an optional icon image or Unicode emoji.
+  /// Creates a new role in the guild. Requires the MANAGE_ROLES permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -452,7 +452,7 @@ abstract class GuildsApi {
 
   /// Update role positions.
   ///
-  /// Update role positions. Requires manage_roles permission. Reorders roles to change their hierarchy and permission precedence.
+  /// Reorders the roles of the guild. Requires the MANAGE_ROLES permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -465,7 +465,7 @@ abstract class GuildsApi {
 
   /// Update role hoist positions.
   ///
-  /// Update role hoist positions. Requires manage_roles permission. Sets the display priority for hoisted (separated) roles in the member list.
+  /// Sets the display order of hoisted roles in the member list. Requires the MANAGE_ROLES permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -478,7 +478,7 @@ abstract class GuildsApi {
 
   /// Reset role hoist positions.
   ///
-  /// Reset role hoist positions. Requires manage_roles permission. Clears all hoist position assignments for roles in the guild.
+  /// Clears the custom display order of hoisted roles. Requires the MANAGE_ROLES permission.
   ///
   /// [guildId] - The ID of the guild.
   @DELETE('/guilds/{guild_id}/roles/hoist-positions')
@@ -488,7 +488,7 @@ abstract class GuildsApi {
 
   /// Update guild role.
   ///
-  /// Update guild role. Requires manage_roles permission. Modifies role name, permissions, colour, icon and other settings.
+  /// Updates the settings of a role. Requires the MANAGE_ROLES permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -504,7 +504,7 @@ abstract class GuildsApi {
 
   /// Delete guild role.
   ///
-  /// Delete guild role. Requires manage_roles permission. Permanently removes the role from the guild.
+  /// Deletes a role from the guild. Requires the MANAGE_ROLES permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -517,7 +517,7 @@ abstract class GuildsApi {
 
   /// Create guild sticker.
   ///
-  /// Create guild sticker. Requires manage_emojis permission. Uploads a new sticker with name, description, and tags.
+  /// Uploads a new sticker to the guild. Requires the CREATE_EXPRESSIONS permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -530,7 +530,7 @@ abstract class GuildsApi {
 
   /// List guild stickers.
   ///
-  /// List guild stickers. Returns all custom stickers for the guild including metadata about creators, descriptions, and tags.
+  /// Lists the custom stickers of the guild.
   ///
   /// [guildId] - The ID of the guild.
   @GET('/guilds/{guild_id}/stickers')
@@ -540,7 +540,7 @@ abstract class GuildsApi {
 
   /// Bulk create guild stickers.
   ///
-  /// Bulk create guild stickers. Requires manage_emojis permission. Creates multiple stickers in a single request for efficiency.
+  /// Creates several stickers in one request. Requires the CREATE_EXPRESSIONS permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -553,7 +553,7 @@ abstract class GuildsApi {
 
   /// Clone guild sticker.
   ///
-  /// Clone an existing sticker into this guild by referencing its id. Copies the source image server-side, so the client does not need to re-upload it. Requires manage_emojis permission in the target guild, and the source guild must permit cloning.
+  /// Copies an existing sticker into this guild. Requires the CREATE_EXPRESSIONS permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -566,7 +566,7 @@ abstract class GuildsApi {
 
   /// Update guild sticker.
   ///
-  /// Update guild sticker. Requires manage_emojis permission. Updates sticker name, description, or tags.
+  /// Updates the name, description or tags of a sticker. Requires the MANAGE_EXPRESSIONS permission for stickers made by others.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -582,7 +582,7 @@ abstract class GuildsApi {
 
   /// Delete guild sticker.
   ///
-  /// Delete guild sticker. Requires manage_emojis permission. Removes a sticker from the guild; optionally purges all references.
+  /// Deletes a sticker from the guild. Requires the MANAGE_EXPRESSIONS permission for stickers made by others.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -598,7 +598,7 @@ abstract class GuildsApi {
 
   /// Transfer guild ownership.
   ///
-  /// Transfer guild ownership. Only current owner can transfer. Requires sudo mode verification (MFA). Transfers all guild permissions to a new owner.
+  /// Transfers guild ownership to another member. Requires guild ownership and sudo mode.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -611,7 +611,7 @@ abstract class GuildsApi {
 
   /// Get guild vanity URL.
   ///
-  /// Returns the custom invite code for the guild if configured.
+  /// Returns the custom invite code of a guild.
   ///
   /// [guildId] - The ID of the guild.
   @GET('/guilds/{guild_id}/vanity-url')
@@ -621,7 +621,7 @@ abstract class GuildsApi {
 
   /// Update guild vanity URL.
   ///
-  /// Requires manage_guild permission. Sets or removes a custom invite code.
+  /// Sets or removes the custom invite code of a guild. Requires the MANAGE_GUILD permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -634,7 +634,7 @@ abstract class GuildsApi {
 
   /// Get current user voice state.
   ///
-  /// Get the voice state of the current user in the guild. Returns 404 when the user is not in voice.
+  /// Returns the current user's voice state in a guild.
   ///
   /// [guildId] - The ID of the guild.
   @GET('/guilds/{guild_id}/voice-states/@me')
@@ -644,7 +644,7 @@ abstract class GuildsApi {
 
   /// Update current user voice state.
   ///
-  /// Raise or lower a hand, accept or decline an invite to speak, or move yourself between the audience and the speakers of a stage you are in. With MUTE_MEMBERS or MODERATE_STAGE, suppress=false puts you on the stage. Without either, suppress=false accepts an open invite. A request_to_speak_timestamp needs REQUEST_TO_SPEAK.
+  /// Updates the current user's stage state, such as raising a hand or becoming a speaker.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -657,7 +657,7 @@ abstract class GuildsApi {
 
   /// Get user voice state.
   ///
-  /// Get the voice state of a member of the guild. Returns 404 when the member is not in voice, or is in a channel where you lack VIEW_CHANNEL or CONNECT.
+  /// Returns a member's voice state in a guild.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -670,7 +670,7 @@ abstract class GuildsApi {
 
   /// Update user voice state.
   ///
-  /// Invite a member of the audience to speak, make a bot a speaker, or move a speaker to the audience. An invite works with or without a raised hand, and the member becomes a speaker only after they accept it. suppress=true on a raised hand dismisses the request. Needs MUTE_MEMBERS or MODERATE_STAGE on the stage.
+  /// Invites a member to speak on a stage or moves a speaker to the audience.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -686,7 +686,7 @@ abstract class GuildsApi {
 
   /// List current user guilds.
   ///
-  /// Requires guilds OAuth scope if using bearer token. Returns all guilds the user is a member of.
+  /// Lists the guilds the current user is a member of. Bearer tokens require the guilds scope.
   ///
   /// [before] - Get guilds before this guild ID.
   ///
@@ -705,7 +705,7 @@ abstract class GuildsApi {
 
   /// Leave guild.
   ///
-  /// Removes the current user from the specified guild membership. When `delete_messages` is true, the caller's authored messages in the guild are deleted in the background, and that path requires sudo mode verification.
+  /// Removes the current user from a guild.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -721,7 +721,7 @@ abstract class GuildsApi {
 
   /// Bulk delete my messages in guild.
   ///
-  /// Deletes every message the caller has authored across all channels of the specified guild. Caller must be a member of the guild and pass sudo mode verification. Returns 202 Accepted and deletes the messages in the background.
+  /// Deletes all of the current user's messages in a guild. Requires sudo mode.
   ///
   /// [guildId] - The ID of the guild.
   ///

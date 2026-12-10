@@ -27,13 +27,13 @@ abstract class ConnectionsApi {
 
   /// List user connections.
   ///
-  /// Retrieves all external service connections for the authenticated user.
+  /// Lists the external service connections of the current user.
   @GET('/users/@me/connections')
   Future<ConnectionListResponse> listConnections();
 
   /// Initiate connection.
   ///
-  /// Initiates a new external service connection and returns verification instructions. No database record is created until verification succeeds.
+  /// Starts a new external service connection and returns verification steps.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/connections')
@@ -43,7 +43,7 @@ abstract class ConnectionsApi {
 
   /// Start Bluesky OAuth flow.
   ///
-  /// Initiates the Bluesky OAuth2 authorisation flow and returns a URL to redirect the user to.
+  /// Starts the Bluesky OAuth flow and returns the authorization URL.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/connections/bluesky/authorize')
@@ -53,7 +53,7 @@ abstract class ConnectionsApi {
 
   /// Start a provider connection.
   ///
-  /// Starts connecting an account at one of the OAuth or OpenID Connect providers listed in the instance discovery document under services.connection_providers. Open authorize_url in a browser. The provider sends the browser back to the API, which adds the connection and redirects to the web app.
+  /// Starts connecting an account from an OAuth or OpenID Connect provider.
   ///
   /// [providerId] - Connection provider id: lowercase letters, digits, hyphens and underscores, up to 32 characters.
   @POST('/users/@me/connections/oauth/{provider_id}/authorize')
@@ -63,7 +63,7 @@ abstract class ConnectionsApi {
 
   /// Reorder connections.
   ///
-  /// Updates the display order of multiple connections in a single operation.
+  /// Sets the display order of connections for the current user.
   ///
   /// [body] - Name not received - field will be skipped.
   @PATCH('/users/@me/connections/reorder')
@@ -73,7 +73,7 @@ abstract class ConnectionsApi {
 
   /// Verify and create connection.
   ///
-  /// Verifies the external service connection using the initiation token and creates the connection record on success.
+  /// Verifies a pending connection and creates it.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/connections/verify')
@@ -83,7 +83,7 @@ abstract class ConnectionsApi {
 
   /// Update connection.
   ///
-  /// Updates visibility and sort order settings for an external service connection.
+  /// Updates the visibility and sort order of a connection.
   ///
   /// [type] - The type of external connection.
   ///
@@ -99,7 +99,7 @@ abstract class ConnectionsApi {
 
   /// Delete connection.
   ///
-  /// Removes an external service connection from the authenticated user's profile.
+  /// Removes an external service connection from the current user.
   ///
   /// [type] - The type of external connection.
   ///

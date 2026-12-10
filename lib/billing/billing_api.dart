@@ -41,7 +41,7 @@ abstract class BillingApi {
 
   /// Create gift checkout session.
   ///
-  /// Creates a checkout session for purchasing premium gifts to send to other users.
+  /// Starts a checkout session for buying premium gifts.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/stripe/checkout/gift')
@@ -51,7 +51,7 @@ abstract class BillingApi {
 
   /// Create checkout session.
   ///
-  /// Initiates a Stripe checkout session for user subscription purchases.
+  /// Starts a Stripe checkout session for a premium subscription.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/stripe/checkout/subscription')
@@ -61,7 +61,7 @@ abstract class BillingApi {
 
   /// Process Stripe webhook.
   ///
-  /// Handles incoming Stripe webhook events for payment processing and subscription management.
+  /// Handles incoming Stripe webhook events.
   @POST('/stripe/webhook')
   Future<WebhookReceivedResponse> processStripeWebhook();
 

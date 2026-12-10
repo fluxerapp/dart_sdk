@@ -25,13 +25,13 @@ abstract class DiscoveryApi {
 
   /// List discovery categories.
   ///
-  /// Returns the list of available discovery categories.
+  /// Lists the available discovery categories.
   @GET('/discovery/categories')
   Future<DiscoveryCategoryListResponse> listDiscoveryCategories();
 
   /// Search discoverable guilds.
   ///
-  /// Search for guilds listed in the discovery directory.
+  /// Searches the guilds listed in discovery.
   ///
   /// [query] - Search query.
   ///
@@ -59,7 +59,7 @@ abstract class DiscoveryApi {
 
   /// Preview a channel in a discoverable guild.
   ///
-  /// Returns the guild and channel behind a channel or message link when the guild is listed in discovery and new members can read the channel.
+  /// Returns a preview of a channel in a guild listed in discovery.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -72,7 +72,7 @@ abstract class DiscoveryApi {
 
   /// Join a discoverable guild.
   ///
-  /// Join a guild that is listed in discovery without needing an invite.
+  /// Joins a guild listed in discovery without an invite.
   ///
   /// [guildId] - The ID of the guild.
   @POST('/discovery/guilds/{guild_id}/join')
@@ -82,7 +82,7 @@ abstract class DiscoveryApi {
 
   /// Visit a discoverable guild.
   ///
-  /// Opens a guild listed in discovery without joining it. Works like visiting through an invite, and answers with Unknown Guild when the guild is not listed.
+  /// Opens a guild listed in discovery without joining it.
   ///
   /// [guildId] - The ID of the guild.
   @POST('/discovery/guilds/{guild_id}/visit')
@@ -92,7 +92,7 @@ abstract class DiscoveryApi {
 
   /// Apply for guild discovery.
   ///
-  /// Submit a discovery application for a guild. Requires MANAGE_GUILD permission.
+  /// Submits a discovery application for a guild. Requires the MANAGE_GUILD permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -105,7 +105,7 @@ abstract class DiscoveryApi {
 
   /// Edit discovery application.
   ///
-  /// Update the description or category of an existing discovery application. Requires MANAGE_GUILD permission.
+  /// Updates the discovery application of a guild. Requires the MANAGE_GUILD permission.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -118,7 +118,7 @@ abstract class DiscoveryApi {
 
   /// Withdraw discovery application.
   ///
-  /// Withdraw a discovery application or remove a guild from discovery. Requires MANAGE_GUILD permission.
+  /// Withdraws a discovery application or removes the guild from discovery. Requires the MANAGE_GUILD permission.
   ///
   /// [guildId] - The ID of the guild.
   @DELETE('/guilds/{guild_id}/discovery')
@@ -128,7 +128,7 @@ abstract class DiscoveryApi {
 
   /// Get discovery status.
   ///
-  /// Get the current discovery status and eligibility of a guild. Requires MANAGE_GUILD permission.
+  /// Returns the discovery status and eligibility of a guild. Requires the MANAGE_GUILD permission.
   ///
   /// [guildId] - The ID of the guild.
   @GET('/guilds/{guild_id}/discovery')

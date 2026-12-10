@@ -17,7 +17,7 @@ abstract class DebugApi {
 
   /// Debug URL unfurl.
   ///
-  /// Resolves a single URL through the unfurler without reading from the unfurl cache.
+  /// Unfurls a URL without using the unfurl cache.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/unfurl')

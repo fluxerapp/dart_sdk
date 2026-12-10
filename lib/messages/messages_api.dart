@@ -19,7 +19,7 @@ abstract class MessagesApi {
 
   /// Refresh attachment URLs.
   ///
-  /// Reissues the expiring signature on attachment URLs. Returns one entry per requested URL, in the order they were requested, each pairing the URL exactly as it was sent with a freshly signed copy. A URL that is not an attachment URL of this instance is returned unchanged. No membership or existence check is performed. When the instance serves attachments through the API, the refreshed URL points at the API and has no signature.
+  /// Returns freshly signed copies of attachment URLs.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/attachments/refresh-urls')
@@ -29,7 +29,7 @@ abstract class MessagesApi {
 
   /// Create an attachment token.
   ///
-  /// Creates a token for the one attachment in the given link, for places that cannot send a header, such as a video player, a download or a link opened in the browser. The token works for five minutes, only for that file and only while the session that asked for it stays signed in and can still read the message. Only active when the instance serves attachments through the API.
+  /// Creates a short-lived token for opening one attachment without a header.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/attachment-token')

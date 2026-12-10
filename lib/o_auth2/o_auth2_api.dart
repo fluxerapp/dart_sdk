@@ -38,25 +38,25 @@ abstract class OAuth2Api {
 
   /// Get current bot application.
   ///
-  /// Retrieves the application associated with the authenticated bot, including its owner and bot profile. Requires a valid bot token.
+  /// Returns the application of the authenticated bot.
   @GET('/applications/@me')
   Future<ApplicationsMeResponse> getCurrentUserApplications();
 
   /// Get current OAuth2 user.
   ///
-  /// Retrieves current authorization details for a valid OAuth2 bearer token. Includes OAuth2 metadata and user details when identify is present.
+  /// Returns the authorization details of the current OAuth2 bearer token.
   @GET('/oauth2/@me')
   Future<OAuth2MeResponse> getCurrentUserOauth2();
 
   /// List user OAuth2 authorizations.
   ///
-  /// Lists all third-party applications the user has authorized. Shows granted scopes and authorization metadata. Allows user to review and manage delegated access.
+  /// Lists the applications the current user has authorized.
   @GET('/oauth2/@me/authorizations')
   Future<OAuth2AuthorizationsListResponse> listUserOauth2Authorizations();
 
   /// Bulk revoke OAuth2 authorizations.
   ///
-  /// Revokes user authorizations for multiple third-party applications. Immediately invalidates all tokens issued to those applications.
+  /// Revokes the access of several applications to the current user's account.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/oauth2/@me/authorizations/revoke')
@@ -66,7 +66,7 @@ abstract class OAuth2Api {
 
   /// Revoke OAuth2 authorization.
   ///
-  /// Revokes user authorization for a third-party application. Immediately invalidates all tokens issued to that application. User regains control of delegated access.
+  /// Revokes an application's access to the current user's account.
   ///
   /// [applicationId] - The ID of the application.
   @DELETE('/oauth2/@me/authorizations/{application_id}')
@@ -76,7 +76,7 @@ abstract class OAuth2Api {
 
   /// Create OAuth2 application.
   ///
-  /// Creates a new bot-backed OAuth2 application (client). Requires a solved captcha challenge (X-Captcha-Token). Returns client credentials including ID and secret. Application can be used for authorization flows and API access.
+  /// Creates a new OAuth2 application with a bot user.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/oauth2/applications')
@@ -86,13 +86,13 @@ abstract class OAuth2Api {
 
   /// Get current applications endpoint.
   ///
-  /// For user tokens, lists all OAuth2 applications owned by the authenticated user. For bot tokens, returns the bot application object.
+  /// Returns the applications of the current user, or the bot application for bot tokens.
   @GET('/oauth2/applications/@me')
   Future<OAuth2ApplicationsMeResponse> getOauthApplicationsMe();
 
   /// Get application.
   ///
-  /// Retrieves details of a specific OAuth2 application owned by the user. Returns full application configuration and credentials.
+  /// Returns an OAuth2 application owned by the current user.
   ///
   /// [id] - The ID of the application.
   @GET('/oauth2/applications/{id}')
@@ -102,7 +102,7 @@ abstract class OAuth2Api {
 
   /// Update application.
   ///
-  /// Modifies OAuth2 application configuration such as name, description, and redirect URIs. Does not rotate credentials.
+  /// Updates the settings of an OAuth2 application.
   ///
   /// [id] - The ID of the application.
   ///
@@ -115,7 +115,7 @@ abstract class OAuth2Api {
 
   /// Delete application.
   ///
-  /// Permanently deletes an OAuth2 application. Requires sudo mode authentication. Invalidates all issued tokens and revokes all user authorizations.
+  /// Permanently deletes an OAuth2 application. Requires sudo mode.
   ///
   /// [id] - The ID of the application.
   ///
@@ -128,7 +128,7 @@ abstract class OAuth2Api {
 
   /// Update bot profile.
   ///
-  /// Modifies bot profile information such as name, avatar, and status. Changes apply to the bot account associated with this OAuth2 application.
+  /// Updates the profile of the bot user for an application.
   ///
   /// [id] - The ID of the application.
   ///
@@ -141,7 +141,7 @@ abstract class OAuth2Api {
 
   /// Reset bot token.
   ///
-  /// Rotates the bot token for an OAuth2 application. Requires sudo mode authentication. Invalidates all previously issued bot tokens. Used for security rotation and compromise mitigation.
+  /// Generates a new bot token and invalidates the old one. Requires sudo mode.
   ///
   /// [id] - The ID of the application.
   ///
@@ -154,7 +154,7 @@ abstract class OAuth2Api {
 
   /// Reset client secret.
   ///
-  /// Rotates the client secret for an OAuth2 application. Requires sudo mode authentication. Essential security operation for protecting client credentials. Existing access tokens remain valid.
+  /// Generates a new client secret for an OAuth2 application. Requires sudo mode.
   ///
   /// [id] - The ID of the application.
   ///
@@ -167,7 +167,7 @@ abstract class OAuth2Api {
 
   /// Get public application.
   ///
-  /// Retrieves public information about an OAuth2 application without authentication. Allows clients to discover application metadata before initiating authorization.
+  /// Returns the public details of an OAuth2 application.
   ///
   /// [id] - The ID of the application.
   @GET('/oauth2/applications/{id}/public')
@@ -177,7 +177,7 @@ abstract class OAuth2Api {
 
   /// Grant OAuth2 consent.
   ///
-  /// User grants permission for an OAuth2 application to access authorized scopes. Used in authorization code flow to complete the authorization process after user review.
+  /// Grants an OAuth2 application access to the requested scopes.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/oauth2/authorize/consent')
@@ -187,7 +187,7 @@ abstract class OAuth2Api {
 
   /// Introspect OAuth2 token.
   ///
-  /// Verifies token validity and retrieves metadata. Returns active status, scope, expiration, and user information. Client authentication via authorization header or client credentials.
+  /// Returns whether a token is active along with its metadata. Requires client authentication.
   ///
   /// [token] - The token to introspect.
   /// Name not received - field will be skipped.
@@ -207,7 +207,7 @@ abstract class OAuth2Api {
 
   /// Exchange OAuth2 token.
   ///
-  /// Exchanges authorization code or other grant type for access tokens. Supports authorization code, refresh token, and client credentials flows. Client authentication via authorization header or client credentials.
+  /// Exchanges an authorization code, refresh token or client credentials for an access token.
   ///
   /// [grantType] - Name not received - field will be skipped.
   ///
@@ -242,7 +242,7 @@ abstract class OAuth2Api {
 
   /// Revoke OAuth2 token.
   ///
-  /// Revokes an access or refresh token, immediately invalidating it. Client authentication required via authorization header or client credentials. Returns 200 on success.
+  /// Revokes an access or refresh token. Requires client authentication.
   ///
   /// [token] - The token to revoke.
   /// Name not received - field will be skipped.
@@ -265,13 +265,13 @@ abstract class OAuth2Api {
 
   /// Get OAuth2 user information.
   ///
-  /// Retrieves authenticated user information using a valid access token. Requires identify scope and supports email scope for email fields.
+  /// Returns the user behind an access token. Requires the identify scope.
   @GET('/oauth2/userinfo')
   Future<OAuth2UserInfoResponse> getOauth2Userinfo();
 
   /// List user applications.
   ///
-  /// Lists all OAuth2 applications owned by the authenticated user. Includes application credentials, metadata, and configuration.
+  /// Lists the OAuth2 applications owned by the current user.
   @GET('/users/@me/applications')
   Future<ApplicationListResponse> listUserApplications();
 }

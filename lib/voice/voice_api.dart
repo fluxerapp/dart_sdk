@@ -23,7 +23,7 @@ abstract class VoiceApi {
 
   /// Play an entrance sound in a voice channel.
   ///
-  /// Requests that the API fan out an ENTRANCE_SOUND_PLAY gateway event to every other user currently connected to the voice channel. The other clients then fetch the audio from CDN and play it locally; no LiveKit track is published.
+  /// Plays an entrance sound for the other users in a voice channel.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -36,7 +36,7 @@ abstract class VoiceApi {
 
   /// Join a voice server to the instance.
   ///
-  /// Registers a new voice server with a join token. Send Authorization: VoiceJoin with the token. Fluxer checks that the endpoint answers and that the key and secret match before it saves the server, then the token stops working.
+  /// Registers a new voice server with a join token.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/voice/join')
@@ -46,7 +46,7 @@ abstract class VoiceApi {
 
   /// Preview joining a voice server.
   ///
-  /// Shows the server id, region, coordinates and webhook URL a new voice server would get from a join token. Send Authorization: VoiceJoin with the token. The call changes nothing and does not use the token.
+  /// Shows what a voice server would get from a join token without using it.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/voice/join/preview')
@@ -56,13 +56,13 @@ abstract class VoiceApi {
 
   /// Get the calling voice server.
   ///
-  /// Returns the voice server that signed the request, with its health as the API sees it. Send Authorization: Bearer with an HS256 JWT signed with the API secret of the server, with iss set to its API key, aud set to fluxer-voice-node, method and path of the request, an exp at most 5 minutes ahead and sha256 holding the base64 SHA-256 of the body, or an empty string for a request without a body.
+  /// Returns the voice server that signed the request.
   @GET('/voice/node')
   Future<VoiceNodeResponse> getVoiceNode();
 
   /// Update the calling voice server.
   ///
-  /// Changes the endpoint, draining flag, coordinates or soft connection limit of the voice server that signed the request. A new endpoint is checked before it is saved. Send Authorization: Bearer with an HS256 JWT signed with the API secret of the server, with iss set to its API key, aud set to fluxer-voice-node, method and path of the request, an exp at most 5 minutes ahead and sha256 holding the base64 SHA-256 of the body, or an empty string for a request without a body.
+  /// Updates the voice server that signed the request.
   ///
   /// [body] - Name not received - field will be skipped.
   @PATCH('/voice/node')
@@ -72,13 +72,13 @@ abstract class VoiceApi {
 
   /// Remove the calling voice server.
   ///
-  /// Deletes the voice server that signed the request. Send Authorization: Bearer with an HS256 JWT signed with the API secret of the server, with iss set to its API key, aud set to fluxer-voice-node, method and path of the request, an exp at most 5 minutes ahead and sha256 holding the base64 SHA-256 of the body, or an empty string for a request without a body.
+  /// Removes the voice server that signed the request.
   @DELETE('/voice/node')
   Future<void> deleteVoiceNode();
 
   /// Report peer-to-peer connection outcomes.
   ///
-  /// Deprecated. Stores nothing. Returns 204 No Content.
+  /// Deprecated and stores nothing.
   @Deprecated('This method is marked as deprecated')
   @POST('/voice/p2p/connection-reports')
   Future<void> createVoiceP2pConnectionReports();

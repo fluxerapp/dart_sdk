@@ -16,7 +16,7 @@ abstract class GatewayApi {
 
   /// Get gateway information.
   ///
-  /// Retrieves gateway connection information and recommended shard count for establishing WebSocket connections.
+  /// Returns the gateway URL and recommended shard count.
   @GET('/gateway/bot')
   Future<GatewayBotResponse> getGatewayBot();
 }

@@ -21,7 +21,7 @@ abstract class InvitesApi {
 
   /// Create channel invite.
   ///
-  /// Creates a new invite for the specified channel with optional parameters such as maximum age, maximum uses, and temporary membership settings. The authenticated user must have permission to create invites for the channel. Returns the created invite with full metadata including usage statistics.
+  /// Creates an invite for a channel.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -34,7 +34,7 @@ abstract class InvitesApi {
 
   /// List channel invites.
   ///
-  /// Retrieves all currently active invites for the specified channel, including invite codes, creators, expiration times, and usage statistics. The authenticated user must have permission to manage invites for the channel. Returns an array of invite metadata objects.
+  /// Lists the active invites for a channel.
   ///
   /// [channelId] - The ID of the channel.
   @GET('/channels/{channel_id}/invites')
@@ -44,7 +44,7 @@ abstract class InvitesApi {
 
   /// List guild invites.
   ///
-  /// Retrieves all currently active invites across all channels in the specified guild, including invite codes, creators, expiration times, and usage statistics. The authenticated user must have permission to manage invites for the guild. Returns an array of invite metadata objects.
+  /// Lists the active invites in a guild. Requires the MANAGE_GUILD permission.
   ///
   /// [guildId] - The ID of the guild.
   @GET('/guilds/{guild_id}/invites')
@@ -54,7 +54,7 @@ abstract class InvitesApi {
 
   /// Get invite information.
   ///
-  /// Fetches detailed information about an invite using its code, including the guild or channel it belongs to and metadata such as expiration and usage limits. This endpoint does not require authentication and does not consume the invite.
+  /// Returns the details of an invite without using it.
   ///
   /// [inviteCode] - The unique invite code.
   @GET('/invites/{invite_code}')
@@ -64,7 +64,7 @@ abstract class InvitesApi {
 
   /// Accept invite.
   ///
-  /// Accepts an invite using its code, adding the authenticated user to the corresponding guild or other entity. The invite usage count is incremented, and if it reaches its maximum usage limit or expiration, the invite is automatically revoked. Returns the accepted invite details.
+  /// Accepts an invite and joins the guild or channel it points to.
   ///
   /// [inviteCode] - The unique invite code.
   @POST('/invites/{invite_code}')
@@ -74,7 +74,7 @@ abstract class InvitesApi {
 
   /// Delete invite.
   ///
-  /// Permanently deletes an invite by its code, preventing any further usage. The authenticated user must have permission to manage invites for the guild or channel associated with the invite. This action can be logged in the audit log if an X-Audit-Log-Reason header is provided.
+  /// Deletes an invite.
   ///
   /// [inviteCode] - The unique invite code.
   @DELETE('/invites/{invite_code}')
@@ -82,7 +82,7 @@ abstract class InvitesApi {
 
   /// Visit the guild of an invite.
   ///
-  /// Opens the guild behind an invite without joining it. The visitor can read the channels that @everyone can see, but cannot post, react or see the member list, and other members see no change. Answers with member set to true and no visit when the user is already a member. Visiting does not use up a limited invite. Joining later from the visit uses one.
+  /// Opens the guild of an invite without joining it.
   ///
   /// [inviteCode] - The unique invite code.
   @POST('/invites/{invite_code}/visit')

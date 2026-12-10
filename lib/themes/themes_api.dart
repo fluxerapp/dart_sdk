@@ -17,7 +17,7 @@ abstract class ThemesApi {
 
   /// Create theme.
   ///
-  /// Creates a new custom theme with CSS styling that can be shared with other users.
+  /// Creates a custom theme that can be shared with other users.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/themes')

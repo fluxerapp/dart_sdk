@@ -20,7 +20,7 @@ abstract class GiFsDeprecatedApi {
 
   /// Get featured GIFs (deprecated alias).
   ///
-  /// Use /gifs/* instead - these vendor-specific paths are deprecated and will be removed. Routes to the active provider; identical behaviour to /gifs/featured.
+  /// Deprecated alias of /gifs/featured.
   ///
   /// [locale] - The locale code for the user interface language.
   @GET('/klipy/featured')
@@ -30,7 +30,7 @@ abstract class GiFsDeprecatedApi {
 
   /// Register a GIF share (deprecated alias).
   ///
-  /// Use /gifs/* instead - these vendor-specific paths are deprecated and will be removed. Routes to the active provider; identical behaviour to /gifs/register-share.
+  /// Deprecated alias of /gifs/register-share.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/klipy/register-share')
@@ -40,7 +40,7 @@ abstract class GiFsDeprecatedApi {
 
   /// Search GIFs (deprecated alias).
   ///
-  /// Use /gifs/* instead - these vendor-specific paths are deprecated and will be removed. Routes to the active provider; identical behaviour to /gifs/search.
+  /// Deprecated alias of /gifs/search.
   ///
   /// [q] - The search query.
   ///
@@ -53,7 +53,7 @@ abstract class GiFsDeprecatedApi {
 
   /// Get GIF search suggestions (deprecated alias).
   ///
-  /// Use /gifs/* instead - these vendor-specific paths are deprecated and will be removed. Routes to the active provider; identical behaviour to /gifs/suggest.
+  /// Deprecated alias of /gifs/suggest.
   ///
   /// [q] - The search query.
   ///
@@ -66,7 +66,7 @@ abstract class GiFsDeprecatedApi {
 
   /// Get trending GIFs (deprecated alias).
   ///
-  /// Use /gifs/* instead - these vendor-specific paths are deprecated and will be removed. Routes to the active provider; identical behaviour to /gifs/trending.
+  /// Deprecated alias of /gifs/trending.
   ///
   /// [locale] - The locale code for the user interface language.
   @GET('/klipy/trending-gifs')
@@ -76,7 +76,7 @@ abstract class GiFsDeprecatedApi {
 
   /// Get featured GIFs (deprecated alias).
   ///
-  /// Use /gifs/* instead - these vendor-specific paths are deprecated and will be removed. Routes to the active provider; identical behaviour to /gifs/featured.
+  /// Deprecated alias of /gifs/featured.
   ///
   /// [locale] - The locale code for the user interface language.
   @GET('/tenor/featured')
@@ -86,7 +86,7 @@ abstract class GiFsDeprecatedApi {
 
   /// Register a GIF share (deprecated alias).
   ///
-  /// Use /gifs/* instead - these vendor-specific paths are deprecated and will be removed. Routes to the active provider; identical behaviour to /gifs/register-share.
+  /// Deprecated alias of /gifs/register-share.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/tenor/register-share')
@@ -96,7 +96,7 @@ abstract class GiFsDeprecatedApi {
 
   /// Search GIFs (deprecated alias).
   ///
-  /// Use /gifs/* instead - these vendor-specific paths are deprecated and will be removed. Routes to the active provider; identical behaviour to /gifs/search.
+  /// Deprecated alias of /gifs/search.
   ///
   /// [q] - The search query.
   ///
@@ -109,7 +109,7 @@ abstract class GiFsDeprecatedApi {
 
   /// Get GIF search suggestions (deprecated alias).
   ///
-  /// Use /gifs/* instead - these vendor-specific paths are deprecated and will be removed. Routes to the active provider; identical behaviour to /gifs/suggest.
+  /// Deprecated alias of /gifs/suggest.
   ///
   /// [q] - The search query.
   ///
@@ -122,7 +122,7 @@ abstract class GiFsDeprecatedApi {
 
   /// Get trending GIFs (deprecated alias).
   ///
-  /// Use /gifs/* instead - these vendor-specific paths are deprecated and will be removed. Routes to the active provider; identical behaviour to /gifs/trending.
+  /// Deprecated alias of /gifs/trending.
   ///
   /// [locale] - The locale code for the user interface language.
   @GET('/tenor/trending-gifs')

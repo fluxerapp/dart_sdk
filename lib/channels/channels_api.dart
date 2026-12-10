@@ -79,7 +79,7 @@ abstract class ChannelsApi {
 
   /// List messages from multiple channels.
   ///
-  /// Fetches bounded message windows from multiple channels in one request. Each entry uses the same pagination semantics as the single-channel message list endpoint.
+  /// Lists messages from several channels in one request.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/channels/messages/bulk')
@@ -89,7 +89,7 @@ abstract class ChannelsApi {
 
   /// Fetch a channel.
   ///
-  /// Retrieves the channel object including metadata, member list, and settings. Requires the user to be a member of the channel with view permissions.
+  /// Returns a channel the current user can view.
   ///
   /// [channelId] - The ID of the channel.
   @GET('/channels/{channel_id}')
@@ -99,7 +99,7 @@ abstract class ChannelsApi {
 
   /// Update channel settings.
   ///
-  /// Modifies channel properties such as name, description, topic, nsfw flag, and slowmode. Requires management permissions in the channel.
+  /// Updates the settings of a channel.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -112,7 +112,7 @@ abstract class ChannelsApi {
 
   /// Delete a channel.
   ///
-  /// Permanently removes a channel and all its content. Only server administrators or the channel owner can delete channels. When `delete_messages` is set on a group DM, the caller's authored messages in the group are deleted in the background and sudo mode verification is required.
+  /// Deletes a channel and its content.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -131,7 +131,7 @@ abstract class ChannelsApi {
 
   /// Request presigned attachment upload URLs.
   ///
-  /// Returns presigned upload URLs for message attachments in the target channel. Small files (<=10MB) return a singlepart PUT URL; larger files return a multipart plan (upload_id + per-part URLs) that the client should complete via the matching /attachments/complete endpoint. Requires message send and attachment permissions in guild channels.
+  /// Returns presigned URLs for uploading message attachments.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -145,7 +145,7 @@ abstract class ChannelsApi {
 
   /// Abort multipart attachment uploads.
   ///
-  /// Aborts multipart attachment uploads that will not be completed, so their uploaded parts are discarded. Uploads that are unknown, already completed or not owned by the caller are ignored. Returns 204 No Content.
+  /// Cancels multipart attachment uploads and discards their uploaded parts.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -158,7 +158,7 @@ abstract class ChannelsApi {
 
   /// Finalize multipart attachment uploads.
   ///
-  /// Finalizes one or more multipart attachment uploads. Called after all chunks have been PUT to their presigned URLs. The server lists the uploaded parts and issues S3 CompleteMultipartUpload. Returns the finalized upload keys, which can be referenced in a subsequent message create request.
+  /// Completes multipart attachment uploads so they can be attached to a message.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -172,7 +172,7 @@ abstract class ChannelsApi {
 
   /// Get call eligibility status.
   ///
-  /// Checks whether a call can be initiated in the channel and if there is an active call. Returns ringable status and silent mode flag.
+  /// Checks whether a call can start in a channel and whether one is active.
   ///
   /// [channelId] - The ID of the channel.
   @GET('/channels/{channel_id}/call')
@@ -182,7 +182,7 @@ abstract class ChannelsApi {
 
   /// Update call region.
   ///
-  /// Changes the voice server region for an active call to optimise latency and connection quality.
+  /// Changes the voice region of an active call.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -195,7 +195,7 @@ abstract class ChannelsApi {
 
   /// End call session.
   ///
-  /// Terminates an active voice call in the channel. Records the call end state for all participants.
+  /// Ends the active call in a channel.
   ///
   /// [channelId] - The ID of the channel.
   @POST('/channels/{channel_id}/call/end')
@@ -203,7 +203,7 @@ abstract class ChannelsApi {
 
   /// Ring call recipients.
   ///
-  /// Sends ringing notifications to specified users in a call. If no recipients are specified, rings all channel members. An empty recipients array starts the call without ringing anyone and without a notification for its call message.
+  /// Rings users for a call in a channel.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -216,7 +216,7 @@ abstract class ChannelsApi {
 
   /// Stop ringing call recipients.
   ///
-  /// Stops ringing notifications for specified users in a call. Allows callers to stop notifying users who have declined or not responded.
+  /// Stops ringing users for a call.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -229,7 +229,7 @@ abstract class ChannelsApi {
 
   /// Get announcement channel follower stats.
   ///
-  /// Returns how many channels and distinct guilds follow an announcement channel. Requires View Channel on the announcement channel.
+  /// Returns how many channels and guilds follow an announcement channel.
   ///
   /// [channelId] - The ID of the channel.
   @GET('/channels/{channel_id}/follower-stats')
@@ -239,7 +239,7 @@ abstract class ChannelsApi {
 
   /// Follow an announcement channel.
   ///
-  /// Follows an announcement channel into a text channel. Creates a channel follower webhook in the target channel that receives every message published in the announcement channel. Requires Manage Webhooks in the target channel and View Channel on the announcement channel.
+  /// Follows an announcement channel into a text channel through a webhook. Requires the MANAGE_WEBHOOKS permission.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -252,7 +252,7 @@ abstract class ChannelsApi {
 
   /// List messages in a channel.
   ///
-  /// Retrieves a paginated list of messages from a channel. User must have permission to view the channel. Supports pagination via limit, before, after, and around parameters. Returns messages in reverse chronological order (newest first).
+  /// Lists messages in a channel, newest first.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -274,7 +274,7 @@ abstract class ChannelsApi {
 
   /// Send a message.
   ///
-  /// Sends a new message to a channel. Requires permission to send messages in the target channel. Supports text content, embeds, attachments (multipart), and mentions. Returns the created message object with full details.
+  /// Sends a message to a channel.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -324,7 +324,7 @@ abstract class ChannelsApi {
 
   /// Clear channel read state.
   ///
-  /// Deprecated. Has no effect on the read state. Returns 204 No Content.
+  /// Deprecated and has no effect.
   ///
   /// [channelId] - The ID of the channel.
   @Deprecated('This method is marked as deprecated')
@@ -335,7 +335,7 @@ abstract class ChannelsApi {
 
   /// Bulk delete messages.
   ///
-  /// Deletes multiple messages at once. Requires moderation or admin permissions. Commonly used for message cleanup. Messages from different authors can be deleted together. Returns 204 No Content on success.
+  /// Deletes several messages in a channel at once.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -348,7 +348,7 @@ abstract class ChannelsApi {
 
   /// Bulk delete my messages in channel.
   ///
-  /// Deletes every message the caller has authored in the specified channel and in its threads, active and archived. When the channel is a thread, only that thread is cleared. Requires sudo mode verification. Returns 202 Accepted and deletes the matching messages in the background.
+  /// Deletes every message the current user sent in a channel and its threads.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -361,7 +361,7 @@ abstract class ChannelsApi {
 
   /// List pinned messages.
   ///
-  /// Retrieves a paginated list of messages pinned in a channel. User must have permission to view the channel. Supports pagination via limit and before parameters. Returns pinned messages with their pin timestamps.
+  /// Lists the pinned messages in a channel.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -377,7 +377,7 @@ abstract class ChannelsApi {
 
   /// Purge all messages in personal notes.
   ///
-  /// Deletes every message in the caller's personal notes channel. Only allowed on the authenticated user's DM_PERSONAL_NOTES channel. Returns the total number of deleted messages.
+  /// Deletes every message in the current user's personal notes.
   ///
   /// [channelId] - The ID of the channel.
   @POST('/channels/{channel_id}/messages/purge')
@@ -387,7 +387,7 @@ abstract class ChannelsApi {
 
   /// Fetch a message.
   ///
-  /// Retrieves a specific message by ID. User must have permission to view the channel and the message must exist. Returns full message details including content, author, reactions, and attachments.
+  /// Returns a single message in a channel.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -400,7 +400,7 @@ abstract class ChannelsApi {
 
   /// Edit a message.
   ///
-  /// Updates an existing message. Only the message author can edit messages (or admins with proper permissions). Supports updating content, embeds, and attachments. Returns the updated message object. Maintains original message ID and timestamps.
+  /// Edits an existing message.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -438,7 +438,7 @@ abstract class ChannelsApi {
 
   /// Delete a message.
   ///
-  /// Deletes a message permanently. Only the message author can delete messages (or admins/moderators with proper permissions). Cannot be undone. Returns 204 No Content on success.
+  /// Deletes a message.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -451,7 +451,7 @@ abstract class ChannelsApi {
 
   /// Acknowledge a message.
   ///
-  /// Marks a message as read and records acknowledgement state. Only available for regular user accounts. Updates mention count if provided. Returns 204 No Content on success.
+  /// Marks a message as read for the current user.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -467,7 +467,7 @@ abstract class ChannelsApi {
 
   /// Delete a message attachment.
   ///
-  /// Removes a specific attachment from a message while keeping the message intact. Only the message author can remove attachments (or admins/moderators). Returns 204 No Content on success.
+  /// Removes an attachment from a message without deleting the message.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -485,7 +485,7 @@ abstract class ChannelsApi {
 
   /// Publish a message to following channels.
   ///
-  /// Publishes a message in an announcement channel to every channel that follows it. The author needs Send Messages. Anyone else needs Send Messages and Manage Messages. Only default messages that are not replies, forwards or copies can be published, and each message can be published once. Copies are delivered asynchronously. Publishing is limited per channel (10 in a row, then one every 6 minutes) and per community (30 in a row, then one every 2 minutes). Returns the updated message with the CROSSPOSTED flag set.
+  /// Publishes an announcement channel message to every channel that follows it.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -498,7 +498,7 @@ abstract class ChannelsApi {
 
   /// Get the source community of a published message copy.
   ///
-  /// Returns the public profile of the community a message copy was published from. Works on copies delivered to a following channel and on the system message posted when a channel starts following. Needs the same access as fetching the message. The response holds the community name, icon, banner, badge features, approximate counts and whether it can be joined through discovery.
+  /// Returns the guild a published message copy came from.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -511,7 +511,7 @@ abstract class ChannelsApi {
 
   /// Remove all reactions from message.
   ///
-  /// Removes all emoji reactions from a message, regardless of emoji type or user. All reactions are permanently deleted. Requires moderator or higher permissions. Returns 204 No Content on success.
+  /// Removes every reaction from a message.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -524,7 +524,7 @@ abstract class ChannelsApi {
 
   /// List users who reacted with emoji.
   ///
-  /// Retrieves a paginated list of users who reacted to a message with a specific emoji. Supports pagination via limit and after parameters. Returns user objects for each reaction.
+  /// Lists the users who reacted to a message with an emoji.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -546,7 +546,7 @@ abstract class ChannelsApi {
 
   /// Remove all reactions with emoji.
   ///
-  /// Removes all emoji reactions of a specific type from a message. All users' reactions with that emoji are deleted. Requires moderator or higher permissions. Returns 204 No Content on success.
+  /// Removes every reaction with an emoji from a message.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -562,7 +562,7 @@ abstract class ChannelsApi {
 
   /// Add reaction to message.
   ///
-  /// Adds an emoji reaction to a message. Each user can react once with each emoji. Outside personal notes, needs an account with a confirmed email address. Returns 204 No Content on success.
+  /// Adds an emoji reaction to a message.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -581,7 +581,7 @@ abstract class ChannelsApi {
 
   /// Remove own reaction from message.
   ///
-  /// Removes your own emoji reaction from a message. Returns 204 No Content on success. Has no effect if you haven't reacted with that emoji.
+  /// Removes the current user's emoji reaction from a message.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -600,7 +600,7 @@ abstract class ChannelsApi {
 
   /// List users who reacted with emoji.
   ///
-  /// Retrieves a paginated list of users who reacted to a message with a specific emoji. The response body includes pagination metadata, including the next cursor, so clients do not need to infer it from returned users.
+  /// Lists the users who reacted to a message with an emoji, with a pagination cursor.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -622,7 +622,7 @@ abstract class ChannelsApi {
 
   /// Remove reaction from message.
   ///
-  /// Removes a specific user's emoji reaction from a message. Requires moderator or higher permissions to remove reactions from other users. Returns 204 No Content on success.
+  /// Removes another user's emoji reaction from a message.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -646,7 +646,7 @@ abstract class ChannelsApi {
 
   /// Start a thread from a message.
   ///
-  /// Creates a public thread from an existing message in a text channel. The thread shares the ID of the message, so a message can start one thread.
+  /// Creates a public thread from an existing message.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -662,7 +662,7 @@ abstract class ChannelsApi {
 
   /// Set permission overwrite for channel.
   ///
-  /// Creates or updates permission overrides for a role or user in the channel. Allows fine-grained control over who can view, send messages, or manage the channel.
+  /// Creates or updates a permission overwrite for a role or user in a channel.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -678,7 +678,7 @@ abstract class ChannelsApi {
 
   /// Delete permission overwrite.
   ///
-  /// Removes a permission override from a role or user in the channel, restoring default permissions. Requires channel management rights.
+  /// Deletes a permission overwrite from a channel.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -691,7 +691,7 @@ abstract class ChannelsApi {
 
   /// Acknowledge new pin notifications.
   ///
-  /// Marks all new pin notifications in a channel as acknowledged. Clears the notification badge for pinned messages. Returns 204 No Content on success.
+  /// Marks the pins in a channel as seen.
   ///
   /// [channelId] - The ID of the channel.
   @POST('/channels/{channel_id}/pins/ack')
@@ -701,7 +701,7 @@ abstract class ChannelsApi {
 
   /// Pin a message.
   ///
-  /// Pins a message to the channel. Requires permission to manage pins (typically moderator or higher). Pinned messages are highlighted and searchable. Returns 204 No Content on success.
+  /// Pins a message in a channel.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -714,7 +714,7 @@ abstract class ChannelsApi {
 
   /// Unpin a message.
   ///
-  /// Unpins a message from the channel. Requires permission to manage pins. The message remains in the channel but is no longer highlighted. Returns 204 No Content on success.
+  /// Unpins a message in a channel.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -727,7 +727,7 @@ abstract class ChannelsApi {
 
   /// Get forum post data.
   ///
-  /// Returns the owner and first message of each requested post in a forum or media channel. Requires the read message history permission.
+  /// Returns the owner and first message of forum posts. Requires the READ_MESSAGE_HISTORY permission.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -740,7 +740,7 @@ abstract class ChannelsApi {
 
   /// Add recipient to group DM.
   ///
-  /// Adds a user to a group direct message channel. The requesting user must be a member of the group DM. Requires a solved captcha challenge (X-Captcha-Token).
+  /// Adds a user to a group direct message.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -753,7 +753,7 @@ abstract class ChannelsApi {
 
   /// Remove recipient from group DM.
   ///
-  /// Removes a user from a group direct message channel. The requesting user must be a member with appropriate permissions. When the caller removes themself with `delete_messages`, their authored messages in the group are deleted in the background and sudo mode verification is required.
+  /// Removes a user from a group direct message.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -775,7 +775,7 @@ abstract class ChannelsApi {
 
   /// List RTC regions.
   ///
-  /// Returns available voice and video calling regions for the channel, used to optimise connection quality. Requires membership with call permissions.
+  /// Lists the voice and video regions available for a channel.
   ///
   /// [channelId] - The ID of the channel.
   @GET('/channels/{channel_id}/rtc-regions')
@@ -785,7 +785,7 @@ abstract class ChannelsApi {
 
   /// Fetch slowmode state.
   ///
-  /// Returns the current slowmode rate-limit state for the calling user in this channel, including the configured interval and the time at which they are next allowed to send a message. Lets clients restore slowmode countdowns across devices without relying on local persistence.
+  /// Returns the slowmode state of the current user in a channel.
   ///
   /// [channelId] - The ID of the channel.
   @GET('/channels/{channel_id}/slowmode')
@@ -795,7 +795,7 @@ abstract class ChannelsApi {
 
   /// Create a forum tag.
   ///
-  /// Adds a tag to a forum or media channel. Requires the manage channels permission. Returns the updated channel.
+  /// Adds a tag to a forum or media channel. Requires the MANAGE_CHANNELS permission.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -808,7 +808,7 @@ abstract class ChannelsApi {
 
   /// Update a forum tag.
   ///
-  /// Replaces a tag of a forum or media channel. Requires the manage channels permission. Returns the updated channel.
+  /// Updates a tag of a forum or media channel. Requires the MANAGE_CHANNELS permission.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -824,7 +824,7 @@ abstract class ChannelsApi {
 
   /// Delete a forum tag.
   ///
-  /// Removes a tag from a forum or media channel. Requires the manage channels permission. Returns the updated channel.
+  /// Removes a tag from a forum or media channel. Requires the MANAGE_CHANNELS permission.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -837,7 +837,7 @@ abstract class ChannelsApi {
 
   /// List thread members.
   ///
-  /// Returns thread members ordered by user ID. Paginate with after and limit. Set with_member to include the guild member object of each thread member.
+  /// Lists the members of a thread.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -856,7 +856,7 @@ abstract class ChannelsApi {
 
   /// Join a thread.
   ///
-  /// Adds the current user to the thread. The thread must not be archived.
+  /// Adds the current user to a thread.
   ///
   /// [channelId] - The ID of the channel.
   @PUT('/channels/{channel_id}/thread-members/@me')
@@ -866,7 +866,7 @@ abstract class ChannelsApi {
 
   /// Leave a thread.
   ///
-  /// Removes the current user from the thread. The thread must not be archived.
+  /// Removes the current user from a thread.
   ///
   /// [channelId] - The ID of the channel.
   @DELETE('/channels/{channel_id}/thread-members/@me')
@@ -876,7 +876,7 @@ abstract class ChannelsApi {
 
   /// Update thread settings.
   ///
-  /// Updates the current user's notification settings for a thread they are a member of. Returns the thread member, or 204 when nothing changed.
+  /// Updates the current user's notification settings for a thread.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -889,7 +889,7 @@ abstract class ChannelsApi {
 
   /// Get a thread member.
   ///
-  /// Returns the thread member object of the user when the user is a member of the thread.
+  /// Returns a member of a thread.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -905,7 +905,7 @@ abstract class ChannelsApi {
 
   /// Add a thread member.
   ///
-  /// Adds another guild member to the thread. Requires permission to send messages in threads, and the thread must not be archived.
+  /// Adds a guild member to a thread. Requires the SEND_MESSAGES_IN_THREADS permission.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -918,7 +918,7 @@ abstract class ChannelsApi {
 
   /// Remove a thread member.
   ///
-  /// Removes a member from the thread. Requires the manage threads permission, or being the creator of a private thread. The thread must not be archived.
+  /// Removes a member from a thread. Requires the MANAGE_THREADS permission unless the caller created the private thread.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -931,7 +931,7 @@ abstract class ChannelsApi {
 
   /// Start a thread.
   ///
-  /// Creates a thread that is not attached to an existing message. In a text channel the thread type is required. In a forum or media channel this creates a post, and the body carries the first message. The body can also be sent as multipart form data with the JSON in a payload_json field, and a post can attach files as files[n] parts.
+  /// Creates a thread, or a post in a forum or media channel.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -950,7 +950,7 @@ abstract class ChannelsApi {
 
   /// List private archived threads.
   ///
-  /// Returns archived private threads of the text channel, most recently archived first. Requires the read message history and manage threads permissions.
+  /// Lists the archived private threads of a channel. Requires the READ_MESSAGE_HISTORY and MANAGE_THREADS permissions.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -966,7 +966,7 @@ abstract class ChannelsApi {
 
   /// List public archived threads.
   ///
-  /// Returns archived public threads of the channel, most recently archived first. Requires the read message history permission.
+  /// Lists the archived public threads of a channel. Requires the READ_MESSAGE_HISTORY permission.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -982,7 +982,7 @@ abstract class ChannelsApi {
 
   /// Search threads.
   ///
-  /// Returns threads of the channel that match the search. Requires the read message history permission. While the search index of the guild is being built, responds with 202 and a body that says when to retry.
+  /// Searches the threads of a channel. Requires the READ_MESSAGE_HISTORY permission.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -1027,7 +1027,7 @@ abstract class ChannelsApi {
 
   /// Indicate typing activity.
   ///
-  /// Notifies other users in the channel that you are actively typing. Typing indicators typically expire after a short period (usually 10 seconds). Returns 204 No Content, or 200 with a JSON body holding the remaining slowmode cooldowns in message_send_cooldown_ms and thread_create_cooldown_ms when the user is rate limited. Commonly called repeatedly while the user is composing a message.
+  /// Shows other users in the channel that the current user is typing.
   ///
   /// [channelId] - The ID of the channel.
   @POST('/channels/{channel_id}/typing')
@@ -1037,7 +1037,7 @@ abstract class ChannelsApi {
 
   /// List joined private archived threads.
   ///
-  /// Returns archived private threads of the text channel that the current user joined, newest first. Requires the read message history permission.
+  /// Lists the archived private threads the current user joined. Requires the READ_MESSAGE_HISTORY permission.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -1053,7 +1053,7 @@ abstract class ChannelsApi {
 
   /// List active guild threads.
   ///
-  /// Returns every active thread in the guild that the bot can view, newest first, with a thread member object for each thread the bot joined.
+  /// Lists the active threads in the guild that the bot can view.
   ///
   /// [guildId] - The ID of the guild.
   @GET('/guilds/{guild_id}/threads/active')
@@ -1063,7 +1063,7 @@ abstract class ChannelsApi {
 
   /// Start a stage.
   ///
-  /// Start a stage in a stage channel. Needs MODERATE_STAGE, or MANAGE_CHANNELS, MUTE_MEMBERS and MOVE_MEMBERS together, on the channel. send_start_notification also needs MENTION_EVERYONE. Fires STAGE_INSTANCE_CREATE and supports X-Audit-Log-Reason.
+  /// Starts a stage in a stage channel. Requires stage moderator permissions.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/stage-instances')
@@ -1073,7 +1073,7 @@ abstract class ChannelsApi {
 
   /// Get a stage.
   ///
-  /// Get the stage instance of a stage channel while the stage is live. Needs VIEW_CHANNEL.
+  /// Returns the live stage in a stage channel.
   ///
   /// [channelId] - The ID of the channel.
   @GET('/stage-instances/{channel_id}')
@@ -1083,7 +1083,7 @@ abstract class ChannelsApi {
 
   /// Update a stage.
   ///
-  /// Change the topic of a live stage. Needs MODERATE_STAGE, or MANAGE_CHANNELS, MUTE_MEMBERS and MOVE_MEMBERS together, on the channel. Fires STAGE_INSTANCE_UPDATE and supports X-Audit-Log-Reason.
+  /// Updates the topic of a live stage. Requires stage moderator permissions.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -1096,7 +1096,7 @@ abstract class ChannelsApi {
 
   /// End a stage.
   ///
-  /// End a live stage. Speakers move to the audience and nobody is disconnected. With disconnect_all=true everyone in the stage is disconnected. Needs MODERATE_STAGE, or MANAGE_CHANNELS, MUTE_MEMBERS and MOVE_MEMBERS together, on the channel. Fires STAGE_INSTANCE_DELETE and supports X-Audit-Log-Reason.
+  /// Ends a live stage. Requires stage moderator permissions.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -1109,7 +1109,7 @@ abstract class ChannelsApi {
 
   /// Get stream preview image.
   ///
-  /// Retrieves the current preview thumbnail for a stream. Returns the image with no-store cache headers to ensure freshness.
+  /// Returns the current preview image of a stream.
   ///
   /// [streamKey] - The stream key.
   @GET('/streams/{stream_key}/preview')
@@ -1119,7 +1119,7 @@ abstract class ChannelsApi {
 
   /// Upload stream preview image.
   ///
-  /// Uploads a custom thumbnail image for the stream. The image is scanned for content policy violations and stored securely.
+  /// Uploads a preview image for a stream.
   ///
   /// [streamKey] - The stream key.
   ///
@@ -1132,7 +1132,7 @@ abstract class ChannelsApi {
 
   /// Delete stream preview image.
   ///
-  /// Removes the thumbnail preview for a stream. Used when the owner opts into "hide preview" so viewers no longer see a stale thumbnail.
+  /// Removes the preview image of a stream.
   ///
   /// [streamKey] - The stream key.
   @DELETE('/streams/{stream_key}/preview')
@@ -1142,7 +1142,7 @@ abstract class ChannelsApi {
 
   /// Create stream preview upload URL.
   ///
-  /// Creates a reusable PUT upload URL for updating the current thumbnail image for the stream.
+  /// Creates an upload URL for the preview image of a stream.
   ///
   /// [streamKey] - The stream key.
   ///
@@ -1155,7 +1155,7 @@ abstract class ChannelsApi {
 
   /// Update stream region.
   ///
-  /// Changes the media server region for an active stream. Used to optimise bandwidth and latency for streaming.
+  /// Changes the media server region of an active stream.
   ///
   /// [streamKey] - The stream key.
   ///

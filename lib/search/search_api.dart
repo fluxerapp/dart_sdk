@@ -17,7 +17,7 @@ abstract class SearchApi {
 
   /// Search messages.
   ///
-  /// Searches for messages across guilds and channels accessible to the authenticated user. Bots must supply a context guild or channel and may only use the current scope.
+  /// Searches messages across the guilds and channels the user can access.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/search/messages')

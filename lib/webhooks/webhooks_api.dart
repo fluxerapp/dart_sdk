@@ -39,7 +39,7 @@ abstract class WebhooksApi {
 
   /// List channel webhooks.
   ///
-  /// Returns a list of all webhooks configured in the specified channel. Requires the user to have appropriate permissions to view webhooks in the channel.
+  /// Lists the webhooks in a channel. Requires the MANAGE_WEBHOOKS permission.
   ///
   /// [channelId] - The ID of the channel.
   @GET('/channels/{channel_id}/webhooks')
@@ -49,7 +49,7 @@ abstract class WebhooksApi {
 
   /// Create webhook.
   ///
-  /// Creates a new webhook in the specified channel with the provided name and optional avatar. Returns the newly created webhook object including its ID and token.
+  /// Creates a webhook in a channel. Requires the MANAGE_WEBHOOKS permission.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -62,7 +62,7 @@ abstract class WebhooksApi {
 
   /// List guild webhooks.
   ///
-  /// Returns a list of all webhooks configured in the specified guild. Requires the user to have appropriate permissions to view webhooks in the guild.
+  /// Lists the webhooks in a guild. Requires the MANAGE_WEBHOOKS permission.
   ///
   /// [guildId] - The ID of the guild.
   @GET('/guilds/{guild_id}/webhooks')
@@ -72,7 +72,7 @@ abstract class WebhooksApi {
 
   /// Get webhook.
   ///
-  /// Retrieves detailed information about a specific webhook by its ID. Requires authentication and appropriate permissions to access the webhook.
+  /// Returns a webhook by its ID.
   ///
   /// [webhookId] - The ID of the webhook.
   @GET('/webhooks/{webhook_id}')
@@ -82,7 +82,7 @@ abstract class WebhooksApi {
 
   /// Update webhook.
   ///
-  /// Updates the specified webhook with new settings such as name, avatar, or target channel. All fields are optional. Returns the updated webhook object.
+  /// Updates a webhook's name, avatar or channel.
   ///
   /// [webhookId] - The ID of the webhook.
   ///
@@ -95,7 +95,7 @@ abstract class WebhooksApi {
 
   /// Delete webhook.
   ///
-  /// Permanently deletes the specified webhook. This action cannot be undone. Returns a 204 status code on successful deletion.
+  /// Deletes a webhook.
   ///
   /// [webhookId] - The ID of the webhook.
   @DELETE('/webhooks/{webhook_id}')
@@ -105,7 +105,7 @@ abstract class WebhooksApi {
 
   /// Get webhook with token.
   ///
-  /// Retrieves detailed information about a specific webhook using its ID and token. No authentication required as the token serves as the credential. Returns the webhook object without creator user data.
+  /// Returns a webhook using its token instead of user authentication.
   ///
   /// [webhookId] - The ID of the webhook.
   ///
@@ -118,7 +118,7 @@ abstract class WebhooksApi {
 
   /// Update webhook with token.
   ///
-  /// Updates the specified webhook using its ID and token for authentication. Allows modification of name or avatar. Returns the updated webhook object without creator user data.
+  /// Updates a webhook's name or avatar using its token.
   ///
   /// [webhookId] - The ID of the webhook.
   ///
@@ -134,7 +134,7 @@ abstract class WebhooksApi {
 
   /// Delete webhook with token.
   ///
-  /// Permanently deletes the specified webhook using its ID and token for authentication. This action cannot be undone. Returns a 204 status code on successful deletion.
+  /// Deletes a webhook using its token.
   ///
   /// [webhookId] - The ID of the webhook.
   ///
@@ -147,7 +147,7 @@ abstract class WebhooksApi {
 
   /// Execute webhook.
   ///
-  /// Executes the webhook by sending a message to its configured channel. If the wait query parameter is true, returns the created message object; otherwise returns a 204 status with no content.
+  /// Posts a message to the webhook's channel.
   ///
   /// [webhookId] - The ID of the webhook.
   ///
@@ -220,7 +220,7 @@ abstract class WebhooksApi {
 
   /// Execute GitHub webhook.
   ///
-  /// Receives and processes GitHub webhook events, formatting them as messages in the configured channel. Reads event type from X-GitHub-Event header and delivery ID from X-GitHub-Delivery header.
+  /// Posts GitHub webhook events as messages in the webhook's channel.
   ///
   /// [webhookId] - The ID of the webhook.
   ///
@@ -237,7 +237,7 @@ abstract class WebhooksApi {
 
   /// Execute Instatus webhook.
   ///
-  /// Receives and processes Instatus status page webhook events, formatting them as messages in the configured channel.
+  /// Posts Instatus webhook events as messages in the webhook's channel.
   ///
   /// [webhookId] - The ID of the webhook.
   ///
@@ -253,7 +253,7 @@ abstract class WebhooksApi {
 
   /// Execute Libredesk webhook.
   ///
-  /// Receives and processes Libredesk help desk webhook events, formatting them as messages in the configured channel.
+  /// Posts Libredesk webhook events as messages in the webhook's channel.
   ///
   /// [webhookId] - The ID of the webhook.
   ///
@@ -270,7 +270,7 @@ abstract class WebhooksApi {
 
   /// Get webhook message.
   ///
-  /// Retrieves a message previously sent by the webhook. Only messages authored by the webhook can be retrieved.
+  /// Returns a message sent by the webhook.
   ///
   /// [webhookId] - The ID of the webhook.
   ///
@@ -287,7 +287,7 @@ abstract class WebhooksApi {
 
   /// Edit webhook message.
   ///
-  /// Edits a message previously sent by the webhook. Only messages authored by the webhook can be edited. Returns the updated message object.
+  /// Edits a message sent by the webhook.
   ///
   /// [webhookId] - The ID of the webhook.
   ///
@@ -307,7 +307,7 @@ abstract class WebhooksApi {
 
   /// Delete webhook message.
   ///
-  /// Deletes a message previously sent by the webhook. Only messages authored by the webhook can be deleted. Returns a 204 status code on successful deletion.
+  /// Deletes a message sent by the webhook.
   ///
   /// [webhookId] - The ID of the webhook.
   ///
@@ -324,7 +324,7 @@ abstract class WebhooksApi {
 
   /// Execute Slack webhook.
   ///
-  /// Receives and processes Slack-formatted webhook payloads, converting them to messages in the configured channel. Returns "ok" as plain text with a 200 status code.
+  /// Posts Slack-formatted payloads as messages in the webhook's channel.
   ///
   /// [webhookId] - The ID of the webhook.
   ///

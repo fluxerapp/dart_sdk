@@ -76,13 +76,13 @@ abstract class AuthApi {
 
   /// Revoke admin access.
   ///
-  /// Signs the current user out of the admin panel and deletes the admin API keys they created, except keys the instance marks as service keys. Admin ACLs stay as they are. Logging out every other session does the same for users with admin ACLs.
+  /// Signs the current user out of the admin panel and revokes their admin API keys.
   @POST('/auth/admin-access/revoke')
   Future<void> revokeAdminAccess();
 
   /// Authorize IP address.
   ///
-  /// Verify and authorize a new IP address using the confirmation code sent via email. Completes IP authorization flow.
+  /// Authorizes a new IP address with the code sent by email.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/authorize-ip')
@@ -90,7 +90,7 @@ abstract class AuthApi {
 
   /// Send a sign-in or sign-up code.
   ///
-  /// Emails a 6-digit code for the address behind an identify ticket. The code signs in to an existing account without a password or creates a new one. An account with a password answers PASSWORD_SIGN_IN_REQUIRED and gets no email. Sign-ups always need a solved captcha challenge (X-Captcha-Token), and sign-ins need one after several codes for the same address. A bounced address answers the same and gets no email. On a new self-hosted instance it fails with SETUP_TOKEN_REQUIRED until the first admin account exists.
+  /// Emails a sign-in or sign-up code for an identify ticket.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/email-code/send')
@@ -100,7 +100,7 @@ abstract class AuthApi {
 
   /// Finish signing in or signing up with a code.
   ///
-  /// Checks the emailed code. For an existing account without a password this signs in, or returns an MFA ticket when the account has two-factor authentication. An account with a password answers PASSWORD_SIGN_IN_REQUIRED. When the code confirms an address that was not confirmed yet, it also ends every other session of the account, forgets its authorized IPs and revokes its OAuth2 grants. For a new address this creates the account with a confirmed email and signs in. Each code allows 5 tries. After many wrong codes for one address, or across the instance, it needs a solved captcha challenge (X-Captcha-Token).
+  /// Verifies an emailed code to sign in or create an account.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/email-code/verify')
@@ -110,7 +110,7 @@ abstract class AuthApi {
 
   /// Revert email change.
   ///
-  /// Revert a pending email change using the verification token sent to the old email. Returns authentication token after successful revert.
+  /// Reverts a pending email change with the token sent to the old address.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/email-revert')
@@ -120,7 +120,7 @@ abstract class AuthApi {
 
   /// Forgot password.
   ///
-  /// Initiate password reset process by email. A password reset link will be sent to the user's email address. Requires a solved captcha challenge (X-Captcha-Token).
+  /// Sends a password reset link to the account email address. Requires a solved captcha challenge.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/forgot')
@@ -128,7 +128,7 @@ abstract class AuthApi {
 
   /// Complete handoff.
   ///
-  /// Complete the handoff process and authenticate on the target device using the handoff code. With the deep_link return method, responds with the deep link that hands the one-time grant back to the initiating app. Otherwise responds with no content.
+  /// Approves a pending handoff using its code.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/handoff/complete')
@@ -138,7 +138,7 @@ abstract class AuthApi {
 
   /// Initiate handoff.
   ///
-  /// Start a handoff session to transfer authentication between devices. Returns a handoff code for device linking. A desktop app that registers a return deep link can be signed in without the user typing the code.
+  /// Starts a handoff session for signing in on another device and returns its code.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/handoff/initiate')
@@ -148,7 +148,7 @@ abstract class AuthApi {
 
   /// Cancel handoff.
   ///
-  /// Cancel an ongoing handoff session. The handoff code will no longer be valid for authentication.
+  /// Cancels a handoff session and invalidates its code.
   ///
   /// [code] - The handoff code.
   ///
@@ -161,7 +161,7 @@ abstract class AuthApi {
 
   /// Deny handoff.
   ///
-  /// Decline a handoff request after looking it up. The initiating device sees the denied status and the code can no longer be approved.
+  /// Declines a pending handoff request.
   ///
   /// [code] - The handoff code.
   @POST('/auth/handoff/{code}/deny')
@@ -169,7 +169,7 @@ abstract class AuthApi {
 
   /// Get handoff info.
   ///
-  /// Retrieve device and location information about a pending handoff request. Non-destructive – the code remains valid after this call.
+  /// Returns device and location details of a pending handoff request.
   ///
   /// [code] - The handoff code.
   @GET('/auth/handoff/{code}/info')
@@ -179,7 +179,7 @@ abstract class AuthApi {
 
   /// Get handoff status.
   ///
-  /// Check the status of a handoff session. Returns whether the handoff has been completed or is still pending.
+  /// Returns whether a handoff is completed or still pending.
   ///
   /// [code] - The handoff code.
   @GET('/auth/handoff/{code}/status')
@@ -189,7 +189,7 @@ abstract class AuthApi {
 
   /// Get handoff status with secret.
   ///
-  /// Check the status of a handoff session using the poll secret from initiation. Returns the authentication token once the handoff is complete and the presented secret matches.
+  /// Returns the status of a handoff and the authentication token once it completes.
   ///
   /// [code] - The handoff code.
   ///
@@ -202,7 +202,7 @@ abstract class AuthApi {
 
   /// Start signing in or signing up.
   ///
-  /// Looks up whether an account uses this email address (or username on username instances) and returns a ticket for the next step. It says whether the account exists and whether it signs in with its password or with an email code. Answers take at least 300 ms. Heavy use from one network or for one address asks for a solved captcha challenge (X-Captcha-Token) whose cost grows with use.
+  /// Looks up an email address or username and returns a ticket for signing in or signing up.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/identify')
@@ -210,7 +210,7 @@ abstract class AuthApi {
 
   /// Poll IP authorization.
   ///
-  /// Poll the status of an IP authorization request. Use the ticket parameter to check if verification has been completed.
+  /// Returns whether an IP authorization request has been completed.
   ///
   /// [ticket] - The IP authorization ticket.
   @GET('/auth/ip-authorization/poll')
@@ -220,7 +220,7 @@ abstract class AuthApi {
 
   /// Resend IP authorization.
   ///
-  /// Request a new IP authorization verification code to be sent via email. Use if the original code was lost or expired.
+  /// Sends a new IP authorization code by email.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/ip-authorization/resend')
@@ -228,7 +228,7 @@ abstract class AuthApi {
 
   /// Login account.
   ///
-  /// Authenticate with a password and either email (or login on email instances) or login (a username on username instances). Returns authentication token if credentials are valid and MFA is not required. If MFA is enabled, returns a ticket for MFA verification. Requires a solved captcha challenge (X-Captcha-Token).
+  /// Signs in with a login and password and returns a token or an MFA ticket. Requires a solved captcha challenge.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/login')
@@ -236,7 +236,7 @@ abstract class AuthApi {
 
   /// Login with TOTP.
   ///
-  /// Complete login by verifying TOTP code during multi-factor authentication. Requires the MFA ticket from initial login attempt.
+  /// Completes an MFA sign-in with a TOTP code.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/login/mfa/totp')
@@ -246,7 +246,7 @@ abstract class AuthApi {
 
   /// Login with WebAuthn MFA.
   ///
-  /// Complete login by verifying WebAuthn response during MFA. Requires the MFA ticket from initial login attempt.
+  /// Completes an MFA sign-in with a WebAuthn response.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/login/mfa/webauthn')
@@ -256,7 +256,7 @@ abstract class AuthApi {
 
   /// Get WebAuthn MFA options.
   ///
-  /// Retrieve WebAuthn challenge and options for multi-factor authentication. Requires the MFA ticket from initial login.
+  /// Returns the WebAuthn challenge for an MFA sign-in.
   ///
   /// [rpId] - Relying party ID to use instead of the one picked from the Origin header. Only the instance relying party and the migration relying party are honoured, and only on the official instance. Any other value is ignored.
   ///
@@ -269,13 +269,13 @@ abstract class AuthApi {
 
   /// Logout account.
   ///
-  /// Invalidate the current authentication token and end the session. The auth token in the Authorization header will no longer be valid. A bot token has no session to end, so the call answers 204 and the token stays valid. Ending the last session of an account that cannot sign in again, because it has no email, password or passkey, schedules that account for deletion after 24 hours.
+  /// Ends the current session and invalidates its token.
   @POST('/auth/logout')
   Future<void> logoutUser();
 
   /// Create origin handoff.
   ///
-  /// Store encrypted client state for up to two minutes so another first-party web origin can redeem it once. The receiving origin must present the nonce whose SHA-256 digest is sent here.
+  /// Stores encrypted client state for another first-party origin to redeem.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/origin-handoff')
@@ -285,7 +285,7 @@ abstract class AuthApi {
 
   /// Redeem origin handoff.
   ///
-  /// Return the encrypted client state stored by create origin handoff and delete it in the same step. A wrong nonce also consumes the handoff. On the official instance the request must come from a first-party web origin.
+  /// Returns and deletes encrypted client state stored by an origin handoff.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/origin-handoff/redeem')
@@ -295,7 +295,7 @@ abstract class AuthApi {
 
   /// Start passkey bridge sign in.
   ///
-  /// Start a sign in or two-factor ceremony for a passkey that belongs to the paired first-party origin. Only available on the official instance from the new origin.
+  /// Starts a passkey bridge ceremony for sign in or two-factor.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/passkey-bridge')
@@ -305,7 +305,7 @@ abstract class AuthApi {
 
   /// Cancel passkey bridge.
   ///
-  /// Cancel a passkey bridge ceremony that has not completed.
+  /// Cancels a pending passkey bridge ceremony.
   ///
   /// [ceremonyId] - Identifier of the passkey ceremony.
   @POST('/auth/passkey-bridge/{ceremony_id}/cancel')
@@ -315,7 +315,7 @@ abstract class AuthApi {
 
   /// Complete passkey bridge.
   ///
-  /// Verify the WebAuthn response for a pending passkey bridge ceremony. A failed verification leaves the ceremony pending so it can be retried.
+  /// Verifies the WebAuthn response for a passkey bridge ceremony.
   ///
   /// [ceremonyId] - Identifier of the passkey ceremony.
   ///
@@ -328,7 +328,7 @@ abstract class AuthApi {
 
   /// Get passkey bridge options.
   ///
-  /// Issue WebAuthn authentication options for a pending passkey bridge ceremony. The request must come from the origin that runs the ceremony.
+  /// Returns WebAuthn options for a pending passkey bridge ceremony.
   ///
   /// [ceremonyId] - Identifier of the passkey ceremony.
   @POST('/auth/passkey-bridge/{ceremony_id}/options')
@@ -338,7 +338,7 @@ abstract class AuthApi {
 
   /// Redeem passkey bridge sign in.
   ///
-  /// Redeem a finished sign in or two-factor passkey bridge ceremony once. Requires the nonce kept by the starting page and the completion code handed back when the ceremony finished.
+  /// Redeems a finished passkey bridge ceremony for sign in or two-factor.
   ///
   /// [ceremonyId] - Identifier of the passkey ceremony.
   ///
@@ -351,7 +351,7 @@ abstract class AuthApi {
 
   /// Recover account with recovery kit.
   ///
-  /// Set a new password using the recovery key from a recovery kit. Only available on instances where people sign in with a username. Ends every session, replaces the recovery kit and returns the new recovery key. Returns an MFA ticket instead of a token when the account has two-factor authentication. Requires a solved captcha challenge (X-Captcha-Token).
+  /// Sets a new password with the recovery key from a recovery kit. Requires a solved captcha challenge.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/recover')
@@ -361,7 +361,7 @@ abstract class AuthApi {
 
   /// Register account.
   ///
-  /// Create a new user account. A body without an email and a password creates an account without an email from global_name: the username is derived from the display name and given a tag, and the account signs in on this device only until it is claimed (an email on email instances, a password on username instances). On email instances an email sent here is stored on the account and waits for confirmation. An address stored on another account, confirmed or not, answers EMAIL_ALREADY_IN_USE. Username instances take a username and password, and an email sent by an older client is discarded. The date of birth can be left out where the instance collects it, and the app then asks for it before anything else. Requires a solved captcha challenge (X-Captcha-Token), which costs more after recent sign-ups without an email from the same network.
+  /// Creates a new user account. Requires a solved captcha challenge.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/register')
@@ -369,7 +369,7 @@ abstract class AuthApi {
 
   /// Start an account from the website.
   ///
-  /// Checks the display name and returns a single-use code that the web app redeems within 15 minutes. No account exists yet: the web app creates it on redeem, when the person submits the step whose notice says that creating the account accepts the terms of service. Only the website server may call it, and it passes the visitor IP. Requires a solved captcha challenge (X-Captcha-Token) whose cost grows with recent sign-ups. On a new self-hosted instance it fails with SETUP_TOKEN_REQUIRED until the first admin account exists.
+  /// Starts an account from the website and returns a single-use code. Website server only.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/register/handoff')
@@ -379,13 +379,13 @@ abstract class AuthApi {
 
   /// Get the captcha challenge for creating an account from the website.
   ///
-  /// Returns the captcha challenge that creating an account without an email from the website needs right now for this visitor. Only the website server may call it.
+  /// Returns the captcha challenge for starting an account on the website. Website server only.
   @GET('/auth/register/handoff/challenge')
   Future<CaptchaChallengeResponse> getAccountHandoffChallenge();
 
   /// Create the account started on the website.
   ///
-  /// Redeems the code from create account handoff together with the nonce whose hash was sent then, creates the account with the agreement and display name given here (the display name sent with the handoff when none is given), and starts a session for the client that redeems it. The web app and the native apps can redeem it. Where the instance collects dates of birth, the account then sets one through the date of birth step. The code works once, and a wrong nonce also uses it up. A missing agreement or a display name that is not allowed answers before the code is used. It never ends or replaces another session.
+  /// Creates the account started on the website and signs in.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/register/handoff/redeem')
@@ -395,7 +395,7 @@ abstract class AuthApi {
 
   /// Reset password.
   ///
-  /// Complete the password reset flow using the token from the reset email. Returns authentication token after successful password reset.
+  /// Sets a new password with the token from the reset email.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/reset')
@@ -405,7 +405,7 @@ abstract class AuthApi {
 
   /// Validate reset password token.
   ///
-  /// Check whether a password reset token is valid and unexpired before allowing the user to submit a new password. Does not consume the token.
+  /// Checks whether a password reset token is valid without using it.
   ///
   /// [token] - Password reset token from email.
   @GET('/auth/reset/{token}')
@@ -415,13 +415,13 @@ abstract class AuthApi {
 
   /// List auth sessions.
   ///
-  /// Retrieve all active authentication sessions for the current user. Requires authentication.
+  /// Lists the active sessions of the current user.
   @GET('/auth/sessions')
   Future<AuthSessionsResponse> listAuthSessions();
 
   /// Logout all sessions.
   ///
-  /// Invalidate all active authentication sessions for the current user. Requires sudo mode verification for security.
+  /// Ends all sessions of the current user. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/sessions/logout')
@@ -431,7 +431,7 @@ abstract class AuthApi {
 
   /// Redeem sign-in link.
   ///
-  /// Sign in with the token from a one-time sign-in link that the instance operator created for an admin account. Authorizes the IP address of the request and returns an authentication token. The token works once and expires after 15 minutes.
+  /// Signs in with a one-time sign-in link created by the instance operator.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/sign-in-link')
@@ -441,7 +441,7 @@ abstract class AuthApi {
 
   /// Complete SSO.
   ///
-  /// Complete the SSO authentication flow with the authorization code from the SSO provider. Returns authentication token and user information, or linked when the flow was started from account settings.
+  /// Completes single sign-on with the authorization code from the provider.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/sso/complete')
@@ -451,7 +451,7 @@ abstract class AuthApi {
 
   /// Start SSO.
   ///
-  /// Initiate a new Single Sign-On (SSO) session. Returns a session URL to be completed with SSO provider credentials.
+  /// Starts a single sign-on session and returns the provider URL.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/sso/start')
@@ -459,13 +459,13 @@ abstract class AuthApi {
 
   /// Get SSO status.
   ///
-  /// Retrieve the current status of the SSO authentication session without authentication required.
+  /// Returns the current status of an SSO sign-in session.
   @GET('/auth/sso/status')
   Future<SsoStatusResponse> getSsoStatus();
 
   /// Check username availability.
   ///
-  /// Check whether a username is free for a new account. Only available on instances where people sign in with a username or where usernames are unique. Usernames are compared without regard to case, and bots do not hold names. An invalid or reserved username returns a validation error.
+  /// Checks whether a username is available for a new account.
   ///
   /// [username] - Username to check (1-32 characters).
   @GET('/auth/username-availability')
@@ -475,7 +475,7 @@ abstract class AuthApi {
 
   /// Get username suggestions.
   ///
-  /// Generate username suggestions based on a provided global name for new account registration.
+  /// Suggests usernames based on a display name.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/username-suggestions')
@@ -485,7 +485,7 @@ abstract class AuthApi {
 
   /// Verify email.
   ///
-  /// Verify user email address using the code sent during registration. Email verification is required before the account becomes fully usable.
+  /// Verifies the account email address with the code sent by email.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/verify')
@@ -493,13 +493,13 @@ abstract class AuthApi {
 
   /// Resend verification email.
   ///
-  /// Request a new email verification code to be sent. Requires authentication. Use this if the original verification email was lost or expired.
+  /// Sends a new email verification code.
   @POST('/auth/verify/resend')
   Future<void> resendVerificationEmail();
 
   /// Authenticate with WebAuthn.
   ///
-  /// Complete passwordless login using WebAuthn (biometrics or security key). Returns authentication token on success.
+  /// Signs in with a WebAuthn credential and returns an authentication token.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/auth/webauthn/authenticate')
@@ -509,7 +509,7 @@ abstract class AuthApi {
 
   /// Get WebAuthn authentication options.
   ///
-  /// Retrieve WebAuthn authentication challenge and options for passwordless login with biometrics or security keys.
+  /// Returns the WebAuthn challenge for passwordless sign-in.
   ///
   /// [rpId] - Relying party ID to use instead of the one picked from the Origin header. Only the instance relying party and the migration relying party are honoured, and only on the official instance. Any other value is ignored.
   @POST('/auth/webauthn/authentication-options')

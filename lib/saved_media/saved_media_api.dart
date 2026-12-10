@@ -23,7 +23,7 @@ abstract class SavedMediaApi {
 
   /// Create meme from message.
   ///
-  /// Saves a message attachment as a favorite meme.
+  /// Saves a message attachment to favorite memes.
   ///
   /// [channelId] - The ID of the channel.
   ///
@@ -39,7 +39,7 @@ abstract class SavedMediaApi {
 
   /// Resolve GIF URLs to proxy entries.
   ///
-  /// Resolves a batch of GIF URLs into entries containing signed media proxy URLs, suitable for storing as URL-only favorite GIFs.
+  /// Resolves GIF URLs to media proxy entries for favorites.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/favorite-gifs/resolve')
@@ -49,13 +49,13 @@ abstract class SavedMediaApi {
 
   /// List favorite memes.
   ///
-  /// Retrieves all memes saved as favorites by the authenticated user.
+  /// Lists the favorite memes of the current user.
   @GET('/users/@me/memes')
   Future<FavoriteMemeListResponse> listFavoriteMemes();
 
   /// Create meme from URL.
   ///
-  /// Saves a new meme to favorites from a provided URL.
+  /// Saves a meme to favorites from a URL.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/memes')
@@ -65,7 +65,7 @@ abstract class SavedMediaApi {
 
   /// Get favorite meme.
   ///
-  /// Retrieves a specific favorite meme by ID.
+  /// Returns a favorite meme by ID.
   ///
   /// [memeId] - The ID of the favorite meme.
   @GET('/users/@me/memes/{meme_id}')
@@ -75,7 +75,7 @@ abstract class SavedMediaApi {
 
   /// Update favorite meme.
   ///
-  /// Updates details of a favorite meme.
+  /// Updates the details of a favorite meme.
   ///
   /// [memeId] - The ID of the favorite meme.
   ///
@@ -88,7 +88,7 @@ abstract class SavedMediaApi {
 
   /// Delete favorite meme.
   ///
-  /// Removes a favorite meme from the authenticated user's collection.
+  /// Removes a meme from the favorites of the current user.
   ///
   /// [memeId] - The ID of the favorite meme.
   @DELETE('/users/@me/memes/{meme_id}')

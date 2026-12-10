@@ -16,7 +16,7 @@ abstract class GeolocationApi {
 
   /// Get client geolocation.
   ///
-  /// Resolves the approximate location of the requesting client from its IP address, together with the locations where mature content has to be unlocked or is unavailable.
+  /// Returns the approximate location of the client from its IP address.
   @GET('/ip')
   Future<GeolocationResponse> getClientGeolocation();
 }

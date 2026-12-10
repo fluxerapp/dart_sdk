@@ -141,7 +141,7 @@ abstract class UsersApi {
 
   /// Download data harvest archive.
   ///
-  /// Streams a completed data harvest archive. Authorised by a signed, expiring token rather than a session, so the link works from the harvest completion email. Only active when presigned harvest downloads are disabled.
+  /// Downloads a completed data export with a signed link.
   ///
   /// [harvestId] - The ID of the harvest request.
   ///
@@ -154,13 +154,13 @@ abstract class UsersApi {
 
   /// Get current user profile.
   ///
-  /// Retrieves the current authenticated user's profile information, including account details and settings. OAuth2 bearer tokens require identify scope, and email is returned only when the email scope is also present. Bearer tokens receive a reduced response with only identity and profile fields. Session and bot tokens return the full user object with all private fields.
+  /// Returns the profile and account details of the current user.
   @GET('/users/@me')
   Future<UserPrivateResponse> getCurrentUser();
 
   /// Update current user profile.
   ///
-  /// Updates the authenticated user's profile information such as username, avatar, and bio. Requires sudo mode verification for security-sensitive changes. Only default users can modify their own profile. A password change invalidates all existing sessions and returns the replacement session token.
+  /// Updates the current user's profile and account details.
   ///
   /// [body] - Name not received - field will be skipped.
   @PATCH('/users/@me')
@@ -170,7 +170,7 @@ abstract class UsersApi {
 
   /// Remove the stored age range.
   ///
-  /// Removes the stored age range with the time it was received. After that, media in 18+ channels is blurred by default again in regions where that applies. The date of birth and settings do not change. When no age range is stored, the request still succeeds. Returns the updated user.
+  /// Removes the stored age range from the current user and returns the updated user.
   @DELETE('/users/@me/age-range')
   Future<UserPrivateResponse> removeAgeRange();
 
@@ -200,7 +200,7 @@ abstract class UsersApi {
 
   /// Forget authorized IPs for current user.
   ///
-  /// Clears all authorized IP addresses for the current user. After calling this endpoint, the user will be required to re-authorize any new IP addresses they log in from. Requires sudo mode verification.
+  /// Clears all authorized IP addresses of the current user. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @DELETE('/users/@me/authorized-ips')
@@ -208,13 +208,13 @@ abstract class UsersApi {
 
   /// List private channels.
   ///
-  /// Retrieves all private channels (direct messages) accessible to the current user. Returns list of channel objects with metadata including recipient information.
+  /// Lists the direct message channels of the current user.
   @GET('/users/@me/channels')
   Future<ChannelListResponse> listPrivateChannels();
 
   /// Create private channel.
   ///
-  /// Creates a new private channel (direct message) between the current user and one or more recipients. Group DM creation requires a solved captcha challenge (X-Captcha-Token). Returns the newly created channel object.
+  /// Opens a direct message or group direct message channel.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/channels')
@@ -224,7 +224,7 @@ abstract class UsersApi {
 
   /// Preload messages for channels (alternative).
   ///
-  /// Alternative endpoint to preload and cache messages for multiple channels to improve performance when opening those channels. Returns preloaded message data for the specified channels.
+  /// Returns recent messages for several channels at once through the alternative path.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/channels/messages/preload')
@@ -234,7 +234,7 @@ abstract class UsersApi {
 
   /// Pin direct message channel.
   ///
-  /// Pins a private message channel for the current user. Pinned channels appear at the top of the channel list for easy access.
+  /// Pins a direct message channel for the current user.
   ///
   /// [channelId] - The ID of the channel.
   @PUT('/users/@me/channels/{channel_id}/pin')
@@ -244,7 +244,7 @@ abstract class UsersApi {
 
   /// Unpin direct message channel.
   ///
-  /// Unpins a private message channel for the current user. The channel will return to its normal position in the channel list based on activity.
+  /// Unpins a direct message channel for the current user.
   ///
   /// [channelId] - The ID of the channel.
   @DELETE('/users/@me/channels/{channel_id}/pin')
@@ -254,7 +254,7 @@ abstract class UsersApi {
 
   /// Claim an account created without credentials.
   ///
-  /// Claims an account created without credentials. On email instances it adds an email address, and optionally a password. When the instance sends email, the address is stored at once and waits for confirmation with the emailed code, and next_step is confirm_email. When it does not, the account needs a password or an existing passkey, and next_step is none. An address stored on another account, confirmed or not, answers EMAIL_ALREADY_IN_USE. On username instances it sets a password, and next_step is none.
+  /// Adds an email address or password to an account created without credentials.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/claim')
@@ -264,7 +264,7 @@ abstract class UsersApi {
 
   /// Set date of birth.
   ///
-  /// Sets the date of birth once, for accounts that do not have one yet. It cannot be changed afterwards. The minimum age depends on the country the request comes from. Below it, the account is closed and deleted after 72 hours. Returns the updated account and the community to open next, when an invite was used at sign-up.
+  /// Sets the current user's date of birth once.
   ///
   /// [body] - Name not received - field will be skipped.
   @PUT('/users/@me/date-of-birth')
@@ -274,13 +274,13 @@ abstract class UsersApi {
 
   /// Skip the date of birth.
   ///
-  /// Skips the date of birth step when the instance asks for a date of birth but lets people skip it. The account is not asked again and is treated as an adult until it sets a date of birth. Returns 403 DATE_OF_BIRTH_REQUIRED when the instance requires a date of birth, and 409 DATE_OF_BIRTH_ALREADY_SET when the account has one. Returns the updated account and the community to open next, when an invite was used at sign-up.
+  /// Skips the date of birth step when the instance allows it.
   @POST('/users/@me/date-of-birth/skip')
   Future<DateOfBirthUpdateResponse> skipUserDateOfBirth();
 
   /// Delete current user account.
   ///
-  /// Schedules the deletion of the current user's account and personal data after the instance's grace period, or right away when immediate is true. Signing in before the deletion runs cancels it. Messages the account sent are anonymized unless delete_messages is true, in which case they are deleted with the account. Requires sudo mode verification. The response has the time the deletion runs.
+  /// Schedules the current user's account for deletion. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/delete')
@@ -290,7 +290,7 @@ abstract class UsersApi {
 
   /// Disable current user account.
   ///
-  /// Temporarily disables the current user's account. Requires sudo mode verification. The account can be re-enabled by logging in again. User data is preserved but the account will be inaccessible during the disabled period.
+  /// Disables the current user's account until the next sign-in. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/disable')
@@ -300,7 +300,7 @@ abstract class UsersApi {
 
   /// Apply a verified email change.
   ///
-  /// Applies a previously verified email_token to the current user's account. Requires sudo mode verification (password for users without MFA, MFA proof for users with MFA). Returns the updated private user object. This is a dedicated alternative to PATCH /users/@me that cannot accidentally drag in unrelated profile edits.
+  /// Applies a verified email change to the current user. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/email-change/apply')
@@ -310,7 +310,7 @@ abstract class UsersApi {
 
   /// Request replacement email for bounced address.
   ///
-  /// Starts a dedicated bounced-email recovery flow. Sends a verification code to the replacement email without requiring verification of the old bounced email address.
+  /// Sends a verification code to a replacement for a bounced email address.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/email-change/bounced/request-new')
@@ -320,7 +320,7 @@ abstract class UsersApi {
 
   /// Resend replacement email code.
   ///
-  /// Resends the verification code for the bounced-email recovery flow to the replacement email address.
+  /// Resends the verification code to the replacement email address.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/email-change/bounced/resend-new')
@@ -330,7 +330,7 @@ abstract class UsersApi {
 
   /// Verify replacement email for bounced address.
   ///
-  /// Completes bounced-email recovery by verifying the replacement email code, and updating the account email.
+  /// Verifies the replacement email address and updates the account email.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/email-change/bounced/verify-new')
@@ -340,7 +340,7 @@ abstract class UsersApi {
 
   /// Request new email address.
   ///
-  /// Requests to change email to a new address. Requires proof of original email verification. Sends confirmation code to new email address for verification.
+  /// Sends a confirmation code to the new email address.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/email-change/request-new')
@@ -350,7 +350,7 @@ abstract class UsersApi {
 
   /// Resend new email confirmation.
   ///
-  /// Resends a confirmation code to the new email address during the email change process. Use this if the new email confirmation was not received. Requires valid email change ticket.
+  /// Resends the confirmation code to the new email address.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/email-change/resend-new')
@@ -360,7 +360,7 @@ abstract class UsersApi {
 
   /// Resend original email confirmation.
   ///
-  /// Resends a confirmation code to the user's original email address during the email change process. Use this if the original confirmation email was not received. Requires valid email change ticket.
+  /// Resends the confirmation code to the current email address.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/email-change/resend-original')
@@ -370,7 +370,7 @@ abstract class UsersApi {
 
   /// Start email change.
   ///
-  /// Initiates an email change process. Generates a ticket for verifying the original email address before requesting a new email. Returns ticket for use in subsequent email change steps.
+  /// Starts an email change and returns a ticket for the next steps.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/email-change/start')
@@ -380,7 +380,7 @@ abstract class UsersApi {
 
   /// Verify new email address.
   ///
-  /// Completes the email change process by verifying the new email address with a confirmation code. Returns an email token that confirms the email change. After this step, the user may need to re-authenticate.
+  /// Verifies the new email address and returns an email token.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/email-change/verify-new')
@@ -390,7 +390,7 @@ abstract class UsersApi {
 
   /// Verify original email address.
   ///
-  /// Verifies ownership of the original email address by validating a confirmation code sent to that address. Must be completed before requesting a new email address. Returns proof token for use in new email request.
+  /// Verifies the current email address with the code sent to it.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/email-change/verify-original')
@@ -400,7 +400,7 @@ abstract class UsersApi {
 
   /// Confirm the email address with a code.
   ///
-  /// Confirms the email address with the emailed code.
+  /// Confirms the email address on the account with the emailed code.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/email-verification/confirm')
@@ -410,13 +410,13 @@ abstract class UsersApi {
 
   /// Send an email confirmation code.
   ///
-  /// Emails a 6-digit code to confirm the email address on the account.
+  /// Emails a code to confirm the email address on the account.
   @POST('/users/@me/email-verification/send')
   Future<EmailVerificationCodeResponse> sendEmailVerificationCode();
 
   /// Set the active entrance sound for a scope.
   ///
-  /// Assigns one of the user's library sounds to a scope (global, guilds, dms, or guild:<id>). Pass sound_id null to clear.
+  /// Sets or clears the entrance sound for one scope.
   ///
   /// [body] - Name not received - field will be skipped.
   @PUT('/users/@me/entrance-sound-selections')
@@ -426,13 +426,13 @@ abstract class UsersApi {
 
   /// List the user's entrance sound library.
   ///
-  /// Returns the saved entrance sounds owned by the user plus the per-scope active selections.
+  /// Lists the saved entrance sounds of the current user and their selections.
   @GET('/users/@me/entrance-sounds')
   Future<EntranceSoundLibraryResponse> listEntranceSounds();
 
   /// Upload an entrance sound.
   ///
-  /// Uploads a short audio clip to the user's entrance sound library. Validates format, duration, and size server-side.
+  /// Uploads a short audio clip as an entrance sound.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/entrance-sounds')
@@ -442,7 +442,7 @@ abstract class UsersApi {
 
   /// Rename an entrance sound.
   ///
-  /// Updates the display label for a sound in the user's library. Audio bytes are unchanged.
+  /// Renames an entrance sound.
   ///
   /// [body] - Name not received - field will be skipped.
   @PATCH('/users/@me/entrance-sounds/{sound_id}')
@@ -453,7 +453,7 @@ abstract class UsersApi {
 
   /// Delete an entrance sound.
   ///
-  /// Removes the sound from the library and clears any per-scope selections that pointed at it.
+  /// Deletes an entrance sound and clears any selections using it.
   @DELETE('/users/@me/entrance-sounds/{sound_id}')
   Future<void> deleteEntranceSound({
     @Path('sound_id') required SnowflakeType soundId,
@@ -461,7 +461,7 @@ abstract class UsersApi {
 
   /// List user gifts.
   ///
-  /// Lists all gift codes created by the authenticated user. Send gift_links in the X-Fluxer-Capabilities header to get each gift as it is. Without it, every unredeemed gift that has no working link gets a link that never expires and keeps its claim rules, and code holds the link code instead of the gift ID, so a client made before gift links shares a link that works.
+  /// Lists the gift codes created by the current user.
   ///
   /// [xFluxerCapabilities] - Comma-separated client capabilities. A client that lists gift_links gets each gift as it is. Without it, every unredeemed gift with no working link gets one, and code holds the link code, so the client shares a link that works.
   @GET('/users/@me/gifts')
@@ -471,7 +471,7 @@ abstract class UsersApi {
 
   /// Create gift links in bulk.
   ///
-  /// Makes links for up to 99 of your gifts that are ready to send, with the same claim rules and link expiry for each. A bulk send can be for one user (recipient_user_id), for members of one community (guild_id) or for anyone with the link, and it can refuse people who already have premium. Pick the gifts by length (duration_type, duration_quantity and count, oldest first) or by ID (codes). Gifts that were sent, redeemed or are being changed at the same moment are left out, so the response can have fewer gifts than requested. Send an idempotency_key to make a retry return the same gifts.
+  /// Creates links for up to 99 gifts at once.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/gifts/links')
@@ -481,7 +481,7 @@ abstract class UsersApi {
 
   /// Update gift claim rules.
   ///
-  /// Sets who can claim one of your unredeemed gifts. A gift can be for one user (recipient_user_id) or for members of one community you are in (guild_id), and non_premium_only refuses people who already have premium. Fields left out keep their value and null clears them. Setting a user clears the community and setting a community clears the user. The rules apply to anyone but you, and you can change them until the gift is redeemed.
+  /// Sets who can claim an unredeemed gift of the current user.
   ///
   /// [code] - The gift code.
   ///
@@ -494,7 +494,7 @@ abstract class UsersApi {
 
   /// Create gift link.
   ///
-  /// Creates a new link for one of your unredeemed gifts and stops the previous one. After this the gift code itself works only for you, and other people claim the gift through share_code. expires_in sets when the link stops working, and the gift then waits in your inventory again.
+  /// Creates a new link for an unredeemed gift and stops the previous one.
   ///
   /// [code] - The gift code.
   ///
@@ -507,7 +507,7 @@ abstract class UsersApi {
 
   /// Stop gift link.
   ///
-  /// Stops the link of one of your unredeemed gifts. The gift waits in your inventory with no working link until you create a new one, and its claim rules stay as they are.
+  /// Stops the link of an unredeemed gift.
   ///
   /// [code] - The gift code.
   @DELETE('/users/@me/gifts/{code}/link')
@@ -517,13 +517,13 @@ abstract class UsersApi {
 
   /// List guild visits.
   ///
-  /// Lists the guilds the current user is visiting, most recently opened first. A visit ends on its own after 14 days without being opened, or when the invite that started it is deleted or expires.
+  /// Lists the guilds the current user is visiting.
   @GET('/users/@me/guild-visits')
   Future<GuildVisitListResponse> listMyGuildVisits();
 
   /// Stop visiting a guild.
   ///
-  /// Ends a visit. Every session of the user gets Guild Delete for the guild. Answers 204 even when there was no visit.
+  /// Ends a visit to a guild.
   ///
   /// [guildId] - The ID of the guild.
   @DELETE('/users/@me/guild-visits/{guild_id}')
@@ -533,7 +533,7 @@ abstract class UsersApi {
 
   /// Join a visited guild.
   ///
-  /// Turns a visit into membership, with the same checks as joining through the invite or discovery listing that started the visit. The sessions of the user switch the guild to membership in place.
+  /// Turns a guild visit into membership.
   ///
   /// [guildId] - The ID of the guild.
   @POST('/users/@me/guild-visits/{guild_id}/join')
@@ -543,7 +543,7 @@ abstract class UsersApi {
 
   /// Update DM notification settings.
   ///
-  /// Updates the user's notification settings for direct messages and group DMs. Controls how DM notifications are handled.
+  /// Updates notification settings for direct messages and group DMs.
   ///
   /// [body] - Name not received - field will be skipped.
   @PATCH('/users/@me/guilds/@me/settings')
@@ -553,7 +553,7 @@ abstract class UsersApi {
 
   /// Update guild settings for user.
   ///
-  /// Updates the user's settings for a specific guild, such as notification preferences and visibility settings. Guild-specific settings override default settings.
+  /// Updates the current user's settings for a guild, such as notifications.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -566,13 +566,13 @@ abstract class UsersApi {
 
   /// Request data harvest.
   ///
-  /// Requests a data harvest of all user data and content. Initiates an asynchronous process to compile and prepare all data for download in a portable format. Returns harvest ID and status.
+  /// Requests an export of all of the current user's data.
   @POST('/users/@me/harvest')
   Future<HarvestCreationResponseSchema> requestDataHarvest();
 
   /// Request filtered data harvest.
   ///
-  /// Requests a data harvest with the same optional scope and date-range filters offered by the bulk-delete endpoint. Settings, memberships, and other non-message data are always included; the filter only constrains which messages end up in the archive. Returns harvest ID and status.
+  /// Requests an export of the current user's data with message filters.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/harvest/filtered')
@@ -582,13 +582,13 @@ abstract class UsersApi {
 
   /// Get latest data harvest.
   ///
-  /// Retrieves the status of the most recent data harvest request. Returns null if no harvest has been requested yet. Shows progress and estimated completion time.
+  /// Returns the current user's most recent data export.
   @GET('/users/@me/harvest/latest')
   Future<HarvestStatusResponseSchemaNullable?> getLatestDataHarvest();
 
   /// Get data harvest status.
   ///
-  /// Retrieves detailed status information for a specific data harvest. Shows progress, completion status, and other metadata about the harvest request.
+  /// Returns the status of a data export.
   ///
   /// [harvestId] - The ID of the harvest request.
   @GET('/users/@me/harvest/{harvest_id}')
@@ -598,7 +598,7 @@ abstract class UsersApi {
 
   /// Get data harvest download URL.
   ///
-  /// Retrieves the download URL for a completed data harvest. The URL is temporary and expires after a set time. Can only be accessed for completed harvests.
+  /// Returns a temporary download URL for a completed data export.
   ///
   /// [harvestId] - The ID of the harvest request.
   @GET('/users/@me/harvest/{harvest_id}/download')
@@ -608,7 +608,7 @@ abstract class UsersApi {
 
   /// List mentions for current user.
   ///
-  /// Retrieves messages where the current user was mentioned. Supports filtering by role mentions, everyone mentions, and specific guilds. Returns paginated list of messages.
+  /// Lists recent messages that mention the current user.
   ///
   /// [limit] - Maximum number of mentions to return (1-100, default 25).
   ///
@@ -633,7 +633,7 @@ abstract class UsersApi {
 
   /// Mark mentions read.
   ///
-  /// Removes multiple messages from the current user's recent mention history. Does not delete the original messages.
+  /// Removes several messages from the current user's mentions.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mentions/read')
@@ -643,7 +643,7 @@ abstract class UsersApi {
 
   /// Delete mention.
   ///
-  /// Removes a mention from the current user's mention history. Does not delete the original message, only removes it from the user's personal mention list.
+  /// Removes a message from the current user's mentions.
   ///
   /// [messageId] - The ID of the message.
   @DELETE('/users/@me/mentions/{message_id}')
@@ -653,7 +653,7 @@ abstract class UsersApi {
 
   /// Delete my messages with optional filters.
   ///
-  /// Immediately deletes messages the caller has authored, subject to optional date-range and per-context filters (DMs, group DMs, guilds, with optional guild exclusions; or an inaccessible-only mode for contexts the caller is no longer a member of). Requires sudo mode verification. The deletion runs asynchronously. When it completes, the caller gets the totals in a system DM, or by email when the instance has direct messages turned off and sends email.
+  /// Deletes the current user's messages, optionally filtered by date and context. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/messages/bulk-delete-mine')
@@ -663,7 +663,7 @@ abstract class UsersApi {
 
   /// Request bulk message deletion.
   ///
-  /// Initiates bulk deletion of all messages sent by the current user. Requires sudo mode verification. The deletion process is asynchronous and may take time to complete. User data remains intact.
+  /// Requests deletion of all messages sent by the current user. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/messages/delete')
@@ -673,13 +673,13 @@ abstract class UsersApi {
 
   /// Cancel bulk message deletion.
   ///
-  /// Cancels an in-progress bulk message deletion request. Can only be used if the deletion has not yet completed. Returns success status.
+  /// Cancels a pending bulk message deletion.
   @DELETE('/users/@me/messages/delete')
   Future<SuccessResponse> cancelBulkMessageDeletion();
 
   /// Get backup codes for multi-factor authentication.
   ///
-  /// Generate and retrieve new backup codes for account recovery. Requires sudo mode verification. Old codes are invalidated.
+  /// Generates new MFA backup codes and invalidates the old ones. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes')
@@ -689,7 +689,7 @@ abstract class UsersApi {
 
   /// Start backup codes challenge.
   ///
-  /// Initiates the challenge required to view existing backup codes. Sends a verification code to the user's email address. Returns a ticket for use in the remaining challenge steps.
+  /// Starts an email challenge for viewing the existing backup codes.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes/challenge')
@@ -699,7 +699,7 @@ abstract class UsersApi {
 
   /// Regenerate backup codes with a verified challenge.
   ///
-  /// Replaces the account backup codes using the proof token from a verified backup codes challenge. Old codes are invalidated.
+  /// Replaces the backup codes using a verified backup codes challenge.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes/challenge/regenerate')
@@ -709,7 +709,7 @@ abstract class UsersApi {
 
   /// Resend backup codes challenge code.
   ///
-  /// Resends the verification code for a backup codes challenge. Use if the original code was not received. Requires a valid backup codes challenge ticket.
+  /// Resends the email code for a backup codes challenge.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes/challenge/resend')
@@ -719,7 +719,7 @@ abstract class UsersApi {
 
   /// Verify backup codes challenge code.
   ///
-  /// Verifies the email code sent during a backup codes challenge and returns the existing backup codes along with a proof token. The code is consumed on success and the proof token authorizes regeneration on the same ticket.
+  /// Verifies a backup codes challenge code and returns the existing backup codes.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes/challenge/verify')
@@ -729,7 +729,7 @@ abstract class UsersApi {
 
   /// Disable TOTP multi-factor authentication.
   ///
-  /// Disable TOTP multi-factor authentication on the current account. Requires sudo mode verification for security.
+  /// Disables TOTP two-factor authentication on the current account. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/totp/disable')
@@ -737,7 +737,7 @@ abstract class UsersApi {
 
   /// Enable TOTP multi-factor authentication.
   ///
-  /// Enable time-based one-time password (TOTP) MFA on the current account. Returns backup codes for account recovery. Requires sudo mode verification.
+  /// Enables TOTP two-factor authentication and returns backup codes. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/totp/enable')
@@ -747,13 +747,13 @@ abstract class UsersApi {
 
   /// List WebAuthn credentials.
   ///
-  /// Retrieve all registered WebAuthn credentials (security keys, biometric devices) for the current user. Requires authentication.
+  /// Lists the WebAuthn credentials registered to the current user.
   @GET('/users/@me/mfa/webauthn/credentials')
   Future<WebAuthnCredentialListResponse> listWebauthnCredentials();
 
   /// Register WebAuthn credential.
   ///
-  /// Complete registration of a new WebAuthn credential (security key or biometric device) using a challenge created after sudo mode verification.
+  /// Registers a new WebAuthn credential on the current account.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/webauthn/credentials')
@@ -763,7 +763,7 @@ abstract class UsersApi {
 
   /// Get WebAuthn registration options.
   ///
-  /// Generate challenge and options to register a new WebAuthn credential. Requires sudo mode verification.
+  /// Returns the challenge for registering a new WebAuthn credential. Requires sudo mode.
   ///
   /// [rpId] - Relying party ID to use instead of the one picked from the Origin header. Only the instance relying party and the migration relying party are honoured, and only on the official instance. Any other value is ignored.
   ///
@@ -776,7 +776,7 @@ abstract class UsersApi {
 
   /// Update WebAuthn credential.
   ///
-  /// Update the name or settings of a registered WebAuthn credential. Requires sudo mode verification.
+  /// Updates a registered WebAuthn credential. Requires sudo mode.
   ///
   /// [credentialId] - The ID of the WebAuthn credential.
   ///
@@ -789,7 +789,7 @@ abstract class UsersApi {
 
   /// Delete WebAuthn credential.
   ///
-  /// Remove a registered WebAuthn credential from the current account. Requires sudo mode verification for security.
+  /// Removes a WebAuthn credential from the current account. Requires sudo mode.
   ///
   /// [credentialId] - The ID of the WebAuthn credential.
   ///
@@ -802,13 +802,13 @@ abstract class UsersApi {
 
   /// Get pending passkey update.
   ///
-  /// Return the passkey this session can update to the new domain after using it within the last five minutes, or null.
+  /// Returns the passkey this session can move to the new domain, or null.
   @GET('/users/@me/mfa/webauthn/migration')
   Future<PasskeyMigrationResponse> getWebauthnMigration();
 
   /// Complete passkey update.
   ///
-  /// Register the replacement passkey under the name of the pending one. The old passkey stops appearing in lists and is removed together with its replacement.
+  /// Registers the replacement passkey for a pending passkey update.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/webauthn/migration')
@@ -818,13 +818,13 @@ abstract class UsersApi {
 
   /// Get passkey update registration options.
   ///
-  /// Generate registration options for the passkey that replaces the pending one. Requires a pending passkey update for this session.
+  /// Returns registration options for the passkey that replaces the pending one.
   @POST('/users/@me/mfa/webauthn/migration/registration-options')
   Future<WebAuthnChallengeResponse> getWebauthnMigrationRegistrationOptions();
 
   /// Set WebAuthn two-factor authentication.
   ///
-  /// Choose whether registered passkeys are required as a second factor when signing in with email and password. Enabling requires a passkey check in the same request (mfa_method webauthn with webauthn_response and webauthn_challenge from the sudo WebAuthn options) and mints backup codes when the account has none. Disabling requires sudo mode verification.
+  /// Sets whether passkeys are required as a second factor for password sign-in.
   ///
   /// [body] - Name not received - field will be skipped.
   @PUT('/users/@me/mfa/webauthn/two-factor')
@@ -834,7 +834,7 @@ abstract class UsersApi {
 
   /// Register mobile push device.
   ///
-  /// Registers a mobile push device for APNs, Firebase Cloud Messaging, or UnifiedPush. A Web Push registration sends the endpoint URL with encryption_key and auth_secret. A raw registration sends the platform push token with no keys.
+  /// Registers a mobile device for push notifications.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mobile-devices')
@@ -844,13 +844,13 @@ abstract class UsersApi {
 
   /// List mobile push devices.
   ///
-  /// Lists mobile push device registrations for the current user.
+  /// Lists the mobile push devices registered for the current user.
   @GET('/users/@me/mobile-devices')
   Future<MobileDevicesListResponse> listMobilePushDevices();
 
   /// Unregister mobile push device.
   ///
-  /// Deletes a registered mobile push device using the platform token known by the client.
+  /// Deletes a registered mobile push device by its platform token.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mobile-devices/unregister')
@@ -860,7 +860,7 @@ abstract class UsersApi {
 
   /// Delete mobile push device.
   ///
-  /// Deletes a registered mobile push device by device ID.
+  /// Deletes a registered mobile push device by its ID.
   ///
   /// [deviceId] - The ID of the mobile push device.
   @DELETE('/users/@me/mobile-devices/{device_id}')
@@ -870,13 +870,13 @@ abstract class UsersApi {
 
   /// List current user notes.
   ///
-  /// Retrieves all notes the current user has written about other users. Returns a record of user IDs to notes. These are private notes visible only to the authenticated user.
+  /// Lists the private notes the current user has written about other users.
   @GET('/users/@me/notes')
   Future<UserNotesRecordResponse> listCurrentUserNotes();
 
   /// Get note on user.
   ///
-  /// Retrieves a specific note the current user has written about another user. Returns the note text and metadata. These are private notes visible only to the authenticated user.
+  /// Returns the current user's private note on a user.
   ///
   /// [targetId] - The ID of the target user.
   @GET('/users/@me/notes/{target_id}')
@@ -886,7 +886,7 @@ abstract class UsersApi {
 
   /// Set note on user.
   ///
-  /// Creates or updates a private note on another user. The note is visible only to the authenticated user. Send null or empty string to delete an existing note.
+  /// Sets or clears the current user's private note on a user.
   ///
   /// [targetId] - The ID of the target user.
   ///
@@ -899,7 +899,7 @@ abstract class UsersApi {
 
   /// Start passkey bridge sudo verification.
   ///
-  /// Start a sudo verification ceremony for a passkey that belongs to the paired first-party origin. Only available on the official instance from the new origin.
+  /// Starts a passkey bridge ceremony for sudo verification.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/passkey-bridge')
@@ -909,7 +909,7 @@ abstract class UsersApi {
 
   /// Redeem passkey bridge sudo verification.
   ///
-  /// Redeem a finished sudo passkey bridge ceremony once for a sudo mode token. Requires the nonce kept by the starting page and the completion code handed back when the ceremony finished.
+  /// Redeems a finished passkey bridge ceremony for a sudo mode token.
   ///
   /// [ceremonyId] - Identifier of the passkey ceremony.
   ///
@@ -922,7 +922,7 @@ abstract class UsersApi {
 
   /// Change password.
   ///
-  /// Changes the password on instances where people sign in with a username. Requires sudo mode verification. Ends every other session, deletes the recovery kit and returns a token for a new session that replaces the current one. Fails with USERNAME_SIGN_IN_ONLY on email instances.
+  /// Changes the password on instances that use username sign-in. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/password')
@@ -932,7 +932,7 @@ abstract class UsersApi {
 
   /// Complete password change.
   ///
-  /// Completes the password change after email verification. Requires the verification proof and new password, and sudo mode verification with the second factor when the account has two-factor authentication. Invalidates all existing sessions and returns the replacement session token.
+  /// Sets the new password after email verification and returns a new session token.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/password-change/complete')
@@ -942,7 +942,7 @@ abstract class UsersApi {
 
   /// Resend password change verification code.
   ///
-  /// Resends the verification code for a password change. Use if the original code was not received. Requires a valid password change ticket.
+  /// Resends the verification code for a password change.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/password-change/resend')
@@ -952,7 +952,7 @@ abstract class UsersApi {
 
   /// Start password change.
   ///
-  /// Initiates a password change process. Sends a verification code to the user's email address. Returns a ticket for use in subsequent password change steps.
+  /// Starts a password change and emails a verification code.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/password-change/start')
@@ -962,7 +962,7 @@ abstract class UsersApi {
 
   /// Verify password change code.
   ///
-  /// Verifies the email code sent during password change. Returns a proof token needed to complete the password change.
+  /// Verifies the password change code and returns a proof token.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/password-change/verify')
@@ -975,7 +975,7 @@ abstract class UsersApi {
 
   /// Preload messages for channels.
   ///
-  /// Preloads and caches messages for multiple channels to improve performance when opening those channels. Returns preloaded message data for the specified channels.
+  /// Returns recent messages for several channels at once.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/preload-messages')
@@ -985,13 +985,13 @@ abstract class UsersApi {
 
   /// Reset current user premium state.
   ///
-  /// Staff-only endpoint that clears premium status and related premium metadata for the current user account.
+  /// Clears premium status from the current user. Staff only.
   @POST('/users/@me/premium/reset')
   Future<void> resetCurrentUserPremiumState();
 
   /// Preview profile badges.
   ///
-  /// Returns the current user's profile badges as other people would see them with the given badge settings applied. Settings left out keep their saved values. Nothing is saved. Labels are localized for the current user.
+  /// Previews the current user's profile badges with the given settings without saving them.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/profile-badges/preview')
@@ -1001,7 +1001,7 @@ abstract class UsersApi {
 
   /// Rotate a push notification subscription.
   ///
-  /// Replaces an existing push subscription whose endpoint has been rotated by the browser (pushsubscriptionchange). Deletes the row keyed by the old endpoint and inserts a new one for the new endpoint.
+  /// Replaces a Web Push subscription whose endpoint the browser has rotated.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/push/rotate')
@@ -1011,7 +1011,7 @@ abstract class UsersApi {
 
   /// Subscribe to push notifications.
   ///
-  /// Registers a new push notification subscription for the current user. Takes push endpoint and encryption keys from a Web Push API subscription. Returns subscription ID for future reference.
+  /// Registers a Web Push subscription for the current user.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/push/subscribe')
@@ -1021,13 +1021,13 @@ abstract class UsersApi {
 
   /// List push subscriptions.
   ///
-  /// Retrieves all push notification subscriptions for the current user, including subscription IDs and user agent information for each subscription.
+  /// Lists the Web Push subscriptions of the current user.
   @GET('/users/@me/push/subscriptions')
   Future<PushSubscriptionsListResponse> listPushSubscriptions();
 
   /// Unsubscribe from push notifications.
   ///
-  /// Unregisters a push notification subscription for the current user. Push notifications will no longer be sent to this subscription endpoint.
+  /// Removes a Web Push subscription from the current user.
   ///
   /// [subscriptionId] - The ID of the push subscription.
   @DELETE('/users/@me/push/subscriptions/{subscription_id}')
@@ -1037,13 +1037,13 @@ abstract class UsersApi {
 
   /// Get recovery kit status.
   ///
-  /// Check whether the current account has a recovery kit and when it was created. Only available on instances where people sign in with a username. The recovery key itself is never returned here.
+  /// Returns whether the current account has a recovery kit and when it was created.
   @GET('/users/@me/recovery-kit')
   Future<RecoveryKitStatusResponse> getRecoveryKitStatus();
 
   /// Create recovery kit.
   ///
-  /// Create a recovery kit for the current account and return its recovery key. The key is shown only once and any previous kit stops working. Only available on instances where people sign in with a username. Requires sudo mode verification.
+  /// Creates a recovery kit and returns its recovery key. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/recovery-kit')
@@ -1053,13 +1053,13 @@ abstract class UsersApi {
 
   /// List user relationships.
   ///
-  /// Retrieves all relationships for the current user, including friends, friend requests (incoming and outgoing), and blocked users. Returns list of relationship objects with type and metadata.
+  /// Lists the friends, friend requests and blocked users of the current user.
   @GET('/users/@me/relationships')
   Future<RelationshipListResponse> listUserRelationships();
 
   /// Send friend request by tag.
   ///
-  /// Sends a friend request to a user identified by username tag (username#discriminator). Returns the new relationship object. Can fail if user not found or request already sent.
+  /// Sends a friend request to a user by username tag.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/relationships')
@@ -1069,7 +1069,7 @@ abstract class UsersApi {
 
   /// Bulk ignore friend requests.
   ///
-  /// Ignores (removes) multiple incoming friend requests at once. Optionally filters by sender account age to target requests from new accounts.
+  /// Ignores several incoming friend requests at once.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/relationships/bulk-ignore')
@@ -1079,7 +1079,7 @@ abstract class UsersApi {
 
   /// Send friend request.
   ///
-  /// Sends a friend request to a user identified by user ID. Returns the new relationship object. Can fail if user not found or request already sent.
+  /// Sends a friend request to a user by ID.
   ///
   /// [userId] - The ID of the user.
   ///
@@ -1092,7 +1092,7 @@ abstract class UsersApi {
 
   /// Accept or update friend request.
   ///
-  /// Accepts a pending incoming friend request from a user or updates the relationship type. Can also be used to change friend relationship to blocked status. Returns updated relationship object.
+  /// Accepts a friend request or changes the type of a relationship.
   ///
   /// [userId] - The ID of the user.
   ///
@@ -1105,7 +1105,7 @@ abstract class UsersApi {
 
   /// Remove relationship.
   ///
-  /// Removes a relationship with another user by ID. Removes friends, cancels friend requests (incoming or outgoing), or unblocks a blocked user depending on current relationship type.
+  /// Removes a friend, friend request or block.
   ///
   /// [userId] - The ID of the user.
   @DELETE('/users/@me/relationships/{user_id}')
@@ -1115,7 +1115,7 @@ abstract class UsersApi {
 
   /// Update relationship nickname.
   ///
-  /// Updates the nickname associated with a relationship (friend or blocked user). Nicknames are personal labels that override the user's display name in the current user's view. Returns updated relationship object.
+  /// Updates the nickname set on a relationship.
   ///
   /// [userId] - The ID of the user.
   ///
@@ -1128,7 +1128,7 @@ abstract class UsersApi {
 
   /// List saved messages.
   ///
-  /// Retrieves all messages saved by the current user. Messages are saved privately for easy reference. Returns paginated list of saved messages with metadata.
+  /// Lists the messages the current user has saved.
   ///
   /// [limit] - Maximum number of saved messages to return (1-100, default 25).
   ///
@@ -1141,7 +1141,7 @@ abstract class UsersApi {
 
   /// Save message.
   ///
-  /// Saves a message for the current user. Saved messages can be accessed later from the saved messages list. Messages are saved privately.
+  /// Saves a message for the current user.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/saved-messages')
@@ -1149,7 +1149,7 @@ abstract class UsersApi {
 
   /// Unsave message.
   ///
-  /// Removes a message from the current user's saved messages. Does not delete the original message, only removes it from the user's saved collection.
+  /// Removes a message from the current user's saved messages.
   ///
   /// [messageId] - The ID of the message.
   @DELETE('/users/@me/saved-messages/{message_id}')
@@ -1159,13 +1159,13 @@ abstract class UsersApi {
 
   /// Get current user settings.
   ///
-  /// Retrieves the current user's settings and preferences, including notification settings, privacy options, and display preferences. Only accessible to the authenticated user.
+  /// Returns the settings of the current user.
   @GET('/users/@me/settings')
   Future<UserSettingsResponse> getCurrentUserSettings();
 
   /// Update current user settings.
   ///
-  /// Updates the current user's settings and preferences. Allows modification of notification settings, privacy options, display preferences, and other user-configurable options. Returns updated settings.
+  /// Updates the settings of the current user.
   ///
   /// [body] - Name not received - field will be skipped.
   @PATCH('/users/@me/settings')
@@ -1175,7 +1175,7 @@ abstract class UsersApi {
 
   /// Update voice activity sharing default and apply to all friends.
   ///
-  /// Sets the default share_voice_activity flag for the current user and rewrites every existing friend relationship to the new value. Dispatches RELATIONSHIP_UPDATE to both parties of each friendship plus USER_UPDATE and USER_SETTINGS_UPDATE for the caller. Enforces a 24-hour cooldown tracked via the user's last_voice_activity_sharing_change_at field. Returns the updated user.
+  /// Sets the default voice activity sharing and applies it to all friends.
   ///
   /// [body] - Name not received - field will be skipped.
   @PUT('/users/@me/settings/voice-activity-sharing')
@@ -1185,7 +1185,7 @@ abstract class UsersApi {
 
   /// Disconnect single sign-on.
   ///
-  /// Disconnects the instance's single sign-on provider from the current account. Needs sudo mode and a password, a passkey or email code sign-in, otherwise the route returns LOCAL_SIGN_IN_METHOD_REQUIRED.
+  /// Disconnects the instance SSO provider from the current account. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @DELETE('/users/@me/sso')
@@ -1193,7 +1193,7 @@ abstract class UsersApi {
 
   /// Start connecting SSO.
   ///
-  /// Start connecting the instance SSO provider to the current account. Send the user to authorization_url, then finish with complete_sso, which returns linked and creates no new session. Works while SSO is required. Requires sudo mode verification.
+  /// Starts connecting the instance SSO provider to the current account. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/sso/link/start')
@@ -1201,19 +1201,19 @@ abstract class UsersApi {
 
   /// Send a code to confirm it is you.
   ///
-  /// Emails a 6-digit code to the confirmed address, for accounts without two-factor authentication. Accounts with two-factor authentication get 400 SUDO_SECOND_FACTOR_REQUIRED and confirm with that factor instead. Send it back with mfa_method email_code, email_code_ticket and email_code to enter sudo mode.
+  /// Emails a code to confirm the current user before a sensitive action.
   @POST('/users/@me/sudo/email-code')
   Future<SudoEmailCodeResponse> sendSudoEmailCode();
 
   /// List sudo multi-factor authentication methods.
   ///
-  /// Retrieve all available MFA methods for sudo mode verification (TOTP, WebAuthn). Requires authentication.
+  /// Lists the MFA methods available for sudo mode verification.
   @GET('/users/@me/sudo/mfa-methods')
   Future<SudoMfaMethodsResponse> listSudoMfaMethods();
 
   /// Get sudo WebAuthn authentication options.
   ///
-  /// Generate WebAuthn challenge for sudo mode verification using a registered security key or biometric device.
+  /// Returns the WebAuthn challenge for sudo mode verification.
   ///
   /// [rpId] - Relying party ID to use instead of the one picked from the Origin header. Only the instance relying party and the migration relying party are honoured, and only on the official instance. Any other value is ignored.
   @POST('/users/@me/sudo/webauthn/authentication-options')
@@ -1223,7 +1223,7 @@ abstract class UsersApi {
 
   /// Accept updated terms of service.
   ///
-  /// Records that the user agreed to the current terms of service and was shown the current privacy policy. Returns the updated private user object.
+  /// Records that the current user accepted the current terms of service.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/terms-acceptance')
@@ -1233,7 +1233,7 @@ abstract class UsersApi {
 
   /// Check username tag availability.
   ///
-  /// Checks if a username and discriminator combination is available for registration. Returns whether the tag is taken by another user.
+  /// Checks whether a username and tag combination is available.
   ///
   /// [username] - The username to check.
   ///
@@ -1246,7 +1246,7 @@ abstract class UsersApi {
 
   /// Get user profile.
   ///
-  /// Retrieves detailed profile information for a user, including bio, custom status, and badges. Optionally includes mutual friends and mutual guilds if requested. May respect privacy settings.
+  /// Returns the profile of a user, optionally with mutual friends and guilds.
   ///
   /// [targetId] - The ID of the target user.
   ///
@@ -1265,7 +1265,7 @@ abstract class UsersApi {
 
   /// Get user by ID.
   ///
-  /// Retrieves public user information by user ID. Returns basic profile details like username, avatar, and status. Does not include private or sensitive user data.
+  /// Returns the public details of a user.
   ///
   /// [userId] - The ID of the user.
   @GET('/users/{user_id}')

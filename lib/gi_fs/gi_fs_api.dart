@@ -20,7 +20,7 @@ abstract class GiFsApi {
 
   /// Get featured GIFs.
   ///
-  /// Retrieves currently featured GIFs and category tags from the active provider.
+  /// Returns featured GIFs and categories from the active provider.
   ///
   /// [locale] - The locale code for the user interface language.
   @GET('/gifs/featured')
@@ -30,7 +30,7 @@ abstract class GiFsApi {
 
   /// Register a GIF share.
   ///
-  /// Notifies the active GIF provider that the caller is sharing one of its GIFs.
+  /// Tells the active GIF provider that a GIF was shared.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/gifs/register-share')
@@ -40,7 +40,7 @@ abstract class GiFsApi {
 
   /// Search GIFs.
   ///
-  /// Searches the active GIF provider for GIFs matching the given query. The provider name is returned in the X-Fluxer-GIF-Provider response header so clients can adapt without refetching .well-known.
+  /// Searches GIFs from the active provider.
   ///
   /// [q] - The search query.
   ///
@@ -53,7 +53,7 @@ abstract class GiFsApi {
 
   /// Get GIF search suggestions.
   ///
-  /// Returns search-term suggestions from the active GIF provider for the given partial query.
+  /// Returns search suggestions for a partial GIF query.
   ///
   /// [q] - The search query.
   ///
@@ -66,7 +66,7 @@ abstract class GiFsApi {
 
   /// Get trending GIFs.
   ///
-  /// Retrieves trending GIFs from the active provider.
+  /// Returns trending GIFs from the active provider.
   ///
   /// [locale] - The locale code for the user interface language.
   @GET('/gifs/trending')

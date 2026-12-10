@@ -16,7 +16,7 @@ abstract class AdminApi {
 
   /// Download an admin archive or report file.
   ///
-  /// Streams an admin archive or a file kept as report evidence. Authorised by a signed, expiring token that the admin API hands out in place of a storage link. Only active when presigned harvest downloads are disabled.
+  /// Downloads an admin archive or report file using a signed token.
   ///
   /// [filename] - File name to save the download as.
   ///

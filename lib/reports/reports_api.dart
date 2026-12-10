@@ -27,7 +27,7 @@ abstract class ReportsApi {
 
   /// Create DSA report.
   ///
-  /// Creates a DSA complaint report with verified email for Digital Services Act compliance. The reason comes from the answers given in the DSA report flow.
+  /// Files a DSA report from a verified email address.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/reports/dsa')
@@ -37,7 +37,7 @@ abstract class ReportsApi {
 
   /// Send DSA report email.
   ///
-  /// Initiates DSA (Digital Services Act) report submission by sending verification email to reporter. Responds with 503 when the email could not be sent.
+  /// Sends a verification email to start a DSA report.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/reports/dsa/email/send')
@@ -47,7 +47,7 @@ abstract class ReportsApi {
 
   /// Verify DSA report email.
   ///
-  /// Verifies the DSA report email and creates a report ticket for legal compliance.
+  /// Verifies the email address for a DSA report and returns a ticket.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/reports/dsa/email/verify')
@@ -57,7 +57,7 @@ abstract class ReportsApi {
 
   /// Submit community report flow.
   ///
-  /// Files a report about a community from the answers given in the in-app community report flow. The reporter must be a member, the community must be discoverable, or the request must include an invite code.
+  /// Reports a guild using the answers from the report flow.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/reports/flows/guild/submissions')
@@ -67,7 +67,7 @@ abstract class ReportsApi {
 
   /// Submit message report flow.
   ///
-  /// Files a report about a message from the answers given in the in-app message report flow. The reporter must be able to access the channel and target message.
+  /// Reports a message using the answers from the report flow.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/reports/flows/message/submissions')
@@ -77,7 +77,7 @@ abstract class ReportsApi {
 
   /// Submit user report flow.
   ///
-  /// Files a report about a user profile from the answers given in the in-app user profile report flow.
+  /// Reports a user using the answers from the report flow.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/reports/flows/user/submissions')
@@ -87,7 +87,7 @@ abstract class ReportsApi {
 
   /// Get report flow.
   ///
-  /// Returns every screen of the report flow for a target type, rendered in the requested locale. Message, user and community flows are available in the app and on the DSA form.
+  /// Returns the screens of the report flow for a target type.
   ///
   /// [targetType] - Kind of entity a report flow is about.
   ///

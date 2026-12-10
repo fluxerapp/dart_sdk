@@ -16,7 +16,7 @@ abstract class ExperimentsApi {
 
   /// Get the experiment assignments.
   ///
-  /// Returns the polling cadence and every experiment assignment resolved for the authenticated user from the instance configuration. Clients revalidate with If-None-Match and receive 304 when nothing changed.
+  /// Returns the experiment assignments for the current user.
   @GET('/experiments')
   Future<ExperimentAssignmentsResponse> getExperiments();
 }
