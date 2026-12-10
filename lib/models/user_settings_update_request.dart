@@ -28,7 +28,7 @@ part 'user_settings_update_request.g.dart';
 @JsonSerializable(constructor: '_')
 class UserSettingsUpdateRequest {
   UserSettingsUpdateRequest({
-    this.renderEmbeds,
+    this.gifAutoPlay,
     this.status,
     this.theme,
     this.guildPositions,
@@ -39,8 +39,8 @@ class UserSettingsUpdateRequest {
     this.botDefaultGuildsRestricted,
     this.inlineAttachmentMedia,
     this.inlineEmbedMedia,
-    this.gifAutoPlay,
     this.flags,
+    this.renderEmbeds,
     this.renderReactions,
     this.animateEmoji,
     this.animateStickers,
@@ -51,8 +51,8 @@ class UserSettingsUpdateRequest {
     this.groupDmAddPermissionFlags,
     this.guildFolders,
     this.afkTimeout,
-    this.timeFormat,
     this.syncedPreferencesBaseHash,
+    this.timestampFormat,
     this.developerMode,
     this.trustedDomains,
     this.defaultHideMutedChannels,
@@ -60,11 +60,10 @@ class UserSettingsUpdateRequest {
     this.sensitiveContentNonFriendDmFilter,
     this.sensitiveContentGuildFilter,
     this.allowMatureContentOnIos,
-    this.suppressUnprivilegedSelfMentions,
     this.profilePrivacy,
     this.defaultShareVoiceActivity,
     this.privacySetupVersion,
-    this.timestampFormat,
+    this.timeFormat,
     JsonNullable<String> statusResetsAt =
         const JsonNullable<String>.undefined(),
     JsonNullable<UserStatusType> statusResetsTo =
@@ -73,9 +72,6 @@ class UserSettingsUpdateRequest {
         const JsonNullable<String>.undefined(),
     JsonNullable<CustomStatusPayload> customStatus =
         const JsonNullable<CustomStatusPayload>.undefined(),
-    JsonNullable<List<SnowflakeType>>
-        suppressUnprivilegedSelfMentionsBypassUserIds =
-        const JsonNullable<List<SnowflakeType>>.undefined(),
     JsonNullable<List<SnowflakeType>> staffDmAccessUserIds =
         const JsonNullable<List<SnowflakeType>>.undefined(),
     JsonNullable<String> syncedPreferences =
@@ -92,12 +88,6 @@ class UserSettingsUpdateRequest {
        customStatus = customStatus,
        customStatusValue = customStatus.value,
        _customStatusPresent = customStatus.isPresent,
-       suppressUnprivilegedSelfMentionsBypassUserIds =
-           suppressUnprivilegedSelfMentionsBypassUserIds,
-       suppressUnprivilegedSelfMentionsBypassUserIdsValue =
-           suppressUnprivilegedSelfMentionsBypassUserIds.value,
-       _suppressUnprivilegedSelfMentionsBypassUserIdsPresent =
-           suppressUnprivilegedSelfMentionsBypassUserIds.isPresent,
        staffDmAccessUserIds = staffDmAccessUserIds,
        staffDmAccessUserIdsValue = staffDmAccessUserIds.value,
        _staffDmAccessUserIdsPresent = staffDmAccessUserIds.isPresent,
@@ -106,7 +96,7 @@ class UserSettingsUpdateRequest {
        _syncedPreferencesPresent = syncedPreferences.isPresent;
 
   const UserSettingsUpdateRequest._({
-    this.gifAutoPlay,
+    this.inlineEmbedMedia,
     this.status,
     this.statusResetsAtValue,
     this.statusResetsToValue,
@@ -119,8 +109,8 @@ class UserSettingsUpdateRequest {
     this.defaultGuildsRestricted,
     this.botDefaultGuildsRestricted,
     this.inlineAttachmentMedia,
-    this.inlineEmbedMedia,
     this.flags,
+    this.gifAutoPlay,
     this.renderEmbeds,
     this.renderReactions,
     this.animateEmoji,
@@ -133,8 +123,8 @@ class UserSettingsUpdateRequest {
     this.guildFolders,
     this.customStatusValue,
     this.afkTimeout,
-    this.timeFormat,
     this.syncedPreferencesBaseHash,
+    this.timestampFormat,
     this.developerMode,
     this.trustedDomains,
     this.defaultHideMutedChannels,
@@ -142,14 +132,12 @@ class UserSettingsUpdateRequest {
     this.sensitiveContentNonFriendDmFilter,
     this.sensitiveContentGuildFilter,
     this.allowMatureContentOnIos,
-    this.suppressUnprivilegedSelfMentions,
-    this.suppressUnprivilegedSelfMentionsBypassUserIdsValue,
     this.staffDmAccessUserIdsValue,
     this.profilePrivacy,
     this.defaultShareVoiceActivity,
     this.privacySetupVersion,
     this.syncedPreferencesValue,
-    this.timestampFormat,
+    this.timeFormat,
   }) : statusResetsAt = const JsonNullable<String>.undefined(),
        _statusResetsAtPresent = false,
        statusResetsTo = const JsonNullable<UserStatusType>.undefined(),
@@ -158,9 +146,6 @@ class UserSettingsUpdateRequest {
        _regionalFormatPresent = false,
        customStatus = const JsonNullable<CustomStatusPayload>.undefined(),
        _customStatusPresent = false,
-       suppressUnprivilegedSelfMentionsBypassUserIds =
-           const JsonNullable<List<SnowflakeType>>.undefined(),
-       _suppressUnprivilegedSelfMentionsBypassUserIdsPresent = false,
        staffDmAccessUserIds =
            const JsonNullable<List<SnowflakeType>>.undefined(),
        _staffDmAccessUserIdsPresent = false,
@@ -172,7 +157,7 @@ class UserSettingsUpdateRequest {
   factory UserSettingsUpdateRequest.fromJson(Map<String, Object?> json) {
     final value = _$UserSettingsUpdateRequestFromJson(json);
     return UserSettingsUpdateRequest(
-      gifAutoPlay: value.gifAutoPlay,
+      inlineEmbedMedia: value.inlineEmbedMedia,
       status: value.status,
       statusResetsAt: json.containsKey('status_resets_at')
           ? JsonNullable<String>.of(value.statusResetsAtValue)
@@ -191,8 +176,8 @@ class UserSettingsUpdateRequest {
       defaultGuildsRestricted: value.defaultGuildsRestricted,
       botDefaultGuildsRestricted: value.botDefaultGuildsRestricted,
       inlineAttachmentMedia: value.inlineAttachmentMedia,
-      inlineEmbedMedia: value.inlineEmbedMedia,
       flags: value.flags,
+      gifAutoPlay: value.gifAutoPlay,
       renderEmbeds: value.renderEmbeds,
       renderReactions: value.renderReactions,
       animateEmoji: value.animateEmoji,
@@ -207,8 +192,8 @@ class UserSettingsUpdateRequest {
           ? JsonNullable<CustomStatusPayload>.of(value.customStatusValue)
           : const JsonNullable<CustomStatusPayload>.undefined(),
       afkTimeout: value.afkTimeout,
-      timeFormat: value.timeFormat,
       syncedPreferencesBaseHash: value.syncedPreferencesBaseHash,
+      timestampFormat: value.timestampFormat,
       developerMode: value.developerMode,
       trustedDomains: value.trustedDomains,
       defaultHideMutedChannels: value.defaultHideMutedChannels,
@@ -217,15 +202,6 @@ class UserSettingsUpdateRequest {
           value.sensitiveContentNonFriendDmFilter,
       sensitiveContentGuildFilter: value.sensitiveContentGuildFilter,
       allowMatureContentOnIos: value.allowMatureContentOnIos,
-      suppressUnprivilegedSelfMentions: value.suppressUnprivilegedSelfMentions,
-      suppressUnprivilegedSelfMentionsBypassUserIds:
-          json.containsKey(
-            'suppress_unprivileged_self_mentions_bypass_user_ids',
-          )
-          ? JsonNullable<List<SnowflakeType>>.of(
-              value.suppressUnprivilegedSelfMentionsBypassUserIdsValue,
-            )
-          : const JsonNullable<List<SnowflakeType>>.undefined(),
       staffDmAccessUserIds: json.containsKey('staff_dm_access_user_ids')
           ? JsonNullable<List<SnowflakeType>>.of(
               value.staffDmAccessUserIdsValue,
@@ -237,7 +213,7 @@ class UserSettingsUpdateRequest {
       syncedPreferences: json.containsKey('synced_preferences')
           ? JsonNullable<String>.of(value.syncedPreferencesValue)
           : const JsonNullable<String>.undefined(),
-      timestampFormat: value.timestampFormat,
+      timeFormat: value.timeFormat,
     );
   }
 
@@ -355,10 +331,6 @@ class UserSettingsUpdateRequest {
   @JsonKey(includeIfNull: false, name: 'allow_mature_content_on_ios')
   final bool? allowMatureContentOnIos;
 
-  /// Suppress direct mentions and reply mentions from unprivileged users
-  @JsonKey(includeIfNull: false, name: 'suppress_unprivileged_self_mentions')
-  final bool? suppressUnprivilegedSelfMentions;
-
   /// Controls who sees the full profile: all guild members, only small-guild members, or only friends
   @JsonKey(includeIfNull: false, name: 'profile_privacy')
   final ProfilePrivacyLevelInput? profilePrivacy;
@@ -395,15 +367,6 @@ class UserSettingsUpdateRequest {
   final CustomStatusPayload? customStatusValue;
   final bool _customStatusPresent;
   @JsonKey(includeFromJson: false, includeToJson: false)
-  final JsonNullable<List<SnowflakeType>>
-  suppressUnprivilegedSelfMentionsBypassUserIds;
-  @JsonKey(
-    includeIfNull: false,
-    name: 'suppress_unprivileged_self_mentions_bypass_user_ids',
-  )
-  final List<SnowflakeType>? suppressUnprivilegedSelfMentionsBypassUserIdsValue;
-  final bool _suppressUnprivilegedSelfMentionsBypassUserIdsPresent;
-  @JsonKey(includeFromJson: false, includeToJson: false)
   final JsonNullable<List<SnowflakeType>> staffDmAccessUserIds;
   @JsonKey(includeIfNull: false, name: 'staff_dm_access_user_ids')
   final List<SnowflakeType>? staffDmAccessUserIdsValue;
@@ -427,12 +390,6 @@ class UserSettingsUpdateRequest {
     }
     if (_customStatusPresent) {
       json.putIfAbsent('custom_status', () => customStatusValue);
-    }
-    if (_suppressUnprivilegedSelfMentionsBypassUserIdsPresent) {
-      json.putIfAbsent(
-        'suppress_unprivileged_self_mentions_bypass_user_ids',
-        () => suppressUnprivilegedSelfMentionsBypassUserIdsValue,
-      );
     }
     if (_staffDmAccessUserIdsPresent) {
       json.putIfAbsent(

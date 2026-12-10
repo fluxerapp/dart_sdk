@@ -13,7 +13,10 @@ UserSettingsUpdateRequest _$UserSettingsUpdateRequestFromJson(
   json,
   ($checkedConvert) {
     final val = UserSettingsUpdateRequest._(
-      gifAutoPlay: $checkedConvert('gif_auto_play', (v) => v as bool?),
+      inlineEmbedMedia: $checkedConvert(
+        'inline_embed_media',
+        (v) => v as bool?,
+      ),
       status: $checkedConvert(
         'status',
         (v) => v == null ? null : UserStatusType.fromJson(v as String),
@@ -62,11 +65,8 @@ UserSettingsUpdateRequest _$UserSettingsUpdateRequestFromJson(
         'inline_attachment_media',
         (v) => v as bool?,
       ),
-      inlineEmbedMedia: $checkedConvert(
-        'inline_embed_media',
-        (v) => v as bool?,
-      ),
       flags: $checkedConvert('flags', (v) => (v as num?)?.toInt()),
+      gifAutoPlay: $checkedConvert('gif_auto_play', (v) => v as bool?),
       renderEmbeds: $checkedConvert('render_embeds', (v) => v as bool?),
       renderReactions: $checkedConvert('render_reactions', (v) => v as bool?),
       animateEmoji: $checkedConvert('animate_emoji', (v) => v as bool?),
@@ -114,15 +114,15 @@ UserSettingsUpdateRequest _$UserSettingsUpdateRequestFromJson(
             : CustomStatusPayload.fromJson(v as Map<String, dynamic>),
       ),
       afkTimeout: $checkedConvert('afk_timeout', (v) => (v as num?)?.toInt()),
-      timeFormat: $checkedConvert(
-        'time_format',
-        (v) => v == null
-            ? null
-            : TimeFormatTypesInput.fromJson((v as num).toInt()),
-      ),
       syncedPreferencesBaseHash: $checkedConvert(
         'synced_preferences_base_hash',
         (v) => v as String?,
+      ),
+      timestampFormat: $checkedConvert(
+        'timestamp_format',
+        (v) => v == null
+            ? null
+            : TimestampFormatTypesInput.fromJson((v as num).toInt()),
       ),
       developerMode: $checkedConvert('developer_mode', (v) => v as bool?),
       trustedDomains: $checkedConvert(
@@ -155,14 +155,6 @@ UserSettingsUpdateRequest _$UserSettingsUpdateRequestFromJson(
         'allow_mature_content_on_ios',
         (v) => v as bool?,
       ),
-      suppressUnprivilegedSelfMentions: $checkedConvert(
-        'suppress_unprivileged_self_mentions',
-        (v) => v as bool?,
-      ),
-      suppressUnprivilegedSelfMentionsBypassUserIdsValue: $checkedConvert(
-        'suppress_unprivileged_self_mentions_bypass_user_ids',
-        (v) => (v as List<dynamic>?)?.map((e) => e as SnowflakeType).toList(),
-      ),
       staffDmAccessUserIdsValue: $checkedConvert(
         'staff_dm_access_user_ids',
         (v) => (v as List<dynamic>?)?.map((e) => e as SnowflakeType).toList(),
@@ -185,17 +177,17 @@ UserSettingsUpdateRequest _$UserSettingsUpdateRequestFromJson(
         'synced_preferences',
         (v) => v as String?,
       ),
-      timestampFormat: $checkedConvert(
-        'timestamp_format',
+      timeFormat: $checkedConvert(
+        'time_format',
         (v) => v == null
             ? null
-            : TimestampFormatTypesInput.fromJson((v as num).toInt()),
+            : TimeFormatTypesInput.fromJson((v as num).toInt()),
       ),
     );
     return val;
   },
   fieldKeyMap: const {
-    'gifAutoPlay': 'gif_auto_play',
+    'inlineEmbedMedia': 'inline_embed_media',
     'statusResetsAtValue': 'status_resets_at',
     'statusResetsToValue': 'status_resets_to',
     'guildPositions': 'guild_positions',
@@ -205,7 +197,7 @@ UserSettingsUpdateRequest _$UserSettingsUpdateRequestFromJson(
     'defaultGuildsRestricted': 'default_guilds_restricted',
     'botDefaultGuildsRestricted': 'bot_default_guilds_restricted',
     'inlineAttachmentMedia': 'inline_attachment_media',
-    'inlineEmbedMedia': 'inline_embed_media',
+    'gifAutoPlay': 'gif_auto_play',
     'renderEmbeds': 'render_embeds',
     'renderReactions': 'render_reactions',
     'animateEmoji': 'animate_emoji',
@@ -218,8 +210,8 @@ UserSettingsUpdateRequest _$UserSettingsUpdateRequestFromJson(
     'guildFolders': 'guild_folders',
     'customStatusValue': 'custom_status',
     'afkTimeout': 'afk_timeout',
-    'timeFormat': 'time_format',
     'syncedPreferencesBaseHash': 'synced_preferences_base_hash',
+    'timestampFormat': 'timestamp_format',
     'developerMode': 'developer_mode',
     'trustedDomains': 'trusted_domains',
     'defaultHideMutedChannels': 'default_hide_muted_channels',
@@ -228,15 +220,12 @@ UserSettingsUpdateRequest _$UserSettingsUpdateRequestFromJson(
         'sensitive_content_non_friend_dm_filter',
     'sensitiveContentGuildFilter': 'sensitive_content_guild_filter',
     'allowMatureContentOnIos': 'allow_mature_content_on_ios',
-    'suppressUnprivilegedSelfMentions': 'suppress_unprivileged_self_mentions',
-    'suppressUnprivilegedSelfMentionsBypassUserIdsValue':
-        'suppress_unprivileged_self_mentions_bypass_user_ids',
     'staffDmAccessUserIdsValue': 'staff_dm_access_user_ids',
     'profilePrivacy': 'profile_privacy',
     'defaultShareVoiceActivity': 'default_share_voice_activity',
     'privacySetupVersion': 'privacy_setup_version',
     'syncedPreferencesValue': 'synced_preferences',
-    'timestampFormat': 'timestamp_format',
+    'timeFormat': 'time_format',
   },
 );
 
@@ -277,8 +266,6 @@ Map<String, dynamic> _$UserSettingsUpdateRequestToJson(
       ?instance.sensitiveContentNonFriendDmFilter,
   'sensitive_content_guild_filter': ?instance.sensitiveContentGuildFilter,
   'allow_mature_content_on_ios': ?instance.allowMatureContentOnIos,
-  'suppress_unprivileged_self_mentions':
-      ?instance.suppressUnprivilegedSelfMentions,
   'profile_privacy': ?instance.profilePrivacy,
   'default_share_voice_activity': ?instance.defaultShareVoiceActivity,
   'privacy_setup_version': ?instance.privacySetupVersion,
@@ -287,8 +274,6 @@ Map<String, dynamic> _$UserSettingsUpdateRequestToJson(
   'status_resets_to': ?instance.statusResetsToValue,
   'regional_format': ?instance.regionalFormatValue,
   'custom_status': ?instance.customStatusValue,
-  'suppress_unprivileged_self_mentions_bypass_user_ids':
-      ?instance.suppressUnprivilegedSelfMentionsBypassUserIdsValue,
   'staff_dm_access_user_ids': ?instance.staffDmAccessUserIdsValue,
   'synced_preferences': ?instance.syncedPreferencesValue,
 };

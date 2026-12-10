@@ -50,21 +50,19 @@ class UserSettingsResponse {
     required this.guildFolders,
     required this.customStatus,
     required this.afkTimeout,
-    required this.timeFormat,
-    required this.timestampFormat,
     required this.privacySetupCompletedAt,
+    required this.timestampFormat,
+    required this.developerMode,
     required this.trustedDomains,
     required this.defaultHideMutedChannels,
     required this.sensitiveContentFriendDmFilter,
     required this.sensitiveContentNonFriendDmFilter,
     required this.sensitiveContentGuildFilter,
     required this.allowMatureContentOnIos,
-    required this.suppressUnprivilegedSelfMentions,
-    required this.suppressUnprivilegedSelfMentionsBypassUserIds,
     required this.staffDmAccessUserIds,
     required this.syncedPreferences,
     required this.profilePrivacy,
-    required this.developerMode,
+    required this.timeFormat,
     this.statusResetsAt,
     this.statusResetsTo,
   });
@@ -215,17 +213,6 @@ class UserSettingsResponse {
   /// Whether 18+ communities, channels and the "Show" sensitive media option are allowed in the iOS app. Only adults can turn this on. The iOS app never offers this setting.
   @JsonKey(name: 'allow_mature_content_on_ios', defaultValue: false)
   final bool allowMatureContentOnIos;
-
-  /// Whether direct mentions and reply mentions from unprivileged users are suppressed
-  @JsonKey(name: 'suppress_unprivileged_self_mentions', defaultValue: false)
-  final bool suppressUnprivilegedSelfMentions;
-
-  /// User IDs that bypass self-mention suppression
-  @JsonKey(
-    name: 'suppress_unprivileged_self_mentions_bypass_user_ids',
-    defaultValue: <String>[],
-  )
-  final List<SnowflakeStringType> suppressUnprivilegedSelfMentionsBypassUserIds;
 
   /// User IDs with Staff DM Access enabled
   @JsonKey(name: 'staff_dm_access_user_ids', defaultValue: <String>[])

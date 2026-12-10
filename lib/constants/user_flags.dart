@@ -20,7 +20,9 @@ abstract final class UserFlagBits {
   static const int accountLimited = 1 << 50;
   static const int hasDismissedPremiumOnboarding = 1 << 51;
   static const int appStoreReviewer = 1 << 53;
+  static const int suppressUnprivilegedMentions = 1 << 54;
   static const int matureContentUnlocked = 1 << 60;
+  static const int legalHold = 1 << 61;
   static const int limitExempt = 1 << 62;
 }
 

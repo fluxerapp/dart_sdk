@@ -123,11 +123,9 @@ UserSettingsResponse _$UserSettingsResponseFromJson(
         'afk_timeout',
         (v) => (v as num?)?.toInt() ?? 0,
       ),
-      timeFormat: $checkedConvert(
-        'time_format',
-        (v) => v == null
-            ? TimeFormatTypes.$unknown
-            : TimeFormatTypes.fromJson((v as num).toInt()),
+      privacySetupCompletedAt: $checkedConvert(
+        'privacy_setup_completed_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
       ),
       timestampFormat: $checkedConvert(
         'timestamp_format',
@@ -135,9 +133,9 @@ UserSettingsResponse _$UserSettingsResponseFromJson(
             ? TimestampFormatTypes.$unknown
             : TimestampFormatTypes.fromJson((v as num).toInt()),
       ),
-      privacySetupCompletedAt: $checkedConvert(
-        'privacy_setup_completed_at',
-        (v) => v == null ? null : DateTime.parse(v as String),
+      developerMode: $checkedConvert(
+        'developer_mode',
+        (v) => v as bool? ?? false,
       ),
       trustedDomains: $checkedConvert(
         'trusted_domains',
@@ -169,18 +167,6 @@ UserSettingsResponse _$UserSettingsResponseFromJson(
         'allow_mature_content_on_ios',
         (v) => v as bool? ?? false,
       ),
-      suppressUnprivilegedSelfMentions: $checkedConvert(
-        'suppress_unprivileged_self_mentions',
-        (v) => v as bool? ?? false,
-      ),
-      suppressUnprivilegedSelfMentionsBypassUserIds: $checkedConvert(
-        'suppress_unprivileged_self_mentions_bypass_user_ids',
-        (v) =>
-            (v as List<dynamic>?)
-                ?.map((e) => e as SnowflakeStringType)
-                .toList() ??
-            [],
-      ),
       staffDmAccessUserIds: $checkedConvert(
         'staff_dm_access_user_ids',
         (v) =>
@@ -199,9 +185,11 @@ UserSettingsResponse _$UserSettingsResponseFromJson(
             ? ProfilePrivacyLevel.$unknown
             : ProfilePrivacyLevel.fromJson((v as num).toInt()),
       ),
-      developerMode: $checkedConvert(
-        'developer_mode',
-        (v) => v as bool? ?? false,
+      timeFormat: $checkedConvert(
+        'time_format',
+        (v) => v == null
+            ? TimeFormatTypes.$unknown
+            : TimeFormatTypes.fromJson((v as num).toInt()),
       ),
       statusResetsAt: $checkedConvert(
         'status_resets_at',
@@ -234,9 +222,9 @@ UserSettingsResponse _$UserSettingsResponseFromJson(
     'guildFolders': 'guild_folders',
     'customStatus': 'custom_status',
     'afkTimeout': 'afk_timeout',
-    'timeFormat': 'time_format',
-    'timestampFormat': 'timestamp_format',
     'privacySetupCompletedAt': 'privacy_setup_completed_at',
+    'timestampFormat': 'timestamp_format',
+    'developerMode': 'developer_mode',
     'trustedDomains': 'trusted_domains',
     'defaultHideMutedChannels': 'default_hide_muted_channels',
     'sensitiveContentFriendDmFilter': 'sensitive_content_friend_dm_filter',
@@ -244,13 +232,10 @@ UserSettingsResponse _$UserSettingsResponseFromJson(
         'sensitive_content_non_friend_dm_filter',
     'sensitiveContentGuildFilter': 'sensitive_content_guild_filter',
     'allowMatureContentOnIos': 'allow_mature_content_on_ios',
-    'suppressUnprivilegedSelfMentions': 'suppress_unprivileged_self_mentions',
-    'suppressUnprivilegedSelfMentionsBypassUserIds':
-        'suppress_unprivileged_self_mentions_bypass_user_ids',
     'staffDmAccessUserIds': 'staff_dm_access_user_ids',
     'syncedPreferences': 'synced_preferences',
     'profilePrivacy': 'profile_privacy',
-    'developerMode': 'developer_mode',
+    'timeFormat': 'time_format',
     'statusResetsAt': 'status_resets_at',
     'statusResetsTo': 'status_resets_to',
   },
@@ -294,10 +279,6 @@ Map<String, dynamic> _$UserSettingsResponseToJson(
       instance.sensitiveContentNonFriendDmFilter,
   'sensitive_content_guild_filter': instance.sensitiveContentGuildFilter,
   'allow_mature_content_on_ios': instance.allowMatureContentOnIos,
-  'suppress_unprivileged_self_mentions':
-      instance.suppressUnprivilegedSelfMentions,
-  'suppress_unprivileged_self_mentions_bypass_user_ids':
-      instance.suppressUnprivilegedSelfMentionsBypassUserIds,
   'staff_dm_access_user_ids': instance.staffDmAccessUserIds,
   'synced_preferences': instance.syncedPreferences,
   'profile_privacy': instance.profilePrivacy,
