@@ -4,7 +4,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-import 'message_search_results_response_messages.dart';
+import 'message_response_schema.dart';
 import 'channel_response.dart';
 import 'int32_type.dart';
 import 'thread_channel_response.dart';
@@ -31,8 +31,8 @@ class MessageSearchResponse {
 
 @JsonSerializable()
 class MessageSearchResponseMessageSearchResultsResponse {
-  @JsonKey(defaultValue: <MessageSearchResultsResponseMessages>[])
-  final List<MessageSearchResultsResponseMessages> messages;
+  @JsonKey(defaultValue: <MessageResponseSchema>[])
+  final List<MessageResponseSchema> messages;
   @JsonKey(defaultValue: <ChannelResponse>[])
   final List<ChannelResponse> channels;
   @JsonKey(defaultValue: 0)

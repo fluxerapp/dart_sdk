@@ -18,9 +18,8 @@ _$MessageSearchResponseMessageSearchResultsResponseFromJson(
       (v) =>
           (v as List<dynamic>?)
               ?.map(
-                (e) => MessageSearchResultsResponseMessages.fromJson(
-                  e as Map<String, dynamic>,
-                ),
+                (e) =>
+                    MessageResponseSchema.fromJson(e as Map<String, dynamic>),
               )
               .toList() ??
           [],

@@ -529,12 +529,6 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
       MessageSearchResponseMessageSearchResultsResponse.fromJson,
   'MessageSearchResponseVariant2': MessageSearchResponseVariant2.fromJson,
   'MessageSearchResultsResponse': MessageSearchResultsResponse.fromJson,
-  'MessageSearchResultsResponseMessages':
-      MessageSearchResultsResponseMessages.fromJson,
-  'MessageSearchResultsResponseMessagesCall':
-      MessageSearchResultsResponseMessagesCall.fromJson,
-  'MessageSearchResultsResponseMessagesMessageReference':
-      MessageSearchResultsResponseMessagesMessageReference.fromJson,
   'MessageSnapshotResponse': MessageSnapshotResponse.fromJson,
   'MessageStickerResponse': MessageStickerResponse.fromJson,
   'MfaBackupCodesChallengeRegenerateRequest':
