@@ -27,6 +27,10 @@ CreateGiftLinksRequest _$CreateGiftLinksRequestFromJson(
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
       ),
       count: $checkedConvert('count', (v) => (v as num?)?.toInt()),
+      recipientUserIdValue: $checkedConvert(
+        'recipient_user_id',
+        (v) => v as SnowflakeType?,
+      ),
       guildIdValue: $checkedConvert('guild_id', (v) => v as SnowflakeType?),
       nonPremiumOnlyValue: $checkedConvert(
         'non_premium_only',
@@ -43,6 +47,7 @@ CreateGiftLinksRequest _$CreateGiftLinksRequestFromJson(
   fieldKeyMap: const {
     'durationType': 'duration_type',
     'durationQuantity': 'duration_quantity',
+    'recipientUserIdValue': 'recipient_user_id',
     'guildIdValue': 'guild_id',
     'nonPremiumOnlyValue': 'non_premium_only',
     'expiresInValue': 'expires_in',
@@ -58,6 +63,7 @@ Map<String, dynamic> _$CreateGiftLinksRequestToJson(
   'codes': ?instance.codes,
   'count': ?instance.count,
   'idempotency_key': ?instance.idempotencyKey,
+  'recipient_user_id': ?instance.recipientUserIdValue,
   'guild_id': ?instance.guildIdValue,
   'non_premium_only': ?instance.nonPremiumOnlyValue,
   'expires_in': ?instance.expiresInValue,

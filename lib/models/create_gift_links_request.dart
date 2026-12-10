@@ -20,12 +20,17 @@ class CreateGiftLinksRequest {
     this.codes,
     this.count,
     this.idempotencyKey,
+    JsonNullable<SnowflakeType> recipientUserId =
+        const JsonNullable<SnowflakeType>.undefined(),
     JsonNullable<SnowflakeType> guildId =
         const JsonNullable<SnowflakeType>.undefined(),
     JsonNullable<bool> nonPremiumOnly = const JsonNullable<bool>.undefined(),
     JsonNullable<GiftLinkExpiresInSchema> expiresIn =
         const JsonNullable<GiftLinkExpiresInSchema>.undefined(),
-  }) : guildId = guildId,
+  }) : recipientUserId = recipientUserId,
+       recipientUserIdValue = recipientUserId.value,
+       _recipientUserIdPresent = recipientUserId.isPresent,
+       guildId = guildId,
        guildIdValue = guildId.value,
        _guildIdPresent = guildId.isPresent,
        nonPremiumOnly = nonPremiumOnly,
@@ -40,11 +45,14 @@ class CreateGiftLinksRequest {
     this.durationQuantity,
     this.codes,
     this.count,
+    this.recipientUserIdValue,
     this.guildIdValue,
     this.nonPremiumOnlyValue,
     this.expiresInValue,
     this.idempotencyKey,
-  }) : guildId = const JsonNullable<SnowflakeType>.undefined(),
+  }) : recipientUserId = const JsonNullable<SnowflakeType>.undefined(),
+       _recipientUserIdPresent = false,
+       guildId = const JsonNullable<SnowflakeType>.undefined(),
        _guildIdPresent = false,
        nonPremiumOnly = const JsonNullable<bool>.undefined(),
        _nonPremiumOnlyPresent = false,
@@ -60,6 +68,9 @@ class CreateGiftLinksRequest {
       durationQuantity: value.durationQuantity,
       codes: value.codes,
       count: value.count,
+      recipientUserId: json.containsKey('recipient_user_id')
+          ? JsonNullable<SnowflakeType>.of(value.recipientUserIdValue)
+          : const JsonNullable<SnowflakeType>.undefined(),
       guildId: json.containsKey('guild_id')
           ? JsonNullable<SnowflakeType>.of(value.guildIdValue)
           : const JsonNullable<SnowflakeType>.undefined(),
@@ -93,6 +104,11 @@ class CreateGiftLinksRequest {
   @JsonKey(includeIfNull: false, name: 'idempotency_key')
   final String? idempotencyKey;
   @JsonKey(includeFromJson: false, includeToJson: false)
+  final JsonNullable<SnowflakeType> recipientUserId;
+  @JsonKey(includeIfNull: false, name: 'recipient_user_id')
+  final SnowflakeType? recipientUserIdValue;
+  final bool _recipientUserIdPresent;
+  @JsonKey(includeFromJson: false, includeToJson: false)
   final JsonNullable<SnowflakeType> guildId;
   @JsonKey(includeIfNull: false, name: 'guild_id')
   final SnowflakeType? guildIdValue;
@@ -110,6 +126,9 @@ class CreateGiftLinksRequest {
 
   Map<String, Object?> toJson() {
     final json = _$CreateGiftLinksRequestToJson(this);
+    if (_recipientUserIdPresent) {
+      json.putIfAbsent('recipient_user_id', () => recipientUserIdValue);
+    }
     if (_guildIdPresent) {
       json.putIfAbsent('guild_id', () => guildIdValue);
     }
