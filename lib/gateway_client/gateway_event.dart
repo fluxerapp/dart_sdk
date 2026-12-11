@@ -321,6 +321,90 @@ class MessageReactionAddManyEvent extends GatewayEvent {
   final String? guildId;
 }
 
+class GatewayPollVote {
+  const GatewayPollVote({required this.answerId, this.userId});
+
+  final int answerId;
+  final String? userId;
+
+  factory GatewayPollVote.fromJson(Map<String, dynamic> json) {
+    return GatewayPollVote(
+      answerId: (json['answer_id'] as num).toInt(),
+      userId: json['user_id'] as String?,
+    );
+  }
+}
+
+class MessagePollVoteAddEvent extends GatewayEvent {
+  const MessagePollVoteAddEvent({
+    required this.channelId,
+    required this.messageId,
+    required this.vote,
+    this.guildId,
+  });
+
+  final String channelId;
+  final String messageId;
+  final GatewayPollVote vote;
+  final String? guildId;
+}
+
+class MessagePollVoteRemoveEvent extends GatewayEvent {
+  const MessagePollVoteRemoveEvent({
+    required this.channelId,
+    required this.messageId,
+    required this.vote,
+    this.guildId,
+  });
+
+  final String channelId;
+  final String messageId;
+  final GatewayPollVote vote;
+  final String? guildId;
+}
+
+class MessagePollVoteAddManyEvent extends GatewayEvent {
+  const MessagePollVoteAddManyEvent({
+    required this.channelId,
+    required this.messageId,
+    required this.votes,
+    this.guildId,
+  });
+
+  final String channelId;
+  final String messageId;
+  final List<GatewayPollVote> votes;
+  final String? guildId;
+}
+
+class MessagePollVoteRemoveManyEvent extends GatewayEvent {
+  const MessagePollVoteRemoveManyEvent({
+    required this.channelId,
+    required this.messageId,
+    required this.votes,
+    this.guildId,
+  });
+
+  final String channelId;
+  final String messageId;
+  final List<GatewayPollVote> votes;
+  final String? guildId;
+}
+
+class MessagePollOwnVotesUpdateEvent extends GatewayEvent {
+  const MessagePollOwnVotesUpdateEvent({
+    required this.channelId,
+    required this.messageId,
+    required this.answerIds,
+    this.guildId,
+  });
+
+  final String channelId;
+  final String messageId;
+  final List<int> answerIds;
+  final String? guildId;
+}
+
 class ChannelCreateEvent extends GatewayEvent {
   const ChannelCreateEvent({required this.channel});
 

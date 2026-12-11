@@ -932,6 +932,74 @@ void main() {
       expect(e.reactions, hasLength(2));
       expect(e.guildId, '300');
     });
+
+    test('MESSAGE_POLL_VOTE_ADD → MessagePollVoteAddEvent', () {
+      final event = parser.parse('MESSAGE_POLL_VOTE_ADD', <String, Object?>{
+        'channel_id': '200',
+        'message_id': '400',
+        'guild_id': '300',
+        'user_id': '100',
+        'answer_id': 2,
+      });
+
+      expect(event, isA<MessagePollVoteAddEvent>());
+      final e = event as MessagePollVoteAddEvent;
+      expect(e.channelId, '200');
+      expect(e.messageId, '400');
+      expect(e.guildId, '300');
+      expect(e.vote.userId, '100');
+      expect(e.vote.answerId, 2);
+    });
+
+    test('MESSAGE_POLL_VOTE_REMOVE keeps anonymous votes without a user', () {
+      final event = parser.parse('MESSAGE_POLL_VOTE_REMOVE', <String, Object?>{
+        'channel_id': '200',
+        'message_id': '400',
+        'answer_id': 1,
+      });
+
+      expect(event, isA<MessagePollVoteRemoveEvent>());
+      final e = event as MessagePollVoteRemoveEvent;
+      expect(e.vote.userId, isNull);
+      expect(e.vote.answerId, 1);
+      expect(e.guildId, isNull);
+    });
+
+    test('MESSAGE_POLL_VOTE_*_MANY → batched vote events', () {
+      final data = <String, Object?>{
+        'channel_id': '200',
+        'message_id': '400',
+        'votes': [
+          {'user_id': '100', 'answer_id': 1},
+          {'user_id': null, 'answer_id': 3},
+        ],
+      };
+
+      final added =
+          parser.parse('MESSAGE_POLL_VOTE_ADD_MANY', data)
+              as MessagePollVoteAddManyEvent;
+      final removed =
+          parser.parse('MESSAGE_POLL_VOTE_REMOVE_MANY', data)
+              as MessagePollVoteRemoveManyEvent;
+
+      expect(added.votes.map((v) => v.answerId), [1, 3]);
+      expect(added.votes.map((v) => v.userId), ['100', null]);
+      expect(removed.votes.map((v) => v.answerId), [1, 3]);
+    });
+
+    test('MESSAGE_POLL_OWN_VOTES_UPDATE → MessagePollOwnVotesUpdateEvent', () {
+      final event = parser.parse(
+        'MESSAGE_POLL_OWN_VOTES_UPDATE',
+        <String, Object?>{
+          'channel_id': '200',
+          'message_id': '400',
+          'answer_ids': [1, 4],
+        },
+      );
+
+      expect(event, isA<MessagePollOwnVotesUpdateEvent>());
+      expect((event as MessagePollOwnVotesUpdateEvent).answerIds, [1, 4]);
+    });
   });
 
   group('Channels (new events)', () {

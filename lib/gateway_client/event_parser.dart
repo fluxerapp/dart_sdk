@@ -171,6 +171,42 @@ class EventParser {
               .cast<Map<String, dynamic>>(),
           guildId: data['guild_id'] as String?,
         ),
+        'MESSAGE_POLL_VOTE_ADD' => MessagePollVoteAddEvent(
+          channelId: data['channel_id'] as String,
+          messageId: data['message_id'] as String,
+          vote: GatewayPollVote.fromJson(data),
+          guildId: data['guild_id'] as String?,
+        ),
+        'MESSAGE_POLL_VOTE_REMOVE' => MessagePollVoteRemoveEvent(
+          channelId: data['channel_id'] as String,
+          messageId: data['message_id'] as String,
+          vote: GatewayPollVote.fromJson(data),
+          guildId: data['guild_id'] as String?,
+        ),
+        'MESSAGE_POLL_VOTE_ADD_MANY' => MessagePollVoteAddManyEvent(
+          channelId: data['channel_id'] as String,
+          messageId: data['message_id'] as String,
+          votes: (data['votes'] as List<dynamic>)
+              .map((e) => GatewayPollVote.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          guildId: data['guild_id'] as String?,
+        ),
+        'MESSAGE_POLL_VOTE_REMOVE_MANY' => MessagePollVoteRemoveManyEvent(
+          channelId: data['channel_id'] as String,
+          messageId: data['message_id'] as String,
+          votes: (data['votes'] as List<dynamic>)
+              .map((e) => GatewayPollVote.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          guildId: data['guild_id'] as String?,
+        ),
+        'MESSAGE_POLL_OWN_VOTES_UPDATE' => MessagePollOwnVotesUpdateEvent(
+          channelId: data['channel_id'] as String,
+          messageId: data['message_id'] as String,
+          answerIds: (data['answer_ids'] as List<dynamic>)
+              .map((e) => (e as num).toInt())
+              .toList(),
+          guildId: data['guild_id'] as String?,
+        ),
 
         'CHANNEL_UPDATE_BULK' => ChannelUpdateBulkEvent(
           channels: (data['channels'] as List<dynamic>)
