@@ -179,6 +179,9 @@ abstract class WebhooksApi {
   /// [favoriteMemeId] - Name not received - field will be skipped.
   /// Name not received - field will be skipped.
   ///
+  /// [favoriteItemId] - Name not received - field will be skipped.
+  /// Name not received - field will be skipped.
+  ///
   /// [stickerIds] - Name not received - field will be skipped.
   /// Name not received - field will be skipped.
   ///
@@ -212,6 +215,7 @@ abstract class WebhooksApi {
     @Part(name: 'allowed_mentions') AllowedMentionsRequest? allowedMentions,
     @Part(name: 'nonce') MessageNonceRequest? nonce,
     @Part(name: 'favorite_meme_id') SnowflakeType? favoriteMemeId,
+    @Part(name: 'favorite_item_id') SnowflakeType? favoriteItemId,
     @Part(name: 'sticker_ids') List<SnowflakeType>? stickerIds,
     @Part(name: 'tts') bool? tts,
     @Part(name: 'username') String? username,

@@ -6,6 +6,7 @@ abstract final class GatewayIdentifyFlagBits {
   static const int channelThreads = 1 << 2;
   static const int guildVisits = 1 << 3;
   static const int stageChannels = 1 << 4;
+  static const int favorites = 1 << 5;
 }
 
 abstract final class GatewayErrorCodes {

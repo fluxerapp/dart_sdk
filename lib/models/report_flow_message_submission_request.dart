@@ -17,6 +17,7 @@ class ReportFlowMessageSubmissionRequest {
     required this.channelId,
     required this.messageId,
     this.locale,
+    this.savedItemId,
   });
 
   factory ReportFlowMessageSubmissionRequest.fromJson(
@@ -35,6 +36,10 @@ class ReportFlowMessageSubmissionRequest {
   final SnowflakeType channelId;
   @JsonKey(name: 'message_id', defaultValue: '')
   final SnowflakeType messageId;
+
+  /// One of your own bookmarks of this message. The report then uses its saved copy, for when the original can no longer be opened
+  @JsonKey(includeIfNull: false, name: 'saved_item_id')
+  final SnowflakeType? savedItemId;
 
   Map<String, Object?> toJson() =>
       _$ReportFlowMessageSubmissionRequestToJson(this);

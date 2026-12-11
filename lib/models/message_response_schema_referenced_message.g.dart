@@ -156,6 +156,7 @@ _$MessageResponseSchemaReferencedMessageFromJson(
             ? null
             : ThreadChannelResponse.fromJson(v as Map<String, dynamic>),
       ),
+      saved: $checkedConvert('saved', (v) => v as bool?),
     );
     return val;
   },
@@ -200,4 +201,5 @@ Map<String, dynamic> _$MessageResponseSchemaReferencedMessageToJson(
   'nonce': ?instance.nonce,
   'call': ?instance.call,
   'thread': ?instance.thread,
+  'saved': ?instance.saved,
 };

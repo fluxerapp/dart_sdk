@@ -64,6 +64,12 @@ _$ExperimentAssignmentsResponseAssignmentsFromJson(
             ? null
             : PollsAssignmentResponse.fromJson(v as Map<String, dynamic>),
       ),
+      favorites: $checkedConvert(
+        'favorites',
+        (v) => v == null
+            ? null
+            : FavoritesAssignmentResponse.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -87,4 +93,5 @@ Map<String, dynamic> _$ExperimentAssignmentsResponseAssignmentsToJson(
   'guild_visits': ?instance.guildVisits,
   'self_assignable_roles': ?instance.selfAssignableRoles,
   'polls': ?instance.polls,
+  'favorites': ?instance.favorites,
 };

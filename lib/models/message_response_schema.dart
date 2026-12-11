@@ -51,6 +51,7 @@ class MessageResponseSchema {
     this.nonce,
     this.call,
     this.thread,
+    this.saved,
     this.referencedMessage,
   });
 
@@ -158,6 +159,10 @@ class MessageResponseSchema {
   /// The thread started from this message, when the viewer can see threads
   @JsonKey(includeIfNull: false)
   final ThreadChannelResponse? thread;
+
+  /// Whether the current user has saved this message. Present only when the request asked for it with with_saved and the saved state could be read
+  @JsonKey(includeIfNull: false)
+  final bool? saved;
 
   /// The reply target. Present and populated when the target resolved, present and null when the target is gone, absent when this message has no default reference. Clients must tell null apart from absent by key presence.
   @JsonKey(includeIfNull: false, name: 'referenced_message')

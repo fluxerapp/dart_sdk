@@ -23,9 +23,11 @@ class _ChannelsApi implements ChannelsApi {
   @override
   Future<BulkMessageFetchResponse> bulkListChannelMessages({
     required BulkMessageFetchRequest body,
+    String? withSaved,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'with_saved': withSaved};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(body.toJson());
@@ -413,6 +415,7 @@ class _ChannelsApi implements ChannelsApi {
     String? before,
     String? after,
     String? around,
+    String? withSaved,
     String? limit = '50',
   }) async {
     final _extra = <String, dynamic>{};
@@ -420,6 +423,7 @@ class _ChannelsApi implements ChannelsApi {
       r'before': before,
       r'after': after,
       r'around': around,
+      r'with_saved': withSaved,
       r'limit': limit,
     };
     queryParameters.removeWhere((k, v) => v == null);
@@ -463,6 +467,7 @@ class _ChannelsApi implements ChannelsApi {
     AllowedMentionsRequest? allowedMentions,
     String? nonce,
     String? favoriteMemeId,
+    String? favoriteItemId,
     List<String>? stickerIds,
     bool? tts,
   }) async {
@@ -497,6 +502,9 @@ class _ChannelsApi implements ChannelsApi {
     }
     if (favoriteMemeId != null) {
       _data.fields.add(MapEntry('favorite_meme_id', favoriteMemeId));
+    }
+    if (favoriteItemId != null) {
+      _data.fields.add(MapEntry('favorite_item_id', favoriteItemId));
     }
     stickerIds?.forEach((i) {
       _data.fields.add(MapEntry('sticker_ids', i));
@@ -601,11 +609,13 @@ class _ChannelsApi implements ChannelsApi {
     required String channelId,
     int? limit,
     String? before,
+    String? withSaved,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'limit': limit,
       r'before': before,
+      r'with_saved': withSaved,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
@@ -664,9 +674,11 @@ class _ChannelsApi implements ChannelsApi {
   Future<MessageResponseSchema> getMessage({
     required String channelId,
     required String messageId,
+    String? withSaved,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'with_saved': withSaved};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<MessageResponseSchema>(
@@ -1308,9 +1320,11 @@ class _ChannelsApi implements ChannelsApi {
   Future<ThreadPostDataResponse> getChannelPostData({
     required String channelId,
     required ThreadPostDataRequest body,
+    String? withSaved,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'with_saved': withSaved};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(body.toJson());
@@ -1858,6 +1872,7 @@ class _ChannelsApi implements ChannelsApi {
     String? archived,
     String? maxId,
     String? minId,
+    String? withSaved,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -1872,6 +1887,7 @@ class _ChannelsApi implements ChannelsApi {
       r'archived': archived,
       r'max_id': maxId,
       r'min_id': minId,
+      r'with_saved': withSaved,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

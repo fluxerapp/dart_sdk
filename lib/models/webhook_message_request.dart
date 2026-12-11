@@ -27,6 +27,7 @@ class WebhookMessageRequest {
     this.allowedMentions,
     this.nonce,
     this.favoriteMemeId,
+    this.favoriteItemId,
     this.stickerIds,
     this.tts,
     this.username,
@@ -66,6 +67,10 @@ class WebhookMessageRequest {
   /// ID of a favorite meme to attach
   @JsonKey(includeIfNull: false, name: 'favorite_meme_id')
   final SnowflakeType? favoriteMemeId;
+
+  /// ID of a favorite to send as a file
+  @JsonKey(includeIfNull: false, name: 'favorite_item_id')
+  final SnowflakeType? favoriteItemId;
 
   /// Array of sticker IDs to include (max 3)
   @JsonKey(includeIfNull: false, name: 'sticker_ids')

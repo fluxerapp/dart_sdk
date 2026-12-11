@@ -33,6 +33,7 @@ import 'admin/admin_api.dart';
 import 'stickers/stickers_api.dart';
 import 'debug/debug_api.dart';
 import 'connections/connections_api.dart';
+import 'favorites/favorites_api.dart';
 import 'themes/themes_api.dart';
 import 'voice/voice_api.dart';
 
@@ -76,6 +77,7 @@ class FluxerClient {
   StickersApi? _stickers;
   DebugApi? _debug;
   ConnectionsApi? _connections;
+  FavoritesApi? _favorites;
   ThemesApi? _themes;
   VoiceApi? _voice;
 
@@ -150,6 +152,9 @@ class FluxerClient {
 
   ConnectionsApi get connections =>
       _connections ??= ConnectionsApi(_dio, baseUrl: _baseUrl);
+
+  FavoritesApi get favorites =>
+      _favorites ??= FavoritesApi(_dio, baseUrl: _baseUrl);
 
   ThemesApi get themes => _themes ??= ThemesApi(_dio, baseUrl: _baseUrl);
 

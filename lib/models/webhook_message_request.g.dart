@@ -44,6 +44,10 @@ WebhookMessageRequest _$WebhookMessageRequestFromJson(
         'favorite_meme_id',
         (v) => v as SnowflakeType?,
       ),
+      favoriteItemId: $checkedConvert(
+        'favorite_item_id',
+        (v) => v as SnowflakeType?,
+      ),
       stickerIds: $checkedConvert(
         'sticker_ids',
         (v) => (v as List<dynamic>?)?.map((e) => e as SnowflakeType).toList(),
@@ -73,6 +77,7 @@ WebhookMessageRequest _$WebhookMessageRequestFromJson(
     'messageReference': 'message_reference',
     'allowedMentions': 'allowed_mentions',
     'favoriteMemeId': 'favorite_meme_id',
+    'favoriteItemId': 'favorite_item_id',
     'stickerIds': 'sticker_ids',
     'avatarUrl': 'avatar_url',
     'threadName': 'thread_name',
@@ -91,6 +96,7 @@ Map<String, dynamic> _$WebhookMessageRequestToJson(
   'flags': instance.flags,
   'nonce': ?instance.nonce,
   'favorite_meme_id': ?instance.favoriteMemeId,
+  'favorite_item_id': ?instance.favoriteItemId,
   'sticker_ids': ?instance.stickerIds,
   'tts': ?instance.tts,
   'username': ?instance.username,

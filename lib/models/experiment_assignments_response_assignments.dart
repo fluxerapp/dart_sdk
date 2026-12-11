@@ -11,6 +11,7 @@ import 'voice_p2p_assignment_response.dart';
 import 'guild_visits_assignment_response.dart';
 import 'self_assignable_roles_assignment_response.dart';
 import 'polls_assignment_response.dart';
+import 'favorites_assignment_response.dart';
 
 part 'experiment_assignments_response_assignments.g.dart';
 
@@ -24,6 +25,7 @@ class ExperimentAssignmentsResponseAssignments {
     this.guildVisits,
     this.selfAssignableRoles,
     this.polls,
+    this.favorites,
   });
 
   factory ExperimentAssignmentsResponseAssignments.fromJson(
@@ -44,6 +46,8 @@ class ExperimentAssignmentsResponseAssignments {
   final SelfAssignableRolesAssignmentResponse? selfAssignableRoles;
   @JsonKey(includeIfNull: false)
   final PollsAssignmentResponse? polls;
+  @JsonKey(includeIfNull: false)
+  final FavoritesAssignmentResponse? favorites;
 
   Map<String, Object?> toJson() =>
       _$ExperimentAssignmentsResponseAssignmentsToJson(this);

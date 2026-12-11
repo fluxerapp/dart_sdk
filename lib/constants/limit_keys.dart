@@ -67,6 +67,7 @@ abstract final class LimitKeys {
   static const String maxVoiceMessageDuration = 'max_voice_message_duration';
   static const String maxWebhooksPerChannel = 'max_webhooks_per_channel';
   static const String maxWebhooksPerGuild = 'max_webhooks_per_guild';
+  static const String maxFavoriteTags = 'max_favorite_tags';
   static const String stickerMaxSize = 'sticker_max_size';
 
   static const List<String> values = <String>[
@@ -125,6 +126,7 @@ abstract final class LimitKeys {
     maxVoiceMessageDuration,
     maxWebhooksPerChannel,
     maxWebhooksPerGuild,
+    maxFavoriteTags,
     stickerMaxSize,
   ];
 
@@ -184,6 +186,7 @@ abstract final class LimitKeys {
     maxVoiceMessageDuration: LimitScope.both,
     maxWebhooksPerChannel: LimitScope.guild,
     maxWebhooksPerGuild: LimitScope.guild,
+    maxFavoriteTags: LimitScope.user,
     stickerMaxSize: LimitScope.guild,
   };
 }

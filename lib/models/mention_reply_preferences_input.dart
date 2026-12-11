@@ -13,6 +13,10 @@ enum MentionReplyPreferencesInput {
   preferMention(1),
   @JsonValue(2)
   preferNoMention(2),
+  @JsonValue(3)
+  preferMentionNoWarning(3),
+  @JsonValue(4)
+  preferNoMentionNoWarning(4),
 
   /// Default value for all unparsed values, allows backward compatibility when adding new values on the backend.
   $unknown(null);

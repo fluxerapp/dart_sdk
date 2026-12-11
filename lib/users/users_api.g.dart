@@ -1454,6 +1454,7 @@ class _UsersApi implements UsersApi {
   Future<List<MessageResponseSchema>> listMentionsForCurrentUser({
     String? before,
     String? guildId,
+    String? withSaved,
     String? limit = '25',
     String? roles = 'false',
     String? everyone = 'false',
@@ -1463,6 +1464,7 @@ class _UsersApi implements UsersApi {
     final queryParameters = <String, dynamic>{
       r'before': before,
       r'guild_id': guildId,
+      r'with_saved': withSaved,
       r'limit': limit,
       r'roles': roles,
       r'everyone': everyone,

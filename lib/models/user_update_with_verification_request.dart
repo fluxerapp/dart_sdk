@@ -248,7 +248,7 @@ class UserUpdateWithVerificationRequest {
   @JsonKey(includeIfNull: false, name: 'has_unread_gift_inventory')
   final bool? hasUnreadGiftInventory;
 
-  /// Account-wide reply mention preference (NO_PREFERENCE, PREFER_MENTION, PREFER_NO_MENTION)
+  /// Account-wide reply mention preference (NO_PREFERENCE, PREFER_MENTION, PREFER_NO_MENTION, PREFER_MENTION_NO_WARNING, PREFER_NO_MENTION_NO_WARNING)
   @JsonKey(includeIfNull: false, name: 'mention_flags')
   final MentionReplyPreferencesInput? mentionFlags;
 

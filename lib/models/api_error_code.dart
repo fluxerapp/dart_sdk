@@ -857,6 +857,14 @@ enum ApiErrorCode {
   stageClientUnsupported('STAGE_CLIENT_UNSUPPORTED'),
   @JsonValue('STAGE_UNAVAILABLE')
   stageUnavailable('STAGE_UNAVAILABLE'),
+  @JsonValue('UNKNOWN_FAVORITE_ITEM')
+  unknownFavoriteItem('UNKNOWN_FAVORITE_ITEM'),
+  @JsonValue('FAVORITE_ITEM_UNAVAILABLE')
+  favoriteItemUnavailable('FAVORITE_ITEM_UNAVAILABLE'),
+  @JsonValue('FAVORITE_FILE_MISMATCH')
+  favoriteFileMismatch('FAVORITE_FILE_MISMATCH'),
+  @JsonValue('FAVORITES_UNAVAILABLE')
+  favoritesUnavailable('FAVORITES_UNAVAILABLE'),
 
   /// Default value for all unparsed values, allows backward compatibility when adding new values on the backend.
   $unknown(null);

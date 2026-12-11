@@ -132,6 +132,7 @@ import '../models/web_authn_credential_update_request.dart';
 import '../models/web_authn_register_request.dart';
 import '../models/web_authn_two_factor_request.dart';
 import '../models/web_authn_two_factor_response.dart';
+import '../models/with_saved_query_type.dart';
 
 part 'users_api.g.dart';
 
@@ -621,10 +622,13 @@ abstract class UsersApi {
   /// [before] - Get mentions before this message ID.
   ///
   /// [guildId] - Community to list mentions from when guilds is false.
+  ///
+  /// [withSaved] - Whether to include the saved field on each returned message, telling if the current user saved it. Ignored for bots.
   @GET('/users/@me/mentions')
   Future<MessageListResponse> listMentionsForCurrentUser({
     @Query('before') SnowflakeType? before,
     @Query('guild_id') SnowflakeType? guildId,
+    @Query('with_saved') WithSavedQueryType? withSaved,
     @Query('limit') String? limit = '25',
     @Query('roles') String? roles = 'false',
     @Query('everyone') String? everyone = 'false',

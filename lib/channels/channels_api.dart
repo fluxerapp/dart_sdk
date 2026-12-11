@@ -74,6 +74,7 @@ import '../models/thread_search_result.dart';
 import '../models/thread_search_sort_by_schema.dart';
 import '../models/thread_search_sort_order_schema.dart';
 import '../models/typing_cooldown_response.dart';
+import '../models/with_saved_query_type.dart';
 
 part 'channels_api.g.dart';
 
@@ -85,10 +86,13 @@ abstract class ChannelsApi {
   ///
   /// Lists messages from several channels in one request.
   ///
+  /// [withSaved] - Whether to include the saved field on each returned message, telling if the current user saved it. Ignored for bots.
+  ///
   /// [body] - Name not received - field will be skipped.
   @POST('/channels/messages/bulk')
   Future<BulkMessageFetchResponse> bulkListChannelMessages({
     @Body() required BulkMessageFetchRequest body,
+    @Query('with_saved') WithSavedQueryType? withSaved,
   });
 
   /// Fetch a channel.
@@ -267,12 +271,15 @@ abstract class ChannelsApi {
   /// [after] - Get messages after this message ID.
   ///
   /// [around] - Get messages around this message ID.
+  ///
+  /// [withSaved] - Whether to include the saved field on each returned message, telling if the current user saved it. Ignored for bots.
   @GET('/channels/{channel_id}/messages')
   Future<MessageListResponse> listMessages({
     @Path('channel_id') required SnowflakeType channelId,
     @Query('before') SnowflakeType? before,
     @Query('after') SnowflakeType? after,
     @Query('around') SnowflakeType? around,
+    @Query('with_saved') WithSavedQueryType? withSaved,
     @Query('limit') String? limit = '50',
   });
 
@@ -308,6 +315,9 @@ abstract class ChannelsApi {
   /// [favoriteMemeId] - Name not received - field will be skipped.
   /// Name not received - field will be skipped.
   ///
+  /// [favoriteItemId] - Name not received - field will be skipped.
+  /// Name not received - field will be skipped.
+  ///
   /// [stickerIds] - Name not received - field will be skipped.
   /// Name not received - field will be skipped.
   ///
@@ -326,6 +336,7 @@ abstract class ChannelsApi {
     @Part(name: 'allowed_mentions') AllowedMentionsRequest? allowedMentions,
     @Part(name: 'nonce') MessageNonceRequest? nonce,
     @Part(name: 'favorite_meme_id') SnowflakeType? favoriteMemeId,
+    @Part(name: 'favorite_item_id') SnowflakeType? favoriteItemId,
     @Part(name: 'sticker_ids') List<SnowflakeType>? stickerIds,
     @Part(name: 'tts') bool? tts,
   });
@@ -376,11 +387,14 @@ abstract class ChannelsApi {
   /// [limit] - Maximum number of pinned messages to return (1-50).
   ///
   /// [before] - Get pinned messages before this timestamp.
+  ///
+  /// [withSaved] - Whether to include the saved field on each returned message, telling if the current user saved it. Ignored for bots.
   @GET('/channels/{channel_id}/messages/pins')
   Future<ChannelPinsResponse> listPinnedMessages({
     @Path('channel_id') required SnowflakeType channelId,
     @Query('limit') int? limit,
     @Query('before') String? before,
+    @Query('with_saved') WithSavedQueryType? withSaved,
   });
 
   /// Purge all messages in personal notes.
@@ -400,10 +414,13 @@ abstract class ChannelsApi {
   /// [channelId] - The ID of the channel.
   ///
   /// [messageId] - The ID of the message.
+  ///
+  /// [withSaved] - Whether to include the saved field on each returned message, telling if the current user saved it. Ignored for bots.
   @GET('/channels/{channel_id}/messages/{message_id}')
   Future<MessageResponseSchema> getMessage({
     @Path('channel_id') required SnowflakeType channelId,
     @Path('message_id') required SnowflakeType messageId,
+    @Query('with_saved') WithSavedQueryType? withSaved,
   });
 
   /// Edit a message.
@@ -793,11 +810,14 @@ abstract class ChannelsApi {
   ///
   /// [channelId] - The ID of the channel.
   ///
+  /// [withSaved] - Whether to include the saved field on each returned message, telling if the current user saved it. Ignored for bots.
+  ///
   /// [body] - Name not received - field will be skipped.
   @POST('/channels/{channel_id}/post-data')
   Future<ThreadPostDataResponse> getChannelPostData({
     @Path('channel_id') required SnowflakeType channelId,
     @Body() required ThreadPostDataRequest body,
+    @Query('with_saved') WithSavedQueryType? withSaved,
   });
 
   /// Add recipient to group DM.
@@ -1069,6 +1089,8 @@ abstract class ChannelsApi {
   /// [maxId] - Get threads before this thread ID.
   ///
   /// [minId] - Get threads after this thread ID.
+  ///
+  /// [withSaved] - Whether to include the saved field on each returned message, telling if the current user saved it. Ignored for bots.
   @GET('/channels/{channel_id}/threads/search')
   Future<ThreadSearchResult> searchThreads({
     @Path('channel_id') required SnowflakeType channelId,
@@ -1085,6 +1107,7 @@ abstract class ChannelsApi {
     @Query('archived') String? archived,
     @Query('max_id') SnowflakeType? maxId,
     @Query('min_id') SnowflakeType? minId,
+    @Query('with_saved') WithSavedQueryType? withSaved,
   });
 
   /// Indicate typing activity.

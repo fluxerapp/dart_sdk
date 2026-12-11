@@ -31,6 +31,7 @@ ReportFlowMessageSubmissionRequest _$ReportFlowMessageSubmissionRequestFromJson(
         (v) => v as SnowflakeType? ?? '',
       ),
       locale: $checkedConvert('locale', (v) => v as String?),
+      savedItemId: $checkedConvert('saved_item_id', (v) => v as SnowflakeType?),
     );
     return val;
   },
@@ -38,6 +39,7 @@ ReportFlowMessageSubmissionRequest _$ReportFlowMessageSubmissionRequestFromJson(
     'revisionHash': 'revision_hash',
     'channelId': 'channel_id',
     'messageId': 'message_id',
+    'savedItemId': 'saved_item_id',
   },
 );
 
@@ -49,4 +51,5 @@ Map<String, dynamic> _$ReportFlowMessageSubmissionRequestToJson(
   'locale': ?instance.locale,
   'channel_id': instance.channelId,
   'message_id': instance.messageId,
+  'saved_item_id': ?instance.savedItemId,
 };

@@ -22,10 +22,11 @@ class _SearchApi implements SearchApi {
 
   @override
   Future<MessageSearchResponse> searchMessages({
+    String? withSaved,
     GlobalSearchMessagesRequest? body,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'with_saved': withSaved};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
