@@ -40,6 +40,10 @@ DomainMigrationDiscoveryResponse _$DomainMigrationDiscoveryResponseFromJson(
         'passkey_migration_rp_id',
         (v) => v as String? ?? '',
       ),
+      passkeyLegacyRpId: $checkedConvert(
+        'passkey_legacy_rp_id',
+        (v) => v as String? ?? '',
+      ),
     );
     return val;
   },
@@ -49,6 +53,7 @@ DomainMigrationDiscoveryResponse _$DomainMigrationDiscoveryResponseFromJson(
     'standaloneForwarding': 'standalone_forwarding',
     'movedWebOrigins': 'moved_web_origins',
     'passkeyMigrationRpId': 'passkey_migration_rp_id',
+    'passkeyLegacyRpId': 'passkey_legacy_rp_id',
   },
 );
 
@@ -61,4 +66,5 @@ Map<String, dynamic> _$DomainMigrationDiscoveryResponseToJson(
   'standalone_forwarding': instance.standaloneForwarding,
   'moved_web_origins': instance.movedWebOrigins,
   'passkey_migration_rp_id': instance.passkeyMigrationRpId,
+  'passkey_legacy_rp_id': instance.passkeyLegacyRpId,
 };

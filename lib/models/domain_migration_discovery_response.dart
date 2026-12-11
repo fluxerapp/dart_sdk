@@ -17,6 +17,7 @@ class DomainMigrationDiscoveryResponse {
     required this.standaloneForwarding,
     required this.movedWebOrigins,
     required this.passkeyMigrationRpId,
+    required this.passkeyLegacyRpId,
   });
 
   factory DomainMigrationDiscoveryResponse.fromJson(
@@ -49,6 +50,10 @@ class DomainMigrationDiscoveryResponse {
   /// The passkey relying party ID of the new origins, from FLUXER_PASSKEY_MIGRATION_RP_ID
   @JsonKey(name: 'passkey_migration_rp_id', defaultValue: '')
   final String passkeyMigrationRpId;
+
+  /// The passkey relying party ID of the old origins, from FLUXER_PASSKEY_RP_ID
+  @JsonKey(name: 'passkey_legacy_rp_id', defaultValue: '')
+  final String passkeyLegacyRpId;
 
   Map<String, Object?> toJson() =>
       _$DomainMigrationDiscoveryResponseToJson(this);
