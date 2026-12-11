@@ -528,6 +528,7 @@ export 'models/snowflake_string_type.dart';
 export 'models/bot_flags.dart';
 export 'models/authenticator_type.dart';
 export 'models/mention_reply_preferences.dart';
+export 'models/legacy_mention_reply_preferences.dart';
 export 'models/public_user_flags.dart';
 export 'models/refreshed_attachment_url.dart';
 export 'models/auth_registration_pending_approval_response.dart';

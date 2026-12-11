@@ -7,6 +7,7 @@ import 'package:json_annotation/json_annotation.dart';
 import 'account_tier_schema.dart';
 import 'account_verification_need_schema.dart';
 import 'int32_type.dart';
+import 'legacy_mention_reply_preferences.dart';
 import 'mention_reply_preferences.dart';
 import 'profile_field_privacy_flags.dart';
 import 'public_user_flags.dart';
@@ -55,19 +56,19 @@ class UserPrivateResponse {
     required this.premiumPurchaseDisabled,
     required this.premiumEnabledOverride,
     required this.premiumPerksDisabled,
-    required this.hasUnreadGiftInventory,
-    required this.hasEverPurchased,
-    required this.privacyAgreedAt,
     required this.pendingBulkMessageDeletion,
-    required this.termsAgreedAt,
-    required this.hasDismissedPremiumOnboarding,
-    required this.unreadGiftInventoryCount,
-    required this.nsfwAllowed,
     required this.requiredActions,
+    required this.unreadGiftInventoryCount,
+    required this.hasEverPurchased,
+    required this.hasDismissedPremiumOnboarding,
+    required this.hasUnreadGiftInventory,
+    required this.termsAgreedAt,
+    required this.privacyAgreedAt,
+    required this.nsfwAllowed,
     required this.lastVoiceActivitySharingChangeAt,
     required this.passwordLastChangedAt,
-    this.operatorPassSince,
     this.operatorPassBadgeCountHidden,
+    this.operatorPassSince,
     this.profileRestricted,
     this.operatorPassBadgeHidden,
     this.accountLimited,
@@ -75,6 +76,7 @@ class UserPrivateResponse {
     this.timezonePrivacyFlags,
     this.timezone,
     this.emailBounced,
+    this.mentionReplyFlags,
     this.mentionFlags,
     this.matureContentUnlocked,
     this.system,
@@ -127,9 +129,13 @@ class UserPrivateResponse {
   @JsonKey(defaultValue: 0)
   final PublicUserFlags flags;
 
-  /// The user's account-wide reply mention preference. Omitted when the user has no preference set (treated as NO_PREFERENCE).
+  /// The user's account-wide reply mention preference masked to & 3 for older clients. Omitted when the user has no preference set (treated as NO_PREFERENCE).
   @JsonKey(includeIfNull: false, name: 'mention_flags')
-  final MentionReplyPreferences? mentionFlags;
+  final LegacyMentionReplyPreferences? mentionFlags;
+
+  /// The user's full account-wide reply mention preference bitfield. Omitted when the user has no preference set (treated as NO_PREFERENCE).
+  @JsonKey(includeIfNull: false, name: 'mention_reply_flags')
+  final MentionReplyPreferences? mentionReplyFlags;
 
   /// Whether the user has staff permissions
   @JsonKey(name: 'is_staff', defaultValue: false)

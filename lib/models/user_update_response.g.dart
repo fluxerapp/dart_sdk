@@ -36,6 +36,10 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
         'unread_gift_inventory_count',
         (v) => (v as num?)?.toInt() ?? 0,
       ),
+      hasUnreadGiftInventory: $checkedConvert(
+        'has_unread_gift_inventory',
+        (v) => v as bool? ?? false,
+      ),
       isStaff: $checkedConvert('is_staff', (v) => v as bool? ?? false),
       acls: $checkedConvert(
         'acls',
@@ -46,8 +50,8 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
       ),
       email: $checkedConvert('email', (v) => v as String?),
-      hasUnreadGiftInventory: $checkedConvert(
-        'has_unread_gift_inventory',
+      hasEverPurchased: $checkedConvert(
+        'has_ever_purchased',
         (v) => v as bool? ?? false,
       ),
       hasVerifiedPhone: $checkedConvert(
@@ -57,22 +61,22 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
       bio: $checkedConvert('bio', (v) => v as String?),
       pronouns: $checkedConvert('pronouns', (v) => v as String?),
       accentColor: $checkedConvert('accent_color', (v) => (v as num?)?.toInt()),
-      hasEverPurchased: $checkedConvert(
-        'has_ever_purchased',
-        (v) => v as bool? ?? false,
-      ),
       hasDismissedPremiumOnboarding: $checkedConvert(
         'has_dismissed_premium_onboarding',
         (v) => v as bool? ?? false,
       ),
+      nsfwAllowed: $checkedConvert('nsfw_allowed', (v) => v as bool? ?? false),
       banner: $checkedConvert('banner', (v) => v as String?),
       bannerColor: $checkedConvert('banner_color', (v) => (v as num?)?.toInt()),
       id: $checkedConvert('id', (v) => v as SnowflakeStringType? ?? ''),
-      nsfwAllowed: $checkedConvert('nsfw_allowed', (v) => v as bool? ?? false),
-      verified: $checkedConvert('verified', (v) => v as bool? ?? false),
       requiredActions: $checkedConvert(
         'required_actions',
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+      ),
+      verified: $checkedConvert('verified', (v) => v as bool? ?? false),
+      lastVoiceActivitySharingChangeAt: $checkedConvert(
+        'last_voice_activity_sharing_change_at',
+        (v) => v as String?,
       ),
       premiumType: $checkedConvert(
         'premium_type',
@@ -132,10 +136,6 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
         'premium_perks_disabled',
         (v) => v as bool? ?? false,
       ),
-      lastVoiceActivitySharingChangeAt: $checkedConvert(
-        'last_voice_activity_sharing_change_at',
-        (v) => v as String?,
-      ),
       privacyAgreedAt: $checkedConvert(
         'privacy_agreed_at',
         (v) => v as String?,
@@ -144,13 +144,13 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
         'password_last_changed_at',
         (v) => v as String?,
       ),
+      authSessionIdHash: $checkedConvert(
+        'auth_session_id_hash',
+        (v) => v as String?,
+      ),
       operatorPassSince: $checkedConvert(
         'operator_pass_since',
         (v) => v as String?,
-      ),
-      operatorPassBadgeTimestampHidden: $checkedConvert(
-        'operator_pass_badge_timestamp_hidden',
-        (v) => v as bool?,
       ),
       operatorPassBadgeHidden: $checkedConvert(
         'operator_pass_badge_hidden',
@@ -169,11 +169,17 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
       ),
       timezone: $checkedConvert('timezone', (v) => v as String?),
       emailBounced: $checkedConvert('email_bounced', (v) => v as bool?),
+      mentionReplyFlags: $checkedConvert(
+        'mention_reply_flags',
+        (v) => v == null
+            ? null
+            : MentionReplyPreferences.fromJson((v as num).toInt()),
+      ),
       mentionFlags: $checkedConvert(
         'mention_flags',
         (v) => v == null
             ? null
-            : MentionReplyPreferences.fromJson((v as num).toInt()),
+            : LegacyMentionReplyPreferences.fromJson((v as num).toInt()),
       ),
       system: $checkedConvert('system', (v) => v as bool?),
       matureContentUnlocked: $checkedConvert(
@@ -217,9 +223,9 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
         (v) => v as bool?,
       ),
       token: $checkedConvert('token', (v) => v as String?),
-      authSessionIdHash: $checkedConvert(
-        'auth_session_id_hash',
-        (v) => v as String?,
+      operatorPassBadgeTimestampHidden: $checkedConvert(
+        'operator_pass_badge_timestamp_hidden',
+        (v) => v as bool?,
       ),
     );
     return val;
@@ -231,15 +237,16 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
     'termsAgreedAt': 'terms_agreed_at',
     'pendingBulkMessageDeletion': 'pending_bulk_message_deletion',
     'unreadGiftInventoryCount': 'unread_gift_inventory_count',
-    'isStaff': 'is_staff',
     'hasUnreadGiftInventory': 'has_unread_gift_inventory',
+    'isStaff': 'is_staff',
+    'hasEverPurchased': 'has_ever_purchased',
     'hasVerifiedPhone': 'has_verified_phone',
     'accentColor': 'accent_color',
-    'hasEverPurchased': 'has_ever_purchased',
     'hasDismissedPremiumOnboarding': 'has_dismissed_premium_onboarding',
-    'bannerColor': 'banner_color',
     'nsfwAllowed': 'nsfw_allowed',
+    'bannerColor': 'banner_color',
     'requiredActions': 'required_actions',
+    'lastVoiceActivitySharingChangeAt': 'last_voice_activity_sharing_change_at',
     'premiumType': 'premium_type',
     'premiumSince': 'premium_since',
     'premiumUntil': 'premium_until',
@@ -256,16 +263,16 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
     'premiumPurchaseDisabled': 'premium_purchase_disabled',
     'premiumEnabledOverride': 'premium_enabled_override',
     'premiumPerksDisabled': 'premium_perks_disabled',
-    'lastVoiceActivitySharingChangeAt': 'last_voice_activity_sharing_change_at',
     'privacyAgreedAt': 'privacy_agreed_at',
     'passwordLastChangedAt': 'password_last_changed_at',
+    'authSessionIdHash': 'auth_session_id_hash',
     'operatorPassSince': 'operator_pass_since',
-    'operatorPassBadgeTimestampHidden': 'operator_pass_badge_timestamp_hidden',
     'operatorPassBadgeHidden': 'operator_pass_badge_hidden',
     'accountLimited': 'account_limited',
     'authenticatorTypes': 'authenticator_types',
     'timezonePrivacyFlags': 'timezone_privacy_flags',
     'emailBounced': 'email_bounced',
+    'mentionReplyFlags': 'mention_reply_flags',
     'mentionFlags': 'mention_flags',
     'matureContentUnlocked': 'mature_content_unlocked',
     'operatorPassBadgeCountHidden': 'operator_pass_badge_count_hidden',
@@ -276,7 +283,7 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
     'dateOfBirthSkippable': 'date_of_birth_skippable',
     'hasAgeRange': 'has_age_range',
     'profileRestricted': 'profile_restricted',
-    'authSessionIdHash': 'auth_session_id_hash',
+    'operatorPassBadgeTimestampHidden': 'operator_pass_badge_timestamp_hidden',
   },
 );
 
@@ -293,6 +300,7 @@ Map<String, dynamic> _$UserUpdateResponseToJson(
   'system': ?instance.system,
   'flags': instance.flags,
   'mention_flags': ?instance.mentionFlags,
+  'mention_reply_flags': ?instance.mentionReplyFlags,
   'is_staff': instance.isStaff,
   'acls': instance.acls,
   'traits': instance.traits,

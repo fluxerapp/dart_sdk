@@ -7,6 +7,7 @@ import 'package:json_annotation/json_annotation.dart';
 import 'account_tier_schema.dart';
 import 'account_verification_need_schema.dart';
 import 'int32_type.dart';
+import 'legacy_mention_reply_preferences.dart';
 import 'mention_reply_preferences.dart';
 import 'profile_field_privacy_flags.dart';
 import 'public_user_flags.dart';
@@ -30,23 +31,24 @@ class UserUpdateResponse {
     required this.pendingBulkMessageDeletion,
     required this.flags,
     required this.unreadGiftInventoryCount,
+    required this.hasUnreadGiftInventory,
     required this.isStaff,
     required this.acls,
     required this.traits,
     required this.email,
-    required this.hasUnreadGiftInventory,
+    required this.hasEverPurchased,
     required this.hasVerifiedPhone,
     required this.bio,
     required this.pronouns,
     required this.accentColor,
-    required this.hasEverPurchased,
     required this.hasDismissedPremiumOnboarding,
+    required this.nsfwAllowed,
     required this.banner,
     required this.bannerColor,
     required this.id,
-    required this.nsfwAllowed,
-    required this.verified,
     required this.requiredActions,
+    required this.verified,
+    required this.lastVoiceActivitySharingChangeAt,
     required this.premiumType,
     required this.premiumSince,
     required this.premiumUntil,
@@ -63,17 +65,17 @@ class UserUpdateResponse {
     required this.premiumPurchaseDisabled,
     required this.premiumEnabledOverride,
     required this.premiumPerksDisabled,
-    required this.lastVoiceActivitySharingChangeAt,
     required this.privacyAgreedAt,
     required this.passwordLastChangedAt,
+    this.authSessionIdHash,
     this.operatorPassSince,
-    this.operatorPassBadgeTimestampHidden,
     this.operatorPassBadgeHidden,
     this.accountLimited,
     this.authenticatorTypes,
     this.timezonePrivacyFlags,
     this.timezone,
     this.emailBounced,
+    this.mentionReplyFlags,
     this.mentionFlags,
     this.system,
     this.matureContentUnlocked,
@@ -89,7 +91,7 @@ class UserUpdateResponse {
     this.hasAgeRange,
     this.profileRestricted,
     this.token,
-    this.authSessionIdHash,
+    this.operatorPassBadgeTimestampHidden,
   });
 
   factory UserUpdateResponse.fromJson(Map<String, Object?> json) =>
@@ -129,9 +131,13 @@ class UserUpdateResponse {
   @JsonKey(defaultValue: 0)
   final PublicUserFlags flags;
 
-  /// The user's account-wide reply mention preference. Omitted when the user has no preference set (treated as NO_PREFERENCE).
+  /// The user's account-wide reply mention preference masked to & 3 for older clients. Omitted when the user has no preference set (treated as NO_PREFERENCE).
   @JsonKey(includeIfNull: false, name: 'mention_flags')
-  final MentionReplyPreferences? mentionFlags;
+  final LegacyMentionReplyPreferences? mentionFlags;
+
+  /// The user's full account-wide reply mention preference bitfield. Omitted when the user has no preference set (treated as NO_PREFERENCE).
+  @JsonKey(includeIfNull: false, name: 'mention_reply_flags')
+  final MentionReplyPreferences? mentionReplyFlags;
 
   /// Whether the user has staff permissions
   @JsonKey(name: 'is_staff', defaultValue: false)

@@ -102,18 +102,6 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
         'premium_perks_disabled',
         (v) => v as bool? ?? false,
       ),
-      hasUnreadGiftInventory: $checkedConvert(
-        'has_unread_gift_inventory',
-        (v) => v as bool? ?? false,
-      ),
-      hasEverPurchased: $checkedConvert(
-        'has_ever_purchased',
-        (v) => v as bool? ?? false,
-      ),
-      privacyAgreedAt: $checkedConvert(
-        'privacy_agreed_at',
-        (v) => v as String?,
-      ),
       pendingBulkMessageDeletion: $checkedConvert(
         'pending_bulk_message_deletion',
         (v) => v == null
@@ -122,20 +110,32 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
                 v as Map<String, dynamic>,
               ),
       ),
-      termsAgreedAt: $checkedConvert('terms_agreed_at', (v) => v as String?),
-      hasDismissedPremiumOnboarding: $checkedConvert(
-        'has_dismissed_premium_onboarding',
-        (v) => v as bool? ?? false,
+      requiredActions: $checkedConvert(
+        'required_actions',
+        (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
       ),
       unreadGiftInventoryCount: $checkedConvert(
         'unread_gift_inventory_count',
         (v) => (v as num?)?.toInt() ?? 0,
       ),
-      nsfwAllowed: $checkedConvert('nsfw_allowed', (v) => v as bool? ?? false),
-      requiredActions: $checkedConvert(
-        'required_actions',
-        (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+      hasEverPurchased: $checkedConvert(
+        'has_ever_purchased',
+        (v) => v as bool? ?? false,
       ),
+      hasDismissedPremiumOnboarding: $checkedConvert(
+        'has_dismissed_premium_onboarding',
+        (v) => v as bool? ?? false,
+      ),
+      hasUnreadGiftInventory: $checkedConvert(
+        'has_unread_gift_inventory',
+        (v) => v as bool? ?? false,
+      ),
+      termsAgreedAt: $checkedConvert('terms_agreed_at', (v) => v as String?),
+      privacyAgreedAt: $checkedConvert(
+        'privacy_agreed_at',
+        (v) => v as String?,
+      ),
+      nsfwAllowed: $checkedConvert('nsfw_allowed', (v) => v as bool? ?? false),
       lastVoiceActivitySharingChangeAt: $checkedConvert(
         'last_voice_activity_sharing_change_at',
         (v) => v as String?,
@@ -144,13 +144,13 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
         'password_last_changed_at',
         (v) => v as String?,
       ),
-      operatorPassSince: $checkedConvert(
-        'operator_pass_since',
-        (v) => v as String?,
-      ),
       operatorPassBadgeCountHidden: $checkedConvert(
         'operator_pass_badge_count_hidden',
         (v) => v as bool?,
+      ),
+      operatorPassSince: $checkedConvert(
+        'operator_pass_since',
+        (v) => v as String?,
       ),
       profileRestricted: $checkedConvert(
         'profile_restricted',
@@ -173,11 +173,17 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
       ),
       timezone: $checkedConvert('timezone', (v) => v as String?),
       emailBounced: $checkedConvert('email_bounced', (v) => v as bool?),
+      mentionReplyFlags: $checkedConvert(
+        'mention_reply_flags',
+        (v) => v == null
+            ? null
+            : MentionReplyPreferences.fromJson((v as num).toInt()),
+      ),
       mentionFlags: $checkedConvert(
         'mention_flags',
         (v) => v == null
             ? null
-            : MentionReplyPreferences.fromJson((v as num).toInt()),
+            : LegacyMentionReplyPreferences.fromJson((v as num).toInt()),
       ),
       matureContentUnlocked: $checkedConvert(
         'mature_content_unlocked',
@@ -243,25 +249,26 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
     'premiumPurchaseDisabled': 'premium_purchase_disabled',
     'premiumEnabledOverride': 'premium_enabled_override',
     'premiumPerksDisabled': 'premium_perks_disabled',
-    'hasUnreadGiftInventory': 'has_unread_gift_inventory',
-    'hasEverPurchased': 'has_ever_purchased',
-    'privacyAgreedAt': 'privacy_agreed_at',
     'pendingBulkMessageDeletion': 'pending_bulk_message_deletion',
-    'termsAgreedAt': 'terms_agreed_at',
-    'hasDismissedPremiumOnboarding': 'has_dismissed_premium_onboarding',
-    'unreadGiftInventoryCount': 'unread_gift_inventory_count',
-    'nsfwAllowed': 'nsfw_allowed',
     'requiredActions': 'required_actions',
+    'unreadGiftInventoryCount': 'unread_gift_inventory_count',
+    'hasEverPurchased': 'has_ever_purchased',
+    'hasDismissedPremiumOnboarding': 'has_dismissed_premium_onboarding',
+    'hasUnreadGiftInventory': 'has_unread_gift_inventory',
+    'termsAgreedAt': 'terms_agreed_at',
+    'privacyAgreedAt': 'privacy_agreed_at',
+    'nsfwAllowed': 'nsfw_allowed',
     'lastVoiceActivitySharingChangeAt': 'last_voice_activity_sharing_change_at',
     'passwordLastChangedAt': 'password_last_changed_at',
-    'operatorPassSince': 'operator_pass_since',
     'operatorPassBadgeCountHidden': 'operator_pass_badge_count_hidden',
+    'operatorPassSince': 'operator_pass_since',
     'profileRestricted': 'profile_restricted',
     'operatorPassBadgeHidden': 'operator_pass_badge_hidden',
     'accountLimited': 'account_limited',
     'authenticatorTypes': 'authenticator_types',
     'timezonePrivacyFlags': 'timezone_privacy_flags',
     'emailBounced': 'email_bounced',
+    'mentionReplyFlags': 'mention_reply_flags',
     'mentionFlags': 'mention_flags',
     'matureContentUnlocked': 'mature_content_unlocked',
     'accountTier': 'account_tier',
@@ -287,6 +294,7 @@ Map<String, dynamic> _$UserPrivateResponseToJson(
   'system': ?instance.system,
   'flags': instance.flags,
   'mention_flags': ?instance.mentionFlags,
+  'mention_reply_flags': ?instance.mentionReplyFlags,
   'is_staff': instance.isStaff,
   'acls': instance.acls,
   'traits': instance.traits,

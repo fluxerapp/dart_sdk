@@ -49,6 +49,12 @@ GuildMemberResponse _$GuildMemberResponseFromJson(Map<String, dynamic> json) =>
             'mention_flags',
             (v) => v == null
                 ? null
+                : LegacyMentionReplyPreferences.fromJson((v as num).toInt()),
+          ),
+          mentionReplyFlags: $checkedConvert(
+            'mention_reply_flags',
+            (v) => v == null
+                ? null
                 : MentionReplyPreferences.fromJson((v as num).toInt()),
           ),
         );
@@ -60,6 +66,7 @@ GuildMemberResponse _$GuildMemberResponseFromJson(Map<String, dynamic> json) =>
         'communicationDisabledUntil': 'communication_disabled_until',
         'profileFlags': 'profile_flags',
         'mentionFlags': 'mention_flags',
+        'mentionReplyFlags': 'mention_reply_flags',
       },
     );
 
@@ -79,4 +86,5 @@ Map<String, dynamic> _$GuildMemberResponseToJson(
       ?.toIso8601String(),
   'profile_flags': ?instance.profileFlags,
   'mention_flags': ?instance.mentionFlags,
+  'mention_reply_flags': ?instance.mentionReplyFlags,
 };

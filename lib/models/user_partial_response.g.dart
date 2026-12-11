@@ -31,6 +31,12 @@ UserPartialResponse _$UserPartialResponseFromJson(Map<String, dynamic> json) =>
             'mention_flags',
             (v) => v == null
                 ? null
+                : LegacyMentionReplyPreferences.fromJson((v as num).toInt()),
+          ),
+          mentionReplyFlags: $checkedConvert(
+            'mention_reply_flags',
+            (v) => v == null
+                ? null
                 : MentionReplyPreferences.fromJson((v as num).toInt()),
           ),
         );
@@ -40,6 +46,7 @@ UserPartialResponse _$UserPartialResponseFromJson(Map<String, dynamic> json) =>
         'globalName': 'global_name',
         'avatarColor': 'avatar_color',
         'mentionFlags': 'mention_flags',
+        'mentionReplyFlags': 'mention_reply_flags',
       },
     );
 
@@ -56,4 +63,5 @@ Map<String, dynamic> _$UserPartialResponseToJson(
   'system': ?instance.system,
   'flags': instance.flags,
   'mention_flags': ?instance.mentionFlags,
+  'mention_reply_flags': ?instance.mentionReplyFlags,
 };

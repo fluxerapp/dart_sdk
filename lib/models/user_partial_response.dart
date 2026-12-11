@@ -5,6 +5,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
 import 'int32_type.dart';
+import 'legacy_mention_reply_preferences.dart';
 import 'mention_reply_preferences.dart';
 import 'public_user_flags.dart';
 import 'snowflake_string_type.dart';
@@ -24,6 +25,7 @@ class UserPartialResponse {
     this.bot,
     this.system,
     this.mentionFlags,
+    this.mentionReplyFlags,
   });
 
   factory UserPartialResponse.fromJson(Map<String, Object?> json) =>
@@ -63,9 +65,13 @@ class UserPartialResponse {
   @JsonKey(defaultValue: 0)
   final PublicUserFlags flags;
 
-  /// The user's account-wide reply mention preference. Omitted when the user has no preference set (treated as NO_PREFERENCE).
+  /// The user's account-wide reply mention preference masked to & 3 for older clients. Omitted when the user has no preference set (treated as NO_PREFERENCE).
   @JsonKey(includeIfNull: false, name: 'mention_flags')
-  final MentionReplyPreferences? mentionFlags;
+  final LegacyMentionReplyPreferences? mentionFlags;
+
+  /// The user's full account-wide reply mention preference bitfield. Omitted when the user has no preference set (treated as NO_PREFERENCE).
+  @JsonKey(includeIfNull: false, name: 'mention_reply_flags')
+  final MentionReplyPreferences? mentionReplyFlags;
 
   Map<String, Object?> toJson() => _$UserPartialResponseToJson(this);
 }
