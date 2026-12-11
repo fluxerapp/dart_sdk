@@ -386,6 +386,15 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'GuildRolePositionsRequestItem': GuildRolePositionsRequestItem.fromJson,
   'GuildRoleResponse': GuildRoleResponse.fromJson,
   'GuildRoleUpdateRequest': GuildRoleUpdateRequest.fromJson,
+  'GuildSelfAssignableRoleResponse': GuildSelfAssignableRoleResponse.fromJson,
+  'GuildSelfAssignableRoleSectionResponse':
+      GuildSelfAssignableRoleSectionResponse.fromJson,
+  'GuildSelfAssignableRoleSectionsUpdateRequest':
+      GuildSelfAssignableRoleSectionsUpdateRequest.fromJson,
+  'GuildSelfAssignableRoleSectionsUpdateRequestSections':
+      GuildSelfAssignableRoleSectionsUpdateRequestSections.fromJson,
+  'GuildSelfAssignableRoleSectionsUpdateRequestSectionsRoles':
+      GuildSelfAssignableRoleSectionsUpdateRequestSectionsRoles.fromJson,
   'GuildStageVoiceChannelCreateRequest':
       GuildStageVoiceChannelCreateRequest.fromJson,
   'GuildStageVoiceChannelCreateRequestPermissionOverwrites':
@@ -512,6 +521,16 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'MessageDsaReportFlowRequest': MessageDsaReportFlowRequest.fromJson,
   'MessageEmbedChildResponse': MessageEmbedChildResponse.fromJson,
   'MessageEmbedResponse': MessageEmbedResponse.fromJson,
+  'MessagePollResponse': MessagePollResponse.fromJson,
+  'MessagePollResponseAnswers': MessagePollResponseAnswers.fromJson,
+  'MessagePollResponseAnswersPollMedia':
+      MessagePollResponseAnswersPollMedia.fromJson,
+  'MessagePollResponseAnswersPollMediaEmoji':
+      MessagePollResponseAnswersPollMediaEmoji.fromJson,
+  'MessagePollResponseQuestion': MessagePollResponseQuestion.fromJson,
+  'MessagePollResponseResults': MessagePollResponseResults.fromJson,
+  'MessagePollResponseResultsAnswerCounts':
+      MessagePollResponseResultsAnswerCounts.fromJson,
   'MessagePurgeResponse': MessagePurgeResponse.fromJson,
   'MessageReactionResponse': MessageReactionResponse.fromJson,
   'MessageReactionResponseEmoji': MessageReactionResponseEmoji.fromJson,
@@ -674,6 +693,16 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'PlutoniumPageAssignmentResponse': PlutoniumPageAssignmentResponse.fromJson,
   'PlutoniumWithdrawRequest': PlutoniumWithdrawRequest.fromJson,
   'PlutoniumWithdrawalResponse': PlutoniumWithdrawalResponse.fromJson,
+  'PollAnswerVotersResponse': PollAnswerVotersResponse.fromJson,
+  'PollCreateRequest': PollCreateRequest.fromJson,
+  'PollCreateRequestAnswers': PollCreateRequestAnswers.fromJson,
+  'PollCreateRequestAnswersPollMedia':
+      PollCreateRequestAnswersPollMedia.fromJson,
+  'PollCreateRequestAnswersPollMediaEmoji':
+      PollCreateRequestAnswersPollMediaEmoji.fromJson,
+  'PollCreateRequestQuestion': PollCreateRequestQuestion.fromJson,
+  'PollVoteRequest': PollVoteRequest.fromJson,
+  'PollsAssignmentResponse': PollsAssignmentResponse.fromJson,
   'PreloadMessagesRequest': PreloadMessagesRequest.fromJson,
   'PremiumBillingPaymentMethodResponse':
       PremiumBillingPaymentMethodResponse.fromJson,
@@ -770,6 +799,8 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'ScheduledSwitchToListPriceResponse':
       ScheduledSwitchToListPriceResponse.fromJson,
   'SearchIndexNotReadyResponse': SearchIndexNotReadyResponse.fromJson,
+  'SelfAssignableRolesAssignmentResponse':
+      SelfAssignableRolesAssignmentResponse.fromJson,
   'SelfServeRefundEligibilityResponse':
       SelfServeRefundEligibilityResponse.fromJson,
   'SelfServeRefundResponse': SelfServeRefundResponse.fromJson,

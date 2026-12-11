@@ -10,6 +10,7 @@ import 'message_type.dart';
 import 'message_flags.dart';
 import 'message_channel_mention_response.dart';
 import 'message_embed_response.dart';
+import 'message_poll_response.dart';
 import 'message_attachment_response.dart';
 import 'message_sticker_response.dart';
 import 'channel_pin_response_message_message_reference.dart';
@@ -39,6 +40,7 @@ class ChannelPinResponseMessage {
     this.mentionChannels,
     this.users,
     this.embeds,
+    this.poll,
     this.attachments,
     this.stickers,
     this.messageReference,
@@ -116,6 +118,10 @@ class ChannelPinResponseMessage {
   /// The embeds attached to the message
   @JsonKey(includeIfNull: false)
   final List<MessageEmbedResponse>? embeds;
+
+  /// The poll attached to the message
+  @JsonKey(includeIfNull: false)
+  final MessagePollResponse? poll;
 
   /// The files attached to the message
   @JsonKey(includeIfNull: false)

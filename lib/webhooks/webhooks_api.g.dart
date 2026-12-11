@@ -287,6 +287,7 @@ class _WebhooksApi implements WebhooksApi {
     String? threadId,
     String? content,
     List<RichEmbedRequest>? embeds,
+    PollCreateRequest? poll,
     MessageReferenceRequest? messageReference,
     AllowedMentionsRequest? allowedMentions,
     String? nonce,
@@ -313,6 +314,7 @@ class _WebhooksApi implements WebhooksApi {
       _data.fields.add(MapEntry('content', content));
     }
     _data.fields.add(MapEntry('embeds', jsonEncode(embeds)));
+    _data.fields.add(MapEntry('poll', jsonEncode(poll ?? <String, dynamic>{})));
     _data.fields.add(
       MapEntry(
         'message_reference',

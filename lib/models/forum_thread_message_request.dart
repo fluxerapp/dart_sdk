@@ -8,6 +8,7 @@ import 'allowed_mentions_request.dart';
 import 'forum_thread_message_request_attachments_attachments.dart';
 import 'message_content_request.dart';
 import 'message_flags.dart';
+import 'poll_create_request.dart';
 import 'rich_embed_request.dart';
 import 'snowflake_type.dart';
 
@@ -19,6 +20,7 @@ class ForumThreadMessageRequest {
     this.flags = 0,
     this.content,
     this.embeds,
+    this.poll,
     this.attachments,
     this.allowedMentions,
     this.stickerIds,
@@ -33,6 +35,10 @@ class ForumThreadMessageRequest {
   /// Array of embed objects to include in the message
   @JsonKey(includeIfNull: false)
   final List<RichEmbedRequest>? embeds;
+
+  /// A poll to send with the message
+  @JsonKey(includeIfNull: false)
+  final PollCreateRequest? poll;
 
   /// Array of attachment objects
   @JsonKey(includeIfNull: false)

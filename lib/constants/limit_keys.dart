@@ -50,6 +50,11 @@ abstract final class LimitKeys {
   static const String maxGuilds = 'max_guilds';
   static const String maxAttachmentFileSize = 'max_attachment_file_size';
   static const String maxMessageLength = 'max_message_length';
+  static const String maxPollQuestionLength = 'max_poll_question_length';
+  static const String maxPollAnswers = 'max_poll_answers';
+  static const String maxPollAnswerLength = 'max_poll_answer_length';
+  static const String maxPollVotesPerAnswer = 'max_poll_votes_per_answer';
+  static const String maxPollDurationHours = 'max_poll_duration_hours';
   static const String maxPrivateChannelsPerUser =
       'max_private_channels_per_user';
   static const String maxReactionsPerMessage = 'max_reactions_per_message';
@@ -105,6 +110,11 @@ abstract final class LimitKeys {
     maxGuilds,
     maxAttachmentFileSize,
     maxMessageLength,
+    maxPollQuestionLength,
+    maxPollAnswers,
+    maxPollAnswerLength,
+    maxPollVotesPerAnswer,
+    maxPollDurationHours,
     maxPrivateChannelsPerUser,
     maxReactionsPerMessage,
     maxRelationships,
@@ -159,6 +169,11 @@ abstract final class LimitKeys {
     maxGuilds: LimitScope.user,
     maxAttachmentFileSize: LimitScope.both,
     maxMessageLength: LimitScope.both,
+    maxPollQuestionLength: LimitScope.both,
+    maxPollAnswers: LimitScope.both,
+    maxPollAnswerLength: LimitScope.both,
+    maxPollVotesPerAnswer: LimitScope.both,
+    maxPollDurationHours: LimitScope.both,
     maxPrivateChannelsPerUser: LimitScope.user,
     maxReactionsPerMessage: LimitScope.guild,
     maxRelationships: LimitScope.user,

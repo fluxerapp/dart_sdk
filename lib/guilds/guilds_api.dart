@@ -37,6 +37,8 @@ import '../models/guild_role_list_response.dart';
 import '../models/guild_role_positions_request.dart';
 import '../models/guild_role_response.dart';
 import '../models/guild_role_update_request.dart';
+import '../models/guild_self_assignable_role_section_list_response.dart';
+import '../models/guild_self_assignable_role_sections_update_request.dart';
 import '../models/guild_sticker_bulk_create_request.dart';
 import '../models/guild_sticker_bulk_create_response.dart';
 import '../models/guild_sticker_clone_request.dart';
@@ -353,6 +355,32 @@ abstract class GuildsApi {
     @Body() MyGuildMemberUpdateRequest? body,
   });
 
+  /// Add role to current guild member.
+  ///
+  /// Adds a self-assignable role to the current member. Fails with MISSING_PERMISSIONS for other roles unless you have MANAGE_ROLES.
+  ///
+  /// [guildId] - The ID of the guild.
+  ///
+  /// [roleId] - The ID of the role.
+  @PUT('/guilds/{guild_id}/members/@me/roles/{role_id}')
+  Future<void> addCurrentGuildMemberRole({
+    @Path('guild_id') required SnowflakeType guildId,
+    @Path('role_id') required SnowflakeType roleId,
+  });
+
+  /// Remove role from current guild member.
+  ///
+  /// Removes a self-assignable role from the current member. Fails with MISSING_PERMISSIONS for other roles unless you have MANAGE_ROLES.
+  ///
+  /// [guildId] - The ID of the guild.
+  ///
+  /// [roleId] - The ID of the role.
+  @DELETE('/guilds/{guild_id}/members/@me/roles/{role_id}')
+  Future<void> removeCurrentGuildMemberRole({
+    @Path('guild_id') required SnowflakeType guildId,
+    @Path('role_id') required SnowflakeType roleId,
+  });
+
   /// Get guild member by user ID.
   ///
   /// Returns a guild member by user ID.
@@ -513,6 +541,20 @@ abstract class GuildsApi {
   Future<void> deleteGuildRole({
     @Path('guild_id') required SnowflakeType guildId,
     @Path('role_id') required SnowflakeType roleId,
+  });
+
+  /// Update self-assignable role sections.
+  ///
+  /// Replaces the self-assignable role sections of the guild. Requires the MANAGE_GUILD and MANAGE_ROLES permissions, and either the SELF_ASSIGNABLE_ROLES feature on the guild or the self_assignable_roles experiment for the caller.
+  ///
+  /// [guildId] - The ID of the guild.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @PUT('/guilds/{guild_id}/self-assignable-roles')
+  Future<GuildSelfAssignableRoleSectionListResponse>
+  updateGuildSelfAssignableRoles({
+    @Path('guild_id') required SnowflakeType guildId,
+    @Body() required GuildSelfAssignableRoleSectionsUpdateRequest body,
   });
 
   /// Create guild sticker.

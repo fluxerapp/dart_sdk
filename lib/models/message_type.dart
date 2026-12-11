@@ -42,6 +42,8 @@ enum MessageType {
   stageRaiseHand(30),
   @JsonValue(31)
   stageTopic(31),
+  @JsonValue(46)
+  pollResult(46),
 
   /// Default value for all unparsed values, allows backward compatibility when adding new values on the backend.
   $unknown(null);

@@ -8,6 +8,7 @@ import 'message_attachment_response.dart';
 import 'message_channel_mention_response.dart';
 import 'message_embed_response.dart';
 import 'message_flags.dart';
+import 'message_poll_response.dart';
 import 'message_reaction_response.dart';
 import 'message_response_schema_call.dart';
 import 'message_response_schema_message_reference.dart';
@@ -41,6 +42,7 @@ class MessageResponseSchema {
     this.mentionChannels,
     this.users,
     this.embeds,
+    this.poll,
     this.attachments,
     this.stickers,
     this.reactions,
@@ -120,6 +122,10 @@ class MessageResponseSchema {
   /// The embeds attached to the message
   @JsonKey(includeIfNull: false)
   final List<MessageEmbedResponse>? embeds;
+
+  /// The poll attached to the message
+  @JsonKey(includeIfNull: false)
+  final MessagePollResponse? poll;
 
   /// The files attached to the message
   @JsonKey(includeIfNull: false)

@@ -15,6 +15,7 @@ import 'guild_mfa_level.dart';
 import 'guild_operations.dart';
 import 'guild_response_splash_card_alignment_splash_card_alignment.dart';
 import 'guild_role_response.dart';
+import 'guild_self_assignable_role_section_response.dart';
 import 'guild_sticker_response.dart';
 import 'guild_verification_level.dart';
 import 'int32_type.dart';
@@ -28,39 +29,40 @@ part 'guild_response.g.dart';
 @JsonSerializable()
 class GuildResponse {
   const GuildResponse({
-    required this.features,
+    required this.explicitContentFilter,
     required this.name,
-    required this.ownerId,
+    required this.badgeIds,
     required this.splashCardAlignment,
+    required this.ownerId,
     required this.id,
-    required this.contentWarningLevel,
-    required this.nsfw,
-    required this.disabledOperations,
+    required this.systemChannelFlags,
+    required this.selfAssignableRoleSections,
     required this.nsfwLevel,
-    required this.defaultMessageNotifications,
+    required this.disabledOperations,
     required this.mfaLevel,
     required this.verificationLevel,
-    required this.badgeIds,
+    required this.features,
     required this.afkTimeout,
-    required this.explicitContentFilter,
-    required this.systemChannelFlags,
-    this.systemChannelId,
+    required this.defaultMessageNotifications,
+    required this.contentWarningLevel,
+    required this.nsfw,
     this.rulesChannelId,
     this.afkChannelId,
     this.vanityUrlCode,
     this.maxStageVideoChannelUsers,
-    this.splashWidth,
     this.embedSplashHeight,
+    this.systemChannelId,
     this.embedSplashWidth,
     this.embedSplash,
     this.splashHeight,
     this.splash,
     this.bannerHeight,
+    this.contentWarningText,
     this.visiting,
     this.bannerWidth,
     this.banner,
-    this.icon,
     this.messageHistoryCutoff,
+    this.icon,
     this.permissions,
     this.roles,
     this.emojis,
@@ -71,7 +73,7 @@ class GuildResponse {
     this.approximateMemberCount,
     this.approximatePresenceCount,
     this.threadsActive,
-    this.contentWarningText,
+    this.splashWidth,
   });
 
   factory GuildResponse.fromJson(Map<String, Object?> json) =>
@@ -213,6 +215,13 @@ class GuildResponse {
   /// ISO8601 timestamp controlling how far back members without Read Message History can access messages. When null, no historical access is allowed.
   @JsonKey(includeIfNull: false, name: 'message_history_cutoff')
   final DateTime? messageHistoryCutoff;
+
+  /// Sections of roles that members can add and remove on themselves, in display order. Members can only use them while the guild has the SELF_ASSIGNABLE_ROLES_ENABLED feature
+  @JsonKey(
+    name: 'self_assignable_role_sections',
+    defaultValue: <GuildSelfAssignableRoleSectionResponse>[],
+  )
+  final List<GuildSelfAssignableRoleSectionResponse> selfAssignableRoleSections;
 
   /// The current user permissions in this guild when available
   @JsonKey(includeIfNull: false)

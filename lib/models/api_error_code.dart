@@ -41,6 +41,8 @@ enum ApiErrorCode {
   botsCannotCreateGuilds('BOTS_CANNOT_CREATE_GUILDS'),
   @JsonValue('BOTS_CANNOT_SEND_FRIEND_REQUESTS')
   botsCannotSendFriendRequests('BOTS_CANNOT_SEND_FRIEND_REQUESTS'),
+  @JsonValue('BOTS_CANNOT_VOTE')
+  botsCannotVote('BOTS_CANNOT_VOTE'),
   @JsonValue('BOT_ALREADY_IN_GUILD')
   botAlreadyInGuild('BOT_ALREADY_IN_GUILD'),
   @JsonValue('BOT_IS_PRIVATE')
@@ -57,10 +59,16 @@ enum ApiErrorCode {
   callAlreadyExists('CALL_ALREADY_EXISTS'),
   @JsonValue('CANNOT_EDIT_OTHER_USER_MESSAGE')
   cannotEditOtherUserMessage('CANNOT_EDIT_OTHER_USER_MESSAGE'),
+  @JsonValue('CANNOT_EDIT_POLL_MESSAGE')
+  cannotEditPollMessage('CANNOT_EDIT_POLL_MESSAGE'),
+  @JsonValue('CANNOT_END_OTHER_USERS_POLL')
+  cannotEndOtherUsersPoll('CANNOT_END_OTHER_USERS_POLL'),
   @JsonValue('CANNOT_EXECUTE_ON_DM')
   cannotExecuteOnDm('CANNOT_EXECUTE_ON_DM'),
   @JsonValue('CANNOT_BLOCK_SYSTEM_USER')
   cannotBlockSystemUser('CANNOT_BLOCK_SYSTEM_USER'),
+  @JsonValue('CANNOT_FORWARD_POLL')
+  cannotForwardPoll('CANNOT_FORWARD_POLL'),
   @JsonValue('CANNOT_MODIFY_SYSTEM_WEBHOOK')
   cannotModifySystemWebhook('CANNOT_MODIFY_SYSTEM_WEBHOOK'),
   @JsonValue('CANNOT_REDEEM_PLUTONIUM_WITH_VISIONARY')
@@ -73,6 +81,8 @@ enum ApiErrorCode {
   cannotReportOwnMessage('CANNOT_REPORT_OWN_MESSAGE'),
   @JsonValue('CANNOT_REPORT_YOURSELF')
   cannotReportYourself('CANNOT_REPORT_YOURSELF'),
+  @JsonValue('CANNOT_SELECT_MULTIPLE_ANSWERS')
+  cannotSelectMultipleAnswers('CANNOT_SELECT_MULTIPLE_ANSWERS'),
   @JsonValue('CANNOT_SEND_EMPTY_MESSAGE')
   cannotSendEmptyMessage('CANNOT_SEND_EMPTY_MESSAGE'),
   @JsonValue('CANNOT_SEND_FRIEND_REQUEST_TO_BLOCKED_USER')
@@ -87,6 +97,10 @@ enum ApiErrorCode {
   ),
   @JsonValue('CANNOT_SEND_MESSAGES_TO_USER')
   cannotSendMessagesToUser('CANNOT_SEND_MESSAGES_TO_USER'),
+  @JsonValue('CANNOT_SEND_POLL_IN_CHANNEL')
+  cannotSendPollInChannel('CANNOT_SEND_POLL_IN_CHANNEL'),
+  @JsonValue('CANNOT_SEND_POLL_IN_PERSONAL_NOTES')
+  cannotSendPollInPersonalNotes('CANNOT_SEND_POLL_IN_PERSONAL_NOTES'),
   @JsonValue('CANNOT_TRANSFER_OWNERSHIP_TO_BOT')
   cannotTransferOwnershipToBot('CANNOT_TRANSFER_OWNERSHIP_TO_BOT'),
   @JsonValue('CAPTCHA_REQUIRED')
@@ -191,6 +205,8 @@ enum ApiErrorCode {
   publishedMessageEditRateLimited('PUBLISHED_MESSAGE_EDIT_RATE_LIMITED'),
   @JsonValue('PURCHASE_EMAIL_VERIFICATION_REQUIRED')
   purchaseEmailVerificationRequired('PURCHASE_EMAIL_VERIFICATION_REQUIRED'),
+  @JsonValue('POLL_VOTE_EMAIL_VERIFICATION_REQUIRED')
+  pollVoteEmailVerificationRequired('POLL_VOTE_EMAIL_VERIFICATION_REQUIRED'),
   @JsonValue('REACTION_EMAIL_VERIFICATION_REQUIRED')
   reactionEmailVerificationRequired('REACTION_EMAIL_VERIFICATION_REQUIRED'),
   @JsonValue('REPORT_EMAIL_VERIFICATION_REQUIRED')
@@ -375,8 +391,12 @@ enum ApiErrorCode {
   maxPinnedThreadsInForum('MAX_PINNED_THREADS_IN_FORUM'),
   @JsonValue('MAX_INVITES')
   maxInvites('MAX_INVITES'),
+  @JsonValue('MAX_POLL_VOTES')
+  maxPollVotes('MAX_POLL_VOTES'),
   @JsonValue('MAX_REACTIONS')
   maxReactions('MAX_REACTIONS'),
+  @JsonValue('MAX_SELF_ASSIGNED_ROLES')
+  maxSelfAssignedRoles('MAX_SELF_ASSIGNED_ROLES'),
   @JsonValue('MAX_STICKERS')
   maxStickers('MAX_STICKERS'),
   @JsonValue('MAX_THREAD_MEMBERS')
@@ -417,6 +437,8 @@ enum ApiErrorCode {
   noUsersWithFluxertagExist('NO_USERS_WITH_FLUXERTAG_EXIST'),
   @JsonValue('NOT_A_BOT_APPLICATION')
   notABotApplication('NOT_A_BOT_APPLICATION'),
+  @JsonValue('NOT_A_POLL_MESSAGE')
+  notAPollMessage('NOT_A_POLL_MESSAGE'),
   @JsonValue('NOT_FRIENDS_WITH_USER')
   notFriendsWithUser('NOT_FRIENDS_WITH_USER'),
   @JsonValue('NSFW_CONTENT_AGE_RESTRICTED')
@@ -425,6 +447,10 @@ enum ApiErrorCode {
   passkeyAuthenticationFailed('PASSKEY_AUTHENTICATION_FAILED'),
   @JsonValue('PASSKEY_CONFIRMATION_REQUIRED')
   passkeyConfirmationRequired('PASSKEY_CONFIRMATION_REQUIRED'),
+  @JsonValue('POLL_EXPIRED')
+  pollExpired('POLL_EXPIRED'),
+  @JsonValue('POLLS_UNAVAILABLE')
+  pollsUnavailable('POLLS_UNAVAILABLE'),
   @JsonValue('PREMIUM_PURCHASE_BLOCKED')
   premiumPurchaseBlocked('PREMIUM_PURCHASE_BLOCKED'),
   @JsonValue('PREVIEW_MUST_BE_JPEG')
@@ -617,6 +643,8 @@ enum ApiErrorCode {
   ),
   @JsonValue('UNCLAIMED_ACCOUNT_CANNOT_ADD_REACTIONS')
   unclaimedAccountCannotAddReactions('UNCLAIMED_ACCOUNT_CANNOT_ADD_REACTIONS'),
+  @JsonValue('UNCLAIMED_ACCOUNT_CANNOT_VOTE')
+  unclaimedAccountCannotVote('UNCLAIMED_ACCOUNT_CANNOT_VOTE'),
   @JsonValue('UNCLAIMED_ACCOUNT_CANNOT_CREATE_APPLICATIONS')
   unclaimedAccountCannotCreateApplications(
     'UNCLAIMED_ACCOUNT_CANNOT_CREATE_APPLICATIONS',
@@ -679,6 +707,8 @@ enum ApiErrorCode {
   unknownMember('UNKNOWN_MEMBER'),
   @JsonValue('UNKNOWN_MESSAGE')
   unknownMessage('UNKNOWN_MESSAGE'),
+  @JsonValue('UNKNOWN_POLL_ANSWER')
+  unknownPollAnswer('UNKNOWN_POLL_ANSWER'),
   @JsonValue('UNKNOWN_ORIGIN_HANDOFF')
   unknownOriginHandoff('UNKNOWN_ORIGIN_HANDOFF'),
   @JsonValue('UNKNOWN_PASSKEY_BRIDGE')
@@ -821,6 +851,8 @@ enum ApiErrorCode {
   cannotChangeChannelType('CANNOT_CHANGE_CHANNEL_TYPE'),
   @JsonValue('STAGE_CHANNELS_UNAVAILABLE')
   stageChannelsUnavailable('STAGE_CHANNELS_UNAVAILABLE'),
+  @JsonValue('SELF_ASSIGNABLE_ROLES_UNAVAILABLE')
+  selfAssignableRolesUnavailable('SELF_ASSIGNABLE_ROLES_UNAVAILABLE'),
   @JsonValue('STAGE_CLIENT_UNSUPPORTED')
   stageClientUnsupported('STAGE_CLIENT_UNSUPPORTED'),
   @JsonValue('STAGE_UNAVAILABLE')

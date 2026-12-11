@@ -91,6 +91,12 @@ ChannelPinResponseMessage _$ChannelPinResponseMessageFromJson(
             )
             .toList(),
       ),
+      poll: $checkedConvert(
+        'poll',
+        (v) => v == null
+            ? null
+            : MessagePollResponse.fromJson(v as Map<String, dynamic>),
+      ),
       attachments: $checkedConvert(
         'attachments',
         (v) => (v as List<dynamic>?)
@@ -173,6 +179,7 @@ Map<String, dynamic> _$ChannelPinResponseMessageToJson(
   'mention_channels': ?instance.mentionChannels,
   'users': ?instance.users,
   'embeds': ?instance.embeds,
+  'poll': ?instance.poll,
   'attachments': ?instance.attachments,
   'stickers': ?instance.stickers,
   'message_reference': ?instance.messageReference,

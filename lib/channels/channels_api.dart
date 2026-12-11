@@ -30,6 +30,7 @@ import '../models/crosspost_source_response.dart';
 import '../models/followed_channel_response.dart';
 import '../models/forum_tag_request.dart';
 import '../models/forum_tag_setting_schema.dart';
+import '../models/int32_type.dart';
 import '../models/message_ack_request.dart';
 import '../models/message_content_request.dart';
 import '../models/message_flags.dart';
@@ -42,6 +43,9 @@ import '../models/object0.dart';
 import '../models/object1.dart';
 import '../models/object2.dart';
 import '../models/permission_overwrite_create_request.dart';
+import '../models/poll_answer_voters_response.dart';
+import '../models/poll_create_request.dart';
+import '../models/poll_vote_request.dart';
 import '../models/presigned_attachment_upload_request.dart';
 import '../models/presigned_attachment_upload_response.dart';
 import '../models/reaction_users_list_response.dart';
@@ -284,6 +288,9 @@ abstract class ChannelsApi {
   /// [embeds] - Array of embed objects to include in the message.
   /// Name not received - field will be skipped.
   ///
+  /// [poll] - Name not received - field will be skipped.
+  /// Name not received - field will be skipped.
+  ///
   /// [attachments] - Array of attachment objects.
   /// Name not received - field will be skipped.
   ///
@@ -313,6 +320,7 @@ abstract class ChannelsApi {
     @Part(name: 'flags') MessageFlags? flags = 0,
     @Part(name: 'content') MessageContentRequest? content,
     @Part(name: 'embeds') List<RichEmbedRequest>? embeds,
+    @Part(name: 'poll') PollCreateRequest? poll,
     @Part(name: 'attachments') List<Object0>? attachments,
     @Part(name: 'message_reference') MessageReferenceRequest? messageReference,
     @Part(name: 'allowed_mentions') AllowedMentionsRequest? allowedMentions,
@@ -721,6 +729,60 @@ abstract class ChannelsApi {
   /// [messageId] - The ID of the message.
   @DELETE('/channels/{channel_id}/pins/{message_id}')
   Future<void> unpinMessage({
+    @Path('channel_id') required SnowflakeType channelId,
+    @Path('message_id') required SnowflakeType messageId,
+  });
+
+  /// Vote on a poll.
+  ///
+  /// Replaces your votes on a poll. An empty list removes them.
+  ///
+  /// [channelId] - The ID of the channel.
+  ///
+  /// [messageId] - The ID of the message.
+  ///
+  /// [sessionId] - The session ID for synchronization.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @PUT('/channels/{channel_id}/polls/{message_id}/answers/@me')
+  Future<void> setPollVotes({
+    @Path('channel_id') required SnowflakeType channelId,
+    @Path('message_id') required SnowflakeType messageId,
+    @Body() required PollVoteRequest body,
+    @Query('session_id') String? sessionId,
+  });
+
+  /// List voters for a poll answer.
+  ///
+  /// Returns the users who voted for a poll answer. On an anonymous poll this needs MANAGE_MESSAGES or SEE_VOTES_ON_ANONYMOUS_POLLS in a guild channel and fails with MISSING_PERMISSIONS otherwise. In a DM nobody can see who voted on an anonymous poll.
+  ///
+  /// [channelId] - The ID of the channel.
+  ///
+  /// [messageId] - The ID of the message.
+  ///
+  /// [answerId] - The ID of the poll answer.
+  ///
+  /// [limit] - Maximum number of users to return (1-100).
+  ///
+  /// [after] - Get users after this user ID.
+  @GET('/channels/{channel_id}/polls/{message_id}/answers/{answer_id}')
+  Future<PollAnswerVotersResponse> listPollAnswerVoters({
+    @Path('channel_id') required SnowflakeType channelId,
+    @Path('message_id') required SnowflakeType messageId,
+    @Path('answer_id') required Int32Type answerId,
+    @Query('limit') int? limit,
+    @Query('after') SnowflakeType? after,
+  });
+
+  /// End a poll now.
+  ///
+  /// Ends a poll you sent before it expires.
+  ///
+  /// [channelId] - The ID of the channel.
+  ///
+  /// [messageId] - The ID of the message.
+  @POST('/channels/{channel_id}/polls/{message_id}/expire')
+  Future<MessageResponseSchema> endPoll({
     @Path('channel_id') required SnowflakeType channelId,
     @Path('message_id') required SnowflakeType messageId,
   });

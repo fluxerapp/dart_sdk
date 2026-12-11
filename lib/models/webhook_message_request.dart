@@ -10,6 +10,7 @@ import 'message_content_request.dart';
 import 'message_flags.dart';
 import 'message_nonce_request.dart';
 import 'message_reference_request.dart';
+import 'poll_create_request.dart';
 import 'rich_embed_request.dart';
 import 'snowflake_type.dart';
 
@@ -21,6 +22,7 @@ class WebhookMessageRequest {
     this.flags = 0,
     this.content,
     this.embeds,
+    this.poll,
     this.messageReference,
     this.allowedMentions,
     this.nonce,
@@ -43,6 +45,10 @@ class WebhookMessageRequest {
   /// Array of embed objects to include in the message
   @JsonKey(includeIfNull: false)
   final List<RichEmbedRequest>? embeds;
+
+  /// A poll to send with the message
+  @JsonKey(includeIfNull: false)
+  final PollCreateRequest? poll;
 
   /// Reference to another message (for replies or forwards)
   @JsonKey(includeIfNull: false, name: 'message_reference')

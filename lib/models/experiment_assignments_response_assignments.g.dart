@@ -50,6 +50,20 @@ _$ExperimentAssignmentsResponseAssignmentsFromJson(
             ? null
             : GuildVisitsAssignmentResponse.fromJson(v as Map<String, dynamic>),
       ),
+      selfAssignableRoles: $checkedConvert(
+        'self_assignable_roles',
+        (v) => v == null
+            ? null
+            : SelfAssignableRolesAssignmentResponse.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
+      polls: $checkedConvert(
+        'polls',
+        (v) => v == null
+            ? null
+            : PollsAssignmentResponse.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -59,6 +73,7 @@ _$ExperimentAssignmentsResponseAssignmentsFromJson(
     'plutoniumPage': 'plutonium_page',
     'voiceP2p': 'voice_p2p',
     'guildVisits': 'guild_visits',
+    'selfAssignableRoles': 'self_assignable_roles',
   },
 );
 
@@ -70,4 +85,6 @@ Map<String, dynamic> _$ExperimentAssignmentsResponseAssignmentsToJson(
   'plutonium_page': ?instance.plutoniumPage,
   'voice_p2p': ?instance.voiceP2p,
   'guild_visits': ?instance.guildVisits,
+  'self_assignable_roles': ?instance.selfAssignableRoles,
+  'polls': ?instance.polls,
 };

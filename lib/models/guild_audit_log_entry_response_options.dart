@@ -18,6 +18,7 @@ class GuildAuditLogEntryResponseOptions {
     this.messageId,
     this.membersRemoved,
     this.roleName,
+    this.selfAssignable,
     this.type,
     this.inviterId,
     this.maxAge,
@@ -65,6 +66,10 @@ class GuildAuditLogEntryResponseOptions {
   /// Name of the role when the entry was written
   @JsonKey(includeIfNull: false, name: 'role_name')
   final String? roleName;
+
+  /// Whether the member added or removed the role themselves through self-assignable role sections, present only when true
+  @JsonKey(includeIfNull: false, name: 'self_assignable')
+  final bool? selfAssignable;
 
   /// Channel type for CHANNEL_CREATE, CHANNEL_UPDATE and CHANNEL_DELETE. Overwrite target type (0 role, 1 member) for CHANNEL_OVERWRITE_*
   @JsonKey(includeIfNull: false)

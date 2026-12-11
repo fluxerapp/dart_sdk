@@ -21,6 +21,12 @@ WebhookMessageRequest _$WebhookMessageRequestFromJson(
             ?.map((e) => RichEmbedRequest.fromJson(e as Map<String, dynamic>))
             .toList(),
       ),
+      poll: $checkedConvert(
+        'poll',
+        (v) => v == null
+            ? null
+            : PollCreateRequest.fromJson(v as Map<String, dynamic>),
+      ),
       messageReference: $checkedConvert(
         'message_reference',
         (v) => v == null
@@ -79,6 +85,7 @@ Map<String, dynamic> _$WebhookMessageRequestToJson(
 ) => <String, dynamic>{
   'content': ?instance.content,
   'embeds': ?instance.embeds,
+  'poll': ?instance.poll,
   'message_reference': ?instance.messageReference,
   'allowed_mentions': ?instance.allowedMentions,
   'flags': instance.flags,

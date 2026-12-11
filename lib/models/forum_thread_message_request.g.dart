@@ -21,6 +21,12 @@ ForumThreadMessageRequest _$ForumThreadMessageRequestFromJson(
             ?.map((e) => RichEmbedRequest.fromJson(e as Map<String, dynamic>))
             .toList(),
       ),
+      poll: $checkedConvert(
+        'poll',
+        (v) => v == null
+            ? null
+            : PollCreateRequest.fromJson(v as Map<String, dynamic>),
+      ),
       attachments: $checkedConvert(
         'attachments',
         (v) => (v as List<dynamic>?)
@@ -55,6 +61,7 @@ Map<String, dynamic> _$ForumThreadMessageRequestToJson(
 ) => <String, dynamic>{
   'content': ?instance.content,
   'embeds': ?instance.embeds,
+  'poll': ?instance.poll,
   'attachments': ?instance.attachments,
   'allowed_mentions': ?instance.allowedMentions,
   'flags': instance.flags,

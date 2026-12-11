@@ -18,6 +18,7 @@ import '../models/message_nonce_request.dart';
 import '../models/message_reference_request.dart';
 import '../models/message_response_schema.dart';
 import '../models/object3.dart';
+import '../models/poll_create_request.dart';
 import '../models/rich_embed_request.dart';
 import '../models/slack_webhook_request.dart';
 import '../models/slack_webhook_response.dart';
@@ -161,6 +162,9 @@ abstract class WebhooksApi {
   /// [embeds] - Array of embed objects to include in the message.
   /// Name not received - field will be skipped.
   ///
+  /// [poll] - Name not received - field will be skipped.
+  /// Name not received - field will be skipped.
+  ///
   /// [messageReference] - Name not received - field will be skipped.
   /// Name not received - field will be skipped.
   ///
@@ -203,6 +207,7 @@ abstract class WebhooksApi {
     @Query('thread_id') String? threadId,
     @Part(name: 'content') MessageContentRequest? content,
     @Part(name: 'embeds') List<RichEmbedRequest>? embeds,
+    @Part(name: 'poll') PollCreateRequest? poll,
     @Part(name: 'message_reference') MessageReferenceRequest? messageReference,
     @Part(name: 'allowed_mentions') AllowedMentionsRequest? allowedMentions,
     @Part(name: 'nonce') MessageNonceRequest? nonce,
