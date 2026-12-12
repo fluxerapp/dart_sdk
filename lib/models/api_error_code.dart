@@ -143,6 +143,8 @@ enum ApiErrorCode {
   discoveryApplicationAlreadyReviewed('DISCOVERY_APPLICATION_ALREADY_REVIEWED'),
   @JsonValue('DISCOVERY_APPLICATION_NOT_FOUND')
   discoveryApplicationNotFound('DISCOVERY_APPLICATION_NOT_FOUND'),
+  @JsonValue('DISCOVERY_APPLICATIONS_PAUSED')
+  discoveryApplicationsPaused('DISCOVERY_APPLICATIONS_PAUSED'),
   @JsonValue('DISCOVERY_DISABLED')
   discoveryDisabled('DISCOVERY_DISABLED'),
   @JsonValue('DISCOVERY_INSUFFICIENT_MEMBERS')

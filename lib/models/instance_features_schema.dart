@@ -28,6 +28,7 @@ class InstanceFeaturesSchema {
     required this.phoneVerificationEnabled,
     this.proxyAttachmentsThroughApi,
     this.discoveryEnabled,
+    this.discoveryApplicationsPaused,
     this.desktopModulesEnabled,
     this.accountDeletionGracePeriodHours,
     this.accountIdentity,
@@ -85,6 +86,10 @@ class InstanceFeaturesSchema {
   /// Whether the Explore community directory is available. Missing means true
   @JsonKey(includeIfNull: false, name: 'discovery_enabled')
   final bool? discoveryEnabled;
+
+  /// Whether new applications to Explore and edits to listings are paused. Listed communities stay listed and can still withdraw. Missing means false
+  @JsonKey(includeIfNull: false, name: 'discovery_applications_paused')
+  final bool? discoveryApplicationsPaused;
 
   /// Whether desktop clients may load downloadable modules
   @JsonKey(includeIfNull: false, name: 'desktop_modules_enabled')

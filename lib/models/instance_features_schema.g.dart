@@ -47,6 +47,10 @@ InstanceFeaturesSchema _$InstanceFeaturesSchemaFromJson(
         (v) => v as bool?,
       ),
       discoveryEnabled: $checkedConvert('discovery_enabled', (v) => v as bool?),
+      discoveryApplicationsPaused: $checkedConvert(
+        'discovery_applications_paused',
+        (v) => v as bool?,
+      ),
       desktopModulesEnabled: $checkedConvert(
         'desktop_modules_enabled',
         (v) => v as bool?,
@@ -108,6 +112,7 @@ InstanceFeaturesSchema _$InstanceFeaturesSchemaFromJson(
     'phoneVerificationEnabled': 'phone_verification_enabled',
     'proxyAttachmentsThroughApi': 'proxy_attachments_through_api',
     'discoveryEnabled': 'discovery_enabled',
+    'discoveryApplicationsPaused': 'discovery_applications_paused',
     'desktopModulesEnabled': 'desktop_modules_enabled',
     'accountDeletionGracePeriodHours': 'account_deletion_grace_period_hours',
     'accountIdentity': 'account_identity',
@@ -137,6 +142,7 @@ Map<String, dynamic> _$InstanceFeaturesSchemaToJson(
   'emails_enabled': instance.emailsEnabled,
   'phone_verification_enabled': instance.phoneVerificationEnabled,
   'discovery_enabled': ?instance.discoveryEnabled,
+  'discovery_applications_paused': ?instance.discoveryApplicationsPaused,
   'desktop_modules_enabled': ?instance.desktopModulesEnabled,
   'account_deletion_grace_period_hours':
       ?instance.accountDeletionGracePeriodHours,
