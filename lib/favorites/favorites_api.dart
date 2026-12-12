@@ -106,6 +106,12 @@ abstract class FavoritesApi {
   @GET('/users/@me/favorites/state')
   Future<FavoritesStateResponse> getFavoritesState();
 
+  /// Favorite an uploaded file.
+  ///
+  /// Favorites a file from your device. The request body is the file itself, with its type in Content-Type and an optional URL-encoded name in X-Filename. The file must be an image, GIF, video or audio file, and the usual attachment size limit applies. Fluxer keeps the file. Uploading a file that is already a favorite returns that favorite with status 200.
+  @POST('/users/@me/favorites/upload')
+  Future<FavoriteItemResponse> uploadFavoriteItem();
+
   /// Get a favorite.
   ///
   /// Returns one favorite or bookmarked message.
