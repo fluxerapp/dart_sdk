@@ -159,6 +159,7 @@ class GatewayConnection {
         ZstdStreamDecoder.defaultMaxDecompressedMessageSize,
     String? initialGuildId,
     int flags = 0,
+    List<String> ignoredEvents = const <String>[],
     Future<void> Function(String name, Future<void> Function() body)?
     traceAsync,
     void Function(String name, void Function() body)? traceSync,
@@ -174,6 +175,7 @@ class GatewayConnection {
        _maxDecompressedMessageSize = maxDecompressedMessageSize,
        _initialGuildId = initialGuildId,
        _flags = flags,
+       _ignoredEvents = ignoredEvents,
        _traceAsync = traceAsync,
        _traceSync = traceSync,
        _properties =
@@ -195,6 +197,7 @@ class GatewayConnection {
   final String? _gatewayUrlOverride;
   final String? _initialGuildId;
   final int _flags;
+  final List<String> _ignoredEvents;
   final Future<void> Function(String name, Future<void> Function() body)?
   _traceAsync;
   final void Function(String name, void Function() body)? _traceSync;
@@ -1008,6 +1011,9 @@ class GatewayConnection {
       }
       if (_flags != 0) {
         payload['flags'] = _flags;
+      }
+      if (_ignoredEvents.isNotEmpty) {
+        payload['ignored_events'] = _ignoredEvents;
       }
       final String? initialGuildId = _initialGuildId;
       if (initialGuildId != null && initialGuildId.isNotEmpty) {

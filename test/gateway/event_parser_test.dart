@@ -1878,6 +1878,190 @@ void main() {
     });
   });
 
+  group('Favorites', () {
+    Map<String, Object?> favoriteJson(String id, {String kind = 'gif'}) =>
+        <String, Object?>{
+          'id': id,
+          'kind': kind,
+          'name': 'Cat',
+          'alt_text': null,
+          'tags': <String>['cat'],
+          'url': 'https://cdn.example.com/$id.gif',
+          'proxy_url': null,
+          'width': 320,
+          'height': 240,
+          'duration': null,
+          'content_type': 'image/gif',
+          'content_hash': null,
+          'placeholder': null,
+          'nsfw': false,
+          'is_gifv': true,
+          'media': null,
+          'source': <String, Object?>{
+            'type': 'provider',
+            'channel_id': null,
+            'message_id': null,
+            'attachment_id': null,
+            'embed_index': null,
+            'embed_media': null,
+            'provider': 'klipy',
+            'slug': 'cat-1',
+            'url': 'https://klipy.com/gifs/cat-1',
+          },
+          'send_as': 'link',
+          'status': 'ready',
+          'stored': false,
+          'size': 0,
+          'favorited_at': '2026-12-01T10:00:00.000Z',
+          'last_used_at': null,
+        };
+
+    Map<String, Object?> bookmarkJson(String id) => <String, Object?>{
+      'id': id,
+      'kind': 'message',
+      'name': null,
+      'tags': <String>[],
+      'saved_at': '2026-12-01T10:00:00.000Z',
+      'snapshot_at': null,
+      'snapshot': 'full',
+      'snapshot_source': 'save',
+      'source': <String, Object?>{
+        'type': 'message',
+        'guild_id': null,
+        'channel_id': '10',
+        'message_id': '20',
+      },
+      'available': true,
+      'message': null,
+      'origin': <String, Object?>{
+        'kind': 'dm',
+        'guild': null,
+        'channel': <String, Object?>{'id': '10', 'name': null, 'type': 1},
+        'thread_parent': null,
+        'recipients': <Object?>[],
+      },
+    };
+
+    test('FAVORITE_ITEM_CREATE → FavoriteItemCreateEvent', () {
+      final event = parser.parse('FAVORITE_ITEM_CREATE', {
+        'item': favoriteJson('5'),
+        'version': '77',
+        'nonce': 'n1',
+      });
+
+      expect(event, isA<FavoriteItemCreateEvent>());
+      final e = event as FavoriteItemCreateEvent;
+      expect(e.item.id, '5');
+      expect(e.item.source.slug, 'cat-1');
+      expect(e.version, '77');
+      expect(e.nonce, 'n1');
+    });
+
+    test(
+      'FAVORITE_ITEM_CREATE with a bookmark → SavedMessageItemCreateEvent',
+      () {
+        final event = parser.parse('FAVORITE_ITEM_CREATE', {
+          'item': bookmarkJson('9'),
+        });
+
+        expect(event, isA<SavedMessageItemCreateEvent>());
+        expect(
+          (event as SavedMessageItemCreateEvent).item.source.messageId,
+          '20',
+        );
+      },
+    );
+
+    test('FAVORITE_ITEM_UPDATE splits media and bookmarks', () {
+      expect(
+        parser.parse('FAVORITE_ITEM_UPDATE', {
+          'item': favoriteJson('5'),
+          'version': '78',
+        }),
+        isA<FavoriteItemUpdateEvent>(),
+      );
+      expect(
+        parser.parse('FAVORITE_ITEM_UPDATE', {'item': bookmarkJson('9')}),
+        isA<SavedMessageItemUpdateEvent>(),
+      );
+    });
+
+    test('FAVORITE_ITEMS_UPDATE → FavoriteItemsUpdateEvent', () {
+      final event = parser.parse('FAVORITE_ITEMS_UPDATE', {
+        'items': [favoriteJson('5'), favoriteJson('6', kind: 'image')],
+        'version': 79,
+      });
+
+      expect(event, isA<FavoriteItemsUpdateEvent>());
+      final e = event as FavoriteItemsUpdateEvent;
+      expect(e.items.map((item) => item.id), ['5', '6']);
+      expect(e.version, '79');
+    });
+
+    test('FAVORITE_ITEM_DELETE → FavoriteItemDeleteEvent', () {
+      final event = parser.parse('FAVORITE_ITEM_DELETE', {
+        'item_ids': ['5', '6'],
+        'version': '80',
+      });
+
+      expect(event, isA<FavoriteItemDeleteEvent>());
+      final e = event as FavoriteItemDeleteEvent;
+      expect(e.itemIds, ['5', '6']);
+      expect(e.version, '80');
+    });
+
+    test(
+      'FAVORITE_ITEM_DELETE for bookmarks → SavedMessageItemDeleteEvent',
+      () {
+        final event = parser.parse('FAVORITE_ITEM_DELETE', {
+          'kind': 'message',
+          'item_ids': ['9'],
+          'message_ids': ['20'],
+          'resync': false,
+        });
+
+        expect(event, isA<SavedMessageItemDeleteEvent>());
+        final e = event as SavedMessageItemDeleteEvent;
+        expect(e.itemIds, ['9']);
+        expect(e.messageIds, ['20']);
+        expect(e.resync, isFalse);
+      },
+    );
+
+    test('FAVORITES_STATE_UPDATE → FavoritesStateUpdateEvent', () {
+      final event = parser.parse('FAVORITES_STATE_UPDATE', {
+        'version': '81',
+        'mode': 'server',
+        'total': 9000,
+        'ram_limit': 5000,
+        'ready': true,
+        'resync': true,
+      });
+
+      expect(event, isA<FavoritesStateUpdateEvent>());
+      final e = event as FavoritesStateUpdateEvent;
+      expect(e.state.version, '81');
+      expect(e.state.total, 9000);
+      expect(e.resync, isTrue);
+    });
+
+    test('READY keeps the favorites state', () {
+      final event = parser.parse('READY', {
+        'session_id': 'sess-test',
+        'user': <String, Object?>{'id': '42', 'username': 'fav'},
+        'favorites': <String, Object?>{
+          'version': '82',
+          'mode': 'local',
+          'total': 3,
+          'ram_limit': 5000,
+          'ready': true,
+        },
+      });
+
+      expect((event as ReadyEvent).favorites?.version, '82');
+    });
+  });
+
   group('Unknown / fallback', () {
     test('Unknown event type → UnknownGatewayEvent', () {
       final data = <String, Object?>{'foo': 'bar'};

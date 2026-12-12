@@ -115,6 +115,7 @@ class FluxerWorkerApi {
     String? after,
     String? around,
     String? limit = '50',
+    bool withSaved = false,
   }) => _fetch(
     'GET',
     '/channels/$channelId/messages',
@@ -124,6 +125,7 @@ class FluxerWorkerApi {
       'after': after,
       'around': around,
       'limit': limit,
+      if (withSaved) 'with_saved': 'true',
     },
   );
 

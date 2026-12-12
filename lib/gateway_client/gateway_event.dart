@@ -1,6 +1,8 @@
 import 'package:fluxer_dart/gateway_client/gateway_types.dart';
 import 'package:fluxer_dart/models/channel_response.dart';
 import 'package:fluxer_dart/models/channel_type.dart';
+import 'package:fluxer_dart/models/favorite_item_response.dart';
+import 'package:fluxer_dart/models/favorites_state_response.dart';
 import 'package:fluxer_dart/models/guild_emoji_response.dart';
 import 'package:fluxer_dart/models/guild_member_response.dart';
 import 'package:fluxer_dart/models/guild_role_response.dart';
@@ -8,6 +10,7 @@ import 'package:fluxer_dart/models/guild_sticker_response.dart';
 import 'package:fluxer_dart/models/message_response_schema.dart';
 import 'package:fluxer_dart/models/operator_pass_passes_response.dart';
 import 'package:fluxer_dart/models/relationship_response.dart';
+import 'package:fluxer_dart/models/saved_message_item_response.dart';
 import 'package:fluxer_dart/models/thread_member_response.dart';
 import 'package:fluxer_dart/models/user_partial_response.dart';
 import 'package:fluxer_dart/models/user_private_response.dart';
@@ -44,6 +47,7 @@ class ReadyEvent extends GatewayEvent {
     this.droppedItems = 0,
     this.prepared,
     this.stageChannels = false,
+    this.favorites,
   });
 
   final String sessionId;
@@ -70,6 +74,7 @@ class ReadyEvent extends GatewayEvent {
   final int droppedItems;
   final Object? prepared;
   final bool stageChannels;
+  final FavoritesStateResponse? favorites;
 
   ReadyEvent withPrepared(Object? prepared) => ReadyEvent(
     sessionId: sessionId,
@@ -95,6 +100,7 @@ class ReadyEvent extends GatewayEvent {
     droppedItems: droppedItems,
     prepared: prepared,
     stageChannels: stageChannels,
+    favorites: favorites,
   );
 }
 
@@ -1008,6 +1014,66 @@ class FavoriteMemeDeleteEvent extends GatewayEvent {
   const FavoriteMemeDeleteEvent({required this.id});
 
   final String id;
+}
+
+class FavoriteItemCreateEvent extends GatewayEvent {
+  const FavoriteItemCreateEvent({required this.item, this.version, this.nonce});
+
+  final FavoriteItemResponse item;
+  final String? version;
+  final String? nonce;
+}
+
+class FavoriteItemUpdateEvent extends GatewayEvent {
+  const FavoriteItemUpdateEvent({required this.item, this.version});
+
+  final FavoriteItemResponse item;
+  final String? version;
+}
+
+class FavoriteItemsUpdateEvent extends GatewayEvent {
+  const FavoriteItemsUpdateEvent({required this.items, this.version});
+
+  final List<FavoriteItemResponse> items;
+  final String? version;
+}
+
+class FavoriteItemDeleteEvent extends GatewayEvent {
+  const FavoriteItemDeleteEvent({required this.itemIds, this.version});
+
+  final List<String> itemIds;
+  final String? version;
+}
+
+class SavedMessageItemCreateEvent extends GatewayEvent {
+  const SavedMessageItemCreateEvent({required this.item});
+
+  final SavedMessageItemResponse item;
+}
+
+class SavedMessageItemUpdateEvent extends GatewayEvent {
+  const SavedMessageItemUpdateEvent({required this.item});
+
+  final SavedMessageItemResponse item;
+}
+
+class SavedMessageItemDeleteEvent extends GatewayEvent {
+  const SavedMessageItemDeleteEvent({
+    required this.itemIds,
+    required this.messageIds,
+    this.resync = false,
+  });
+
+  final List<String> itemIds;
+  final List<String> messageIds;
+  final bool resync;
+}
+
+class FavoritesStateUpdateEvent extends GatewayEvent {
+  const FavoritesStateUpdateEvent({required this.state, this.resync = false});
+
+  final FavoritesStateResponse state;
+  final bool resync;
 }
 
 class SessionsReplaceEvent extends GatewayEvent {
