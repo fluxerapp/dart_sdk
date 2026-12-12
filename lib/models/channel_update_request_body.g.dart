@@ -59,6 +59,10 @@ ChannelUpdateRequestBodyVariant1 _$ChannelUpdateRequestBodyVariant1FromJson(
       ),
       rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
       rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
+      moderatorsSeeAnonymousVotes: $checkedConvert(
+        'moderators_see_anonymous_votes',
+        (v) => v as bool?,
+      ),
       name: $checkedConvert('name', (v) => v as String?),
       type: $checkedConvert('type', (v) => v as num?),
     );
@@ -76,6 +80,7 @@ ChannelUpdateRequestBodyVariant1 _$ChannelUpdateRequestBodyVariant1FromJson(
     'ownerId': 'owner_id',
     'rtcRegion': 'rtc_region',
     'rtcP2p': 'rtc_p2p',
+    'moderatorsSeeAnonymousVotes': 'moderators_see_anonymous_votes',
   },
 );
 
@@ -99,6 +104,7 @@ Map<String, dynamic> _$ChannelUpdateRequestBodyVariant1ToJson(
   'nicks': ?instance.nicks,
   'rtc_region': ?instance.rtcRegion,
   'rtc_p2p': ?instance.rtcP2p,
+  'moderators_see_anonymous_votes': ?instance.moderatorsSeeAnonymousVotes,
   'name': ?instance.name,
   'type': ?instance.type,
 };
@@ -156,6 +162,10 @@ ChannelUpdateRequestBodyVariant2 _$ChannelUpdateRequestBodyVariant2FromJson(
       ),
       rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
       rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
+      moderatorsSeeAnonymousVotes: $checkedConvert(
+        'moderators_see_anonymous_votes',
+        (v) => v as bool?,
+      ),
       name: $checkedConvert('name', (v) => v as String?),
       type: $checkedConvert('type', (v) => v as num?),
     );
@@ -173,6 +183,7 @@ ChannelUpdateRequestBodyVariant2 _$ChannelUpdateRequestBodyVariant2FromJson(
     'ownerId': 'owner_id',
     'rtcRegion': 'rtc_region',
     'rtcP2p': 'rtc_p2p',
+    'moderatorsSeeAnonymousVotes': 'moderators_see_anonymous_votes',
   },
 );
 
@@ -196,6 +207,7 @@ Map<String, dynamic> _$ChannelUpdateRequestBodyVariant2ToJson(
   'nicks': ?instance.nicks,
   'rtc_region': ?instance.rtcRegion,
   'rtc_p2p': ?instance.rtcP2p,
+  'moderators_see_anonymous_votes': ?instance.moderatorsSeeAnonymousVotes,
   'name': ?instance.name,
   'type': ?instance.type,
 };
@@ -253,6 +265,10 @@ ChannelUpdateRequestBodyVariant3 _$ChannelUpdateRequestBodyVariant3FromJson(
       ),
       rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
       rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
+      moderatorsSeeAnonymousVotes: $checkedConvert(
+        'moderators_see_anonymous_votes',
+        (v) => v as bool?,
+      ),
       name: $checkedConvert('name', (v) => v as String?),
     );
     return val;
@@ -269,6 +285,7 @@ ChannelUpdateRequestBodyVariant3 _$ChannelUpdateRequestBodyVariant3FromJson(
     'ownerId': 'owner_id',
     'rtcRegion': 'rtc_region',
     'rtcP2p': 'rtc_p2p',
+    'moderatorsSeeAnonymousVotes': 'moderators_see_anonymous_votes',
   },
 );
 
@@ -292,6 +309,7 @@ Map<String, dynamic> _$ChannelUpdateRequestBodyVariant3ToJson(
   'nicks': ?instance.nicks,
   'rtc_region': ?instance.rtcRegion,
   'rtc_p2p': ?instance.rtcP2p,
+  'moderators_see_anonymous_votes': ?instance.moderatorsSeeAnonymousVotes,
   'name': ?instance.name,
 };
 
@@ -348,6 +366,10 @@ ChannelUpdateRequestBodyVariant4 _$ChannelUpdateRequestBodyVariant4FromJson(
       ),
       rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
       rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
+      moderatorsSeeAnonymousVotes: $checkedConvert(
+        'moderators_see_anonymous_votes',
+        (v) => v as bool?,
+      ),
       name: $checkedConvert('name', (v) => v as String?),
     );
     return val;
@@ -364,6 +386,7 @@ ChannelUpdateRequestBodyVariant4 _$ChannelUpdateRequestBodyVariant4FromJson(
     'ownerId': 'owner_id',
     'rtcRegion': 'rtc_region',
     'rtcP2p': 'rtc_p2p',
+    'moderatorsSeeAnonymousVotes': 'moderators_see_anonymous_votes',
   },
 );
 
@@ -387,6 +410,7 @@ Map<String, dynamic> _$ChannelUpdateRequestBodyVariant4ToJson(
   'nicks': ?instance.nicks,
   'rtc_region': ?instance.rtcRegion,
   'rtc_p2p': ?instance.rtcP2p,
+  'moderators_see_anonymous_votes': ?instance.moderatorsSeeAnonymousVotes,
   'name': ?instance.name,
 };
 
@@ -443,6 +467,10 @@ ChannelUpdateRequestBodyVariant5 _$ChannelUpdateRequestBodyVariant5FromJson(
       ),
       rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
       rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
+      moderatorsSeeAnonymousVotes: $checkedConvert(
+        'moderators_see_anonymous_votes',
+        (v) => v as bool?,
+      ),
       name: $checkedConvert('name', (v) => v as String?),
     );
     return val;
@@ -459,6 +487,7 @@ ChannelUpdateRequestBodyVariant5 _$ChannelUpdateRequestBodyVariant5FromJson(
     'ownerId': 'owner_id',
     'rtcRegion': 'rtc_region',
     'rtcP2p': 'rtc_p2p',
+    'moderatorsSeeAnonymousVotes': 'moderators_see_anonymous_votes',
   },
 );
 
@@ -482,6 +511,7 @@ Map<String, dynamic> _$ChannelUpdateRequestBodyVariant5ToJson(
   'nicks': ?instance.nicks,
   'rtc_region': ?instance.rtcRegion,
   'rtc_p2p': ?instance.rtcP2p,
+  'moderators_see_anonymous_votes': ?instance.moderatorsSeeAnonymousVotes,
   'name': ?instance.name,
 };
 
@@ -538,6 +568,10 @@ ChannelUpdateRequestBodyVariant6 _$ChannelUpdateRequestBodyVariant6FromJson(
       ),
       rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
       rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
+      moderatorsSeeAnonymousVotes: $checkedConvert(
+        'moderators_see_anonymous_votes',
+        (v) => v as bool?,
+      ),
       name: $checkedConvert('name', (v) => v as String?),
     );
     return val;
@@ -554,6 +588,7 @@ ChannelUpdateRequestBodyVariant6 _$ChannelUpdateRequestBodyVariant6FromJson(
     'ownerId': 'owner_id',
     'rtcRegion': 'rtc_region',
     'rtcP2p': 'rtc_p2p',
+    'moderatorsSeeAnonymousVotes': 'moderators_see_anonymous_votes',
   },
 );
 
@@ -577,6 +612,7 @@ Map<String, dynamic> _$ChannelUpdateRequestBodyVariant6ToJson(
   'nicks': ?instance.nicks,
   'rtc_region': ?instance.rtcRegion,
   'rtc_p2p': ?instance.rtcP2p,
+  'moderators_see_anonymous_votes': ?instance.moderatorsSeeAnonymousVotes,
   'name': ?instance.name,
 };
 
@@ -791,6 +827,10 @@ _$ChannelUpdateRequestBodyChannelUpdateForumRequestBodyFromJson(
       ),
       rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
       rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
+      moderatorsSeeAnonymousVotes: $checkedConvert(
+        'moderators_see_anonymous_votes',
+        (v) => v as bool?,
+      ),
       name: $checkedConvert('name', (v) => v as String?),
       defaultAutoArchiveDuration: $checkedConvert(
         'default_auto_archive_duration',
@@ -847,6 +887,7 @@ _$ChannelUpdateRequestBodyChannelUpdateForumRequestBodyFromJson(
     'ownerId': 'owner_id',
     'rtcRegion': 'rtc_region',
     'rtcP2p': 'rtc_p2p',
+    'moderatorsSeeAnonymousVotes': 'moderators_see_anonymous_votes',
     'defaultAutoArchiveDuration': 'default_auto_archive_duration',
     'defaultThreadRateLimitPerUser': 'default_thread_rate_limit_per_user',
     'availableTags': 'available_tags',
@@ -878,6 +919,7 @@ _$ChannelUpdateRequestBodyChannelUpdateForumRequestBodyToJson(
   'nicks': ?instance.nicks,
   'rtc_region': ?instance.rtcRegion,
   'rtc_p2p': ?instance.rtcP2p,
+  'moderators_see_anonymous_votes': ?instance.moderatorsSeeAnonymousVotes,
   'name': ?instance.name,
   'default_auto_archive_duration': ?instance.defaultAutoArchiveDuration,
   'default_thread_rate_limit_per_user': ?instance.defaultThreadRateLimitPerUser,
@@ -942,6 +984,10 @@ _$ChannelUpdateRequestBodyChannelUpdateMediaRequestBodyFromJson(
       ),
       rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
       rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
+      moderatorsSeeAnonymousVotes: $checkedConvert(
+        'moderators_see_anonymous_votes',
+        (v) => v as bool?,
+      ),
       name: $checkedConvert('name', (v) => v as String?),
       defaultAutoArchiveDuration: $checkedConvert(
         'default_auto_archive_duration',
@@ -993,6 +1039,7 @@ _$ChannelUpdateRequestBodyChannelUpdateMediaRequestBodyFromJson(
     'ownerId': 'owner_id',
     'rtcRegion': 'rtc_region',
     'rtcP2p': 'rtc_p2p',
+    'moderatorsSeeAnonymousVotes': 'moderators_see_anonymous_votes',
     'defaultAutoArchiveDuration': 'default_auto_archive_duration',
     'defaultThreadRateLimitPerUser': 'default_thread_rate_limit_per_user',
     'availableTags': 'available_tags',
@@ -1023,6 +1070,7 @@ _$ChannelUpdateRequestBodyChannelUpdateMediaRequestBodyToJson(
   'nicks': ?instance.nicks,
   'rtc_region': ?instance.rtcRegion,
   'rtc_p2p': ?instance.rtcP2p,
+  'moderators_see_anonymous_votes': ?instance.moderatorsSeeAnonymousVotes,
   'name': ?instance.name,
   'default_auto_archive_duration': ?instance.defaultAutoArchiveDuration,
   'default_thread_rate_limit_per_user': ?instance.defaultThreadRateLimitPerUser,

@@ -110,6 +110,8 @@ class ChannelUpdateRequestBodyVariant1 {
   final String? rtcRegion;
   @JsonKey(includeIfNull: false, name: 'rtc_p2p')
   final bool? rtcP2p;
+  @JsonKey(includeIfNull: false, name: 'moderators_see_anonymous_votes')
+  final bool? moderatorsSeeAnonymousVotes;
   @JsonKey(includeIfNull: false)
   final String? name;
   @JsonKey(includeIfNull: false)
@@ -133,6 +135,7 @@ class ChannelUpdateRequestBodyVariant1 {
     this.nicks,
     this.rtcRegion,
     this.rtcP2p,
+    this.moderatorsSeeAnonymousVotes,
     this.name,
     this.type,
   });
@@ -182,6 +185,8 @@ class ChannelUpdateRequestBodyVariant2 {
   final String? rtcRegion;
   @JsonKey(includeIfNull: false, name: 'rtc_p2p')
   final bool? rtcP2p;
+  @JsonKey(includeIfNull: false, name: 'moderators_see_anonymous_votes')
+  final bool? moderatorsSeeAnonymousVotes;
   @JsonKey(includeIfNull: false)
   final String? name;
   @JsonKey(includeIfNull: false)
@@ -205,6 +210,7 @@ class ChannelUpdateRequestBodyVariant2 {
     this.nicks,
     this.rtcRegion,
     this.rtcP2p,
+    this.moderatorsSeeAnonymousVotes,
     this.name,
     this.type,
   });
@@ -254,6 +260,8 @@ class ChannelUpdateRequestBodyVariant3 {
   final String? rtcRegion;
   @JsonKey(includeIfNull: false, name: 'rtc_p2p')
   final bool? rtcP2p;
+  @JsonKey(includeIfNull: false, name: 'moderators_see_anonymous_votes')
+  final bool? moderatorsSeeAnonymousVotes;
   @JsonKey(includeIfNull: false)
   final String? name;
 
@@ -275,6 +283,7 @@ class ChannelUpdateRequestBodyVariant3 {
     this.nicks,
     this.rtcRegion,
     this.rtcP2p,
+    this.moderatorsSeeAnonymousVotes,
     this.name,
   });
 
@@ -323,6 +332,8 @@ class ChannelUpdateRequestBodyVariant4 {
   final String? rtcRegion;
   @JsonKey(includeIfNull: false, name: 'rtc_p2p')
   final bool? rtcP2p;
+  @JsonKey(includeIfNull: false, name: 'moderators_see_anonymous_votes')
+  final bool? moderatorsSeeAnonymousVotes;
   @JsonKey(includeIfNull: false)
   final String? name;
 
@@ -344,6 +355,7 @@ class ChannelUpdateRequestBodyVariant4 {
     this.nicks,
     this.rtcRegion,
     this.rtcP2p,
+    this.moderatorsSeeAnonymousVotes,
     this.name,
   });
 
@@ -392,6 +404,8 @@ class ChannelUpdateRequestBodyVariant5 {
   final String? rtcRegion;
   @JsonKey(includeIfNull: false, name: 'rtc_p2p')
   final bool? rtcP2p;
+  @JsonKey(includeIfNull: false, name: 'moderators_see_anonymous_votes')
+  final bool? moderatorsSeeAnonymousVotes;
   @JsonKey(includeIfNull: false)
   final String? name;
 
@@ -413,6 +427,7 @@ class ChannelUpdateRequestBodyVariant5 {
     this.nicks,
     this.rtcRegion,
     this.rtcP2p,
+    this.moderatorsSeeAnonymousVotes,
     this.name,
   });
 
@@ -461,6 +476,8 @@ class ChannelUpdateRequestBodyVariant6 {
   final String? rtcRegion;
   @JsonKey(includeIfNull: false, name: 'rtc_p2p')
   final bool? rtcP2p;
+  @JsonKey(includeIfNull: false, name: 'moderators_see_anonymous_votes')
+  final bool? moderatorsSeeAnonymousVotes;
   @JsonKey(includeIfNull: false)
   final String? name;
 
@@ -482,6 +499,7 @@ class ChannelUpdateRequestBodyVariant6 {
     this.nicks,
     this.rtcRegion,
     this.rtcP2p,
+    this.moderatorsSeeAnonymousVotes,
     this.name,
   });
 
@@ -661,6 +679,8 @@ class ChannelUpdateRequestBodyChannelUpdateForumRequestBody {
   final String? rtcRegion;
   @JsonKey(includeIfNull: false, name: 'rtc_p2p')
   final bool? rtcP2p;
+  @JsonKey(includeIfNull: false, name: 'moderators_see_anonymous_votes')
+  final bool? moderatorsSeeAnonymousVotes;
   @JsonKey(includeIfNull: false)
   final String? name;
   @JsonKey(includeIfNull: false, name: 'default_auto_archive_duration')
@@ -698,6 +718,7 @@ class ChannelUpdateRequestBodyChannelUpdateForumRequestBody {
     this.nicks,
     this.rtcRegion,
     this.rtcP2p,
+    this.moderatorsSeeAnonymousVotes,
     this.name,
     this.defaultAutoArchiveDuration,
     this.defaultThreadRateLimitPerUser,
@@ -754,6 +775,8 @@ class ChannelUpdateRequestBodyChannelUpdateMediaRequestBody {
   final String? rtcRegion;
   @JsonKey(includeIfNull: false, name: 'rtc_p2p')
   final bool? rtcP2p;
+  @JsonKey(includeIfNull: false, name: 'moderators_see_anonymous_votes')
+  final bool? moderatorsSeeAnonymousVotes;
   @JsonKey(includeIfNull: false)
   final String? name;
   @JsonKey(includeIfNull: false, name: 'default_auto_archive_duration')
@@ -789,6 +812,7 @@ class ChannelUpdateRequestBodyChannelUpdateMediaRequestBody {
     this.nicks,
     this.rtcRegion,
     this.rtcP2p,
+    this.moderatorsSeeAnonymousVotes,
     this.name,
     this.defaultAutoArchiveDuration,
     this.defaultThreadRateLimitPerUser,

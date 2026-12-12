@@ -771,7 +771,7 @@ abstract class ChannelsApi {
 
   /// List voters for a poll answer.
   ///
-  /// Returns the users who voted for a poll answer. On an anonymous poll this needs MANAGE_MESSAGES or SEE_VOTES_ON_ANONYMOUS_POLLS in a guild channel and fails with MISSING_PERMISSIONS otherwise. In a DM nobody can see who voted on an anonymous poll.
+  /// Returns the users who voted for a poll answer. It fails with MISSING_PERMISSIONS while results_visibility hides the counts from you. On an anonymous poll it works only when moderators_see_votes is true and you have SEE_VOTES_ON_ANONYMOUS_POLLS in the channel, and fails with MISSING_PERMISSIONS for everyone else.
   ///
   /// [channelId] - The ID of the channel.
   ///

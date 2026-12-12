@@ -30,6 +30,12 @@ PollCreateRequest _$PollCreateRequestFromJson(Map<String, dynamic> json) =>
                     .toList() ??
                 [],
           ),
+          resultsVisibility: $checkedConvert(
+            'results_visibility',
+            (v) => v == null
+                ? null
+                : PollResultsVisibilityInput.fromJson((v as num).toInt()),
+          ),
           duration: $checkedConvert(
             'duration',
             (v) => (v as num?)?.toInt() ?? 24,
@@ -54,6 +60,7 @@ PollCreateRequest _$PollCreateRequestFromJson(Map<String, dynamic> json) =>
         return val;
       },
       fieldKeyMap: const {
+        'resultsVisibility': 'results_visibility',
         'allowMultiselect': 'allow_multiselect',
         'anonymousVoting': 'anonymous_voting',
         'layoutType': 'layout_type',
@@ -67,5 +74,6 @@ Map<String, dynamic> _$PollCreateRequestToJson(PollCreateRequest instance) =>
       'duration': instance.duration,
       'allow_multiselect': instance.allowMultiselect,
       'anonymous_voting': instance.anonymousVoting,
+      'results_visibility': ?instance.resultsVisibility,
       'layout_type': instance.layoutType,
     };

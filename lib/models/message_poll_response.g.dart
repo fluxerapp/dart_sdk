@@ -43,6 +43,16 @@ MessagePollResponse _$MessagePollResponseFromJson(
         'anonymous_voting',
         (v) => v as bool? ?? false,
       ),
+      moderatorsSeeVotes: $checkedConvert(
+        'moderators_see_votes',
+        (v) => v as bool? ?? false,
+      ),
+      resultsVisibility: $checkedConvert(
+        'results_visibility',
+        (v) => v == null
+            ? PollResultsVisibility.$unknown
+            : PollResultsVisibility.fromJson((v as num).toInt()),
+      ),
       layoutType: $checkedConvert(
         'layout_type',
         (v) => (v as num?)?.toInt() ?? 0,
@@ -59,6 +69,8 @@ MessagePollResponse _$MessagePollResponseFromJson(
   fieldKeyMap: const {
     'allowMultiselect': 'allow_multiselect',
     'anonymousVoting': 'anonymous_voting',
+    'moderatorsSeeVotes': 'moderators_see_votes',
+    'resultsVisibility': 'results_visibility',
     'layoutType': 'layout_type',
   },
 );
@@ -71,6 +83,8 @@ Map<String, dynamic> _$MessagePollResponseToJson(
   'expiry': instance.expiry.toIso8601String(),
   'allow_multiselect': instance.allowMultiselect,
   'anonymous_voting': instance.anonymousVoting,
+  'moderators_see_votes': instance.moderatorsSeeVotes,
+  'results_visibility': instance.resultsVisibility,
   'layout_type': instance.layoutType,
   'results': ?instance.results,
 };

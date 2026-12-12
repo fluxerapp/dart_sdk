@@ -23,7 +23,7 @@ class ChannelResponse {
   const ChannelResponse({
     required this.id,
     required this.type,
-    this.rtcRegion,
+    this.rtcP2p,
     this.topic,
     this.url,
     this.icon,
@@ -34,8 +34,9 @@ class ChannelResponse {
     this.bitrate,
     this.userLimit,
     this.voiceConnectionLimit,
+    this.rtcRegion,
     this.name,
-    this.rtcP2p,
+    this.moderatorsSeeAnonymousVotes,
     this.lastMessageId,
     this.lastPinTimestamp,
     this.permissionOverwrites,
@@ -123,6 +124,10 @@ class ChannelResponse {
   /// Whether calls in the voice channel connect participants directly instead of through a voice server
   @JsonKey(includeIfNull: false, name: 'rtc_p2p')
   final bool? rtcP2p;
+
+  /// Whether members with SEE_VOTES_ON_ANONYMOUS_POLLS can see who voted on anonymous polls posted in this channel from now on
+  @JsonKey(includeIfNull: false, name: 'moderators_see_anonymous_votes')
+  final bool? moderatorsSeeAnonymousVotes;
 
   /// The ID of the last message sent in this channel
   @JsonKey(includeIfNull: false, name: 'last_message_id')

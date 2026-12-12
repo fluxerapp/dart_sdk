@@ -27,6 +27,7 @@ class ChannelUpdateMediaRequestBody {
     this.contentWarningLevel,
     this.nicks,
     this.rtcP2p,
+    this.moderatorsSeeAnonymousVotes,
     this.availableTags,
     this.flags,
     JsonNullable<String> topic = const JsonNullable<String>.undefined(),
@@ -136,6 +137,7 @@ class ChannelUpdateMediaRequestBody {
     this.nicks,
     this.rtcRegionValue,
     this.rtcP2p,
+    this.moderatorsSeeAnonymousVotes,
     this.nameValue,
     this.defaultAutoArchiveDurationValue,
     this.defaultThreadRateLimitPerUserValue,
@@ -235,6 +237,7 @@ class ChannelUpdateMediaRequestBody {
           ? JsonNullable<String>.of(value.rtcRegionValue)
           : const JsonNullable<String>.undefined(),
       rtcP2p: value.rtcP2p,
+      moderatorsSeeAnonymousVotes: value.moderatorsSeeAnonymousVotes,
       name: json.containsKey('name')
           ? JsonNullable<String>.of(value.nameValue)
           : const JsonNullable<String>.undefined(),
@@ -280,6 +283,10 @@ class ChannelUpdateMediaRequestBody {
   /// Whether calls in the voice channel connect participants directly instead of through a voice server
   @JsonKey(includeIfNull: false, name: 'rtc_p2p')
   final bool? rtcP2p;
+
+  /// Whether members with SEE_VOTES_ON_ANONYMOUS_POLLS can see who voted on anonymous polls posted in this channel from now on. Polls already posted keep their setting
+  @JsonKey(includeIfNull: false, name: 'moderators_see_anonymous_votes')
+  final bool? moderatorsSeeAnonymousVotes;
 
   /// Tags that can be applied to posts (max 20)
   @JsonKey(includeIfNull: false, name: 'available_tags')

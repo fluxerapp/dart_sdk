@@ -20,7 +20,7 @@ ChannelResponse _$ChannelResponseFromJson(
             ? ChannelType.$unknown
             : ChannelType.fromJson((v as num).toInt()),
       ),
-      rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
+      rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
       topic: $checkedConvert('topic', (v) => v as String?),
       url: $checkedConvert('url', (v) => v as String?),
       icon: $checkedConvert('icon', (v) => v as String?),
@@ -34,8 +34,12 @@ ChannelResponse _$ChannelResponseFromJson(
         'voice_connection_limit',
         (v) => (v as num?)?.toInt(),
       ),
+      rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
       name: $checkedConvert('name', (v) => v as String?),
-      rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
+      moderatorsSeeAnonymousVotes: $checkedConvert(
+        'moderators_see_anonymous_votes',
+        (v) => v as bool?,
+      ),
       lastMessageId: $checkedConvert(
         'last_message_id',
         (v) => v as SnowflakeStringType?,
@@ -156,13 +160,14 @@ ChannelResponse _$ChannelResponseFromJson(
     return val;
   },
   fieldKeyMap: const {
-    'rtcRegion': 'rtc_region',
+    'rtcP2p': 'rtc_p2p',
     'ownerId': 'owner_id',
     'guildId': 'guild_id',
     'parentId': 'parent_id',
     'userLimit': 'user_limit',
     'voiceConnectionLimit': 'voice_connection_limit',
-    'rtcP2p': 'rtc_p2p',
+    'rtcRegion': 'rtc_region',
+    'moderatorsSeeAnonymousVotes': 'moderators_see_anonymous_votes',
     'lastMessageId': 'last_message_id',
     'lastPinTimestamp': 'last_pin_timestamp',
     'permissionOverwrites': 'permission_overwrites',
@@ -204,6 +209,7 @@ Map<String, dynamic> _$ChannelResponseToJson(
   'voice_connection_limit': ?instance.voiceConnectionLimit,
   'rtc_region': ?instance.rtcRegion,
   'rtc_p2p': ?instance.rtcP2p,
+  'moderators_see_anonymous_votes': ?instance.moderatorsSeeAnonymousVotes,
   'last_message_id': ?instance.lastMessageId,
   'last_pin_timestamp': ?instance.lastPinTimestamp?.toIso8601String(),
   'permission_overwrites': ?instance.permissionOverwrites,

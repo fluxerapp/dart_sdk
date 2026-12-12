@@ -61,6 +61,10 @@ ChannelUpdateMediaRequestBody _$ChannelUpdateMediaRequestBodyFromJson(
       ),
       rtcRegionValue: $checkedConvert('rtc_region', (v) => v as String?),
       rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
+      moderatorsSeeAnonymousVotes: $checkedConvert(
+        'moderators_see_anonymous_votes',
+        (v) => v as bool?,
+      ),
       nameValue: $checkedConvert('name', (v) => v as String?),
       defaultAutoArchiveDurationValue: $checkedConvert(
         'default_auto_archive_duration',
@@ -117,6 +121,7 @@ ChannelUpdateMediaRequestBody _$ChannelUpdateMediaRequestBodyFromJson(
     'ownerIdValue': 'owner_id',
     'rtcRegionValue': 'rtc_region',
     'rtcP2p': 'rtc_p2p',
+    'moderatorsSeeAnonymousVotes': 'moderators_see_anonymous_votes',
     'nameValue': 'name',
     'defaultAutoArchiveDurationValue': 'default_auto_archive_duration',
     'defaultThreadRateLimitPerUserValue': 'default_thread_rate_limit_per_user',
@@ -134,6 +139,7 @@ Map<String, dynamic> _$ChannelUpdateMediaRequestBodyToJson(
   'content_warning_level': ?instance.contentWarningLevel,
   'nicks': ?instance.nicks,
   'rtc_p2p': ?instance.rtcP2p,
+  'moderators_see_anonymous_votes': ?instance.moderatorsSeeAnonymousVotes,
   'available_tags': ?instance.availableTags,
   'flags': ?instance.flags,
   'topic': ?instance.topicValue,
