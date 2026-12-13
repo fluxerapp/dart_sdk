@@ -965,6 +965,23 @@ void main() {
       expect(e.guildId, isNull);
     });
 
+    test(
+      'MESSAGE_POLL_VOTE_ADD keeps votes on hidden results without an answer',
+      () {
+        final event = parser.parse('MESSAGE_POLL_VOTE_ADD', <String, Object?>{
+          'channel_id': '200',
+          'message_id': '400',
+          'guild_id': '300',
+        });
+
+        expect(event, isA<MessagePollVoteAddEvent>());
+        final e = event as MessagePollVoteAddEvent;
+        expect(e.messageId, '400');
+        expect(e.vote.userId, isNull);
+        expect(e.vote.answerId, isNull);
+      },
+    );
+
     test('MESSAGE_POLL_VOTE_*_MANY → batched vote events', () {
       final data = <String, Object?>{
         'channel_id': '200',
@@ -972,6 +989,7 @@ void main() {
         'votes': [
           {'user_id': '100', 'answer_id': 1},
           {'user_id': null, 'answer_id': 3},
+          <String, Object?>{},
         ],
       };
 
@@ -982,9 +1000,9 @@ void main() {
           parser.parse('MESSAGE_POLL_VOTE_REMOVE_MANY', data)
               as MessagePollVoteRemoveManyEvent;
 
-      expect(added.votes.map((v) => v.answerId), [1, 3]);
-      expect(added.votes.map((v) => v.userId), ['100', null]);
-      expect(removed.votes.map((v) => v.answerId), [1, 3]);
+      expect(added.votes.map((v) => v.answerId), [1, 3, null]);
+      expect(added.votes.map((v) => v.userId), ['100', null, null]);
+      expect(removed.votes.map((v) => v.answerId), [1, 3, null]);
     });
 
     test('MESSAGE_POLL_OWN_VOTES_UPDATE → MessagePollOwnVotesUpdateEvent', () {
@@ -999,6 +1017,59 @@ void main() {
 
       expect(event, isA<MessagePollOwnVotesUpdateEvent>());
       expect((event as MessagePollOwnVotesUpdateEvent).answerIds, [1, 4]);
+    });
+  });
+
+  group('Guild audit log and rate limits', () {
+    test('GUILD_AUDIT_LOG_ENTRY_CREATE → GuildAuditLogEntryCreateEvent', () {
+      final event = parser
+          .parse('GUILD_AUDIT_LOG_ENTRY_CREATE', <String, Object?>{
+            'guild_id': '300',
+            'id': '900',
+            'action_type': 22,
+            'user_id': '100',
+            'target_id': '200',
+            'reason': 'spam',
+          });
+
+      expect(event, isA<GuildAuditLogEntryCreateEvent>());
+      final e = event as GuildAuditLogEntryCreateEvent;
+      expect(e.guildId, '300');
+      expect(e.entry.id, '900');
+      expect(e.entry.userId, '100');
+      expect(e.entry.targetId, '200');
+      expect(e.entry.reason, 'spam');
+      expect(e.entry.options, isNull);
+      expect(e.entry.changes, isNull);
+    });
+
+    test('RATE_LIMITED → RateLimitedEvent', () {
+      final event = parser.parse('RATE_LIMITED', <String, Object?>{
+        'opcode': 8,
+        'retry_after': 12.5,
+        'meta': <String, Object?>{'guild_id': '300', 'nonce': 'n1'},
+      });
+
+      expect(event, isA<RateLimitedEvent>());
+      final e = event as RateLimitedEvent;
+      expect(e.opcode, 8);
+      expect(e.retryAfter, const Duration(milliseconds: 12500));
+      expect(e.guildId, '300');
+      expect(e.nonce, 'n1');
+    });
+
+    test('RATE_LIMITED on identify has empty meta', () {
+      final event =
+          parser.parse('RATE_LIMITED', <String, Object?>{
+                'opcode': 2,
+                'retry_after': 3,
+                'meta': <String, Object?>{},
+              })
+              as RateLimitedEvent;
+
+      expect(event.opcode, 2);
+      expect(event.retryAfter, const Duration(seconds: 3));
+      expect(event.guildId, isNull);
     });
   });
 

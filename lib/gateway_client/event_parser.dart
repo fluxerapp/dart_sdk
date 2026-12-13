@@ -2,6 +2,7 @@ import 'package:fluxer_dart/models/channel_response.dart';
 import 'package:fluxer_dart/models/channel_type.dart';
 import 'package:fluxer_dart/models/favorite_item_response.dart';
 import 'package:fluxer_dart/models/favorites_state_response.dart';
+import 'package:fluxer_dart/models/guild_audit_log_entry_response.dart';
 import 'package:fluxer_dart/models/guild_emoji_response.dart';
 import 'package:fluxer_dart/models/guild_member_response.dart';
 import 'package:fluxer_dart/models/guild_role_response.dart';
@@ -324,6 +325,21 @@ class EventParser {
         'GUILD_BAN_ADD' => GuildBanAddEvent(
           guildId: data['guild_id'] as String,
           userId: (data['user'] as Map)['id'] as String,
+        ),
+        'GUILD_AUDIT_LOG_ENTRY_CREATE' => GuildAuditLogEntryCreateEvent(
+          guildId: data['guild_id'] as String,
+          entry: GuildAuditLogEntryResponse.fromJson(
+            data.cast<String, Object?>(),
+          ),
+        ),
+        'RATE_LIMITED' => RateLimitedEvent(
+          opcode: (data['opcode'] as num).toInt(),
+          retryAfter: Duration(
+            microseconds: ((data['retry_after'] as num) * 1000000).round(),
+          ),
+          meta:
+              (data['meta'] as Map?)?.cast<String, Object?>() ??
+              const <String, Object?>{},
         ),
         'GUILD_BAN_REMOVE' => GuildBanRemoveEvent(
           guildId: data['guild_id'] as String,

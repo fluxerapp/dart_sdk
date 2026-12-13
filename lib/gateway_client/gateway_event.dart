@@ -3,6 +3,7 @@ import 'package:fluxer_dart/models/channel_response.dart';
 import 'package:fluxer_dart/models/channel_type.dart';
 import 'package:fluxer_dart/models/favorite_item_response.dart';
 import 'package:fluxer_dart/models/favorites_state_response.dart';
+import 'package:fluxer_dart/models/guild_audit_log_entry_response.dart';
 import 'package:fluxer_dart/models/guild_emoji_response.dart';
 import 'package:fluxer_dart/models/guild_member_response.dart';
 import 'package:fluxer_dart/models/guild_role_response.dart';
@@ -328,14 +329,14 @@ class MessageReactionAddManyEvent extends GatewayEvent {
 }
 
 class GatewayPollVote {
-  const GatewayPollVote({required this.answerId, this.userId});
+  const GatewayPollVote({this.answerId, this.userId});
 
-  final int answerId;
+  final int? answerId;
   final String? userId;
 
   factory GatewayPollVote.fromJson(Map<String, dynamic> json) {
     return GatewayPollVote(
-      answerId: (json['answer_id'] as num).toInt(),
+      answerId: (json['answer_id'] as num?)?.toInt(),
       userId: json['user_id'] as String?,
     );
   }
@@ -631,6 +632,32 @@ class GuildBanAddEvent extends GatewayEvent {
 
   final String guildId;
   final String userId;
+}
+
+class GuildAuditLogEntryCreateEvent extends GatewayEvent {
+  const GuildAuditLogEntryCreateEvent({
+    required this.guildId,
+    required this.entry,
+  });
+
+  final String guildId;
+  final GuildAuditLogEntryResponse entry;
+}
+
+class RateLimitedEvent extends GatewayEvent {
+  const RateLimitedEvent({
+    required this.opcode,
+    required this.retryAfter,
+    this.meta = const <String, Object?>{},
+  });
+
+  final int opcode;
+  final Duration retryAfter;
+  final Map<String, Object?> meta;
+
+  String? get guildId => meta['guild_id'] as String?;
+
+  String? get nonce => meta['nonce'] as String?;
 }
 
 class GuildBanRemoveEvent extends GatewayEvent {
