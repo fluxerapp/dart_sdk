@@ -63,7 +63,7 @@ class SavedMessageItemResponse {
   @JsonKey(defaultValue: _$missingSavedMessageItemResponseSource)
   final SavedMessageItemResponseSource source;
 
-  /// Whether the message can still be opened. Never says why when it cannot
+  /// Whether the viewer can open the message now. A closed DM still counts. Never says why when it cannot
   @JsonKey(defaultValue: false)
   final bool available;
 

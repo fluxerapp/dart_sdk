@@ -8,7 +8,7 @@ import 'saved_message_item_response_origin_kind_kind.dart';
 import 'saved_message_item_response_origin_guild.dart';
 import 'saved_message_item_response_origin_channel.dart';
 import 'saved_message_item_response_origin_thread_parent.dart';
-import 'saved_message_item_response_origin_recipients.dart';
+import 'user_partial_response.dart';
 
 part 'saved_message_item_response_origin.g.dart';
 
@@ -33,8 +33,10 @@ class SavedMessageItemResponseOrigin {
   final SavedMessageItemResponseOriginChannel channel;
   @JsonKey(includeIfNull: true, name: 'thread_parent')
   final SavedMessageItemResponseOriginThreadParent? threadParent;
+
+  /// The other people in a DM or group DM as they are now, without the viewer. Null for community channels
   @JsonKey(includeIfNull: true)
-  final List<SavedMessageItemResponseOriginRecipients>? recipients;
+  final List<UserPartialResponse>? recipients;
 
   Map<String, Object?> toJson() => _$SavedMessageItemResponseOriginToJson(this);
 }

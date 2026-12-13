@@ -843,8 +843,6 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
       SavedMessageItemResponseOriginChannel.fromJson,
   'SavedMessageItemResponseOriginGuild':
       SavedMessageItemResponseOriginGuild.fromJson,
-  'SavedMessageItemResponseOriginRecipients':
-      SavedMessageItemResponseOriginRecipients.fromJson,
   'SavedMessageItemResponseOriginThreadParent':
       SavedMessageItemResponseOriginThreadParent.fromJson,
   'SavedMessageItemResponseSource': SavedMessageItemResponseSource.fromJson,

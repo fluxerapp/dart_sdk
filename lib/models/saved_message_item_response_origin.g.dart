@@ -43,11 +43,7 @@ SavedMessageItemResponseOrigin _$SavedMessageItemResponseOriginFromJson(
     recipients: $checkedConvert(
       'recipients',
       (v) => (v as List<dynamic>?)
-          ?.map(
-            (e) => SavedMessageItemResponseOriginRecipients.fromJson(
-              e as Map<String, dynamic>,
-            ),
-          )
+          ?.map((e) => UserPartialResponse.fromJson(e as Map<String, dynamic>))
           .toList(),
     ),
   );

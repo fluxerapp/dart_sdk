@@ -920,7 +920,6 @@ export 'models/saved_message_item_response_message.dart';
 export 'models/saved_message_item_response_origin_guild.dart';
 export 'models/saved_message_item_response_origin_channel.dart';
 export 'models/saved_message_item_response_origin_thread_parent.dart';
-export 'models/saved_message_item_response_origin_recipients.dart';
 export 'models/saved_message_item_response_origin.dart';
 export 'models/favorite_item_request_source_source.dart';
 export 'models/favorite_item_request_preview.dart';
