@@ -152,10 +152,12 @@ class FluxerWorkerApi {
 
   Future<MessageSearchOutcome> searchMessages({
     GlobalSearchMessagesRequest? body,
+    bool withSaved = false,
   }) => _fetch(
     'POST',
     '/search/messages',
     parseMessageSearch,
+    queryParameters: <String, dynamic>{if (withSaved) 'with_saved': 'true'},
     data: <String, dynamic>{...?body?.toJson()},
   );
 
