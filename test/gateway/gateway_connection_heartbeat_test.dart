@@ -1,3 +1,4 @@
+import 'package:fluxer_dart/gateway_client/gateway_connection.dart';
 import 'package:fluxer_dart/gateway_client/gateway_opcodes.dart';
 import 'package:test/test.dart';
 
@@ -58,5 +59,40 @@ void main() {
     final DateTime next = await nextHeartbeat(2);
 
     expect(next.difference(requested).inMilliseconds, greaterThan(780));
+  });
+
+  test(
+    'a slow READY outlives unanswered heartbeats until the grace ends',
+    () async {
+      DateTime clock = DateTime.utc(2026, 10, 11);
+      final FakeGateway slow = FakeGateway(now: () => clock);
+      addTearDown(slow.connection.dispose);
+      await slow.connection.connect();
+      slow.socket.hello(heartbeatIntervalMs: 500);
+
+      await waitFor(
+        () =>
+            slow.socket.sentOps
+                .where((int op) => op == GatewayOpcodes.heartbeat)
+                .length >=
+            3,
+      );
+      expect(slow.sockets, hasLength(1));
+
+      clock = clock.add(kGatewaySlowReadyGrace);
+      await waitFor(() => slow.sockets.length == 2);
+      expect(slow.sockets.first.clientCloseCode, 4000);
+    },
+  );
+
+  test('a connected socket still dies on an unanswered heartbeat', () async {
+    await gateway.connection.connect();
+    gateway.socket
+      ..hello(heartbeatIntervalMs: 500)
+      ..readyDispatch();
+
+    await waitFor(() => gateway.sockets.length == 2);
+
+    expect(gateway.sockets.first.clientCloseCode, 4000);
   });
 }

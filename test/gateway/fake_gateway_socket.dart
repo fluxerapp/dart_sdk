@@ -7,6 +7,9 @@ import 'package:fluxer_dart/gateway_client/gateway_opcodes.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 class FakeGatewaySocket implements WebSocketChannel {
+  FakeGatewaySocket({Future<void>? ready})
+    : ready = ready ?? Future<void>.value();
+
   final StreamController<Object?> _incoming = StreamController<Object?>();
   late final FakeGatewaySink _sink = FakeGatewaySink();
   int? _closeCode;
@@ -28,7 +31,7 @@ class FakeGatewaySocket implements WebSocketChannel {
   String? get protocol => null;
 
   @override
-  Future<void> get ready => Future<void>.value();
+  final Future<void> ready;
 
   @override
   Stream<Object?> get stream => _incoming.stream;
@@ -112,6 +115,8 @@ class FakeGateway {
   FakeGateway({
     double jitter = 0.5,
     Duration? resumeResponseTimeout,
+    Duration helloTimeout = const Duration(seconds: 20),
+    Future<void> Function(int index)? handshake,
     DateTime Function()? now,
     GatewayReadyPreparer? prepareReady,
   }) {
@@ -123,10 +128,13 @@ class FakeGateway {
       nextJitter: () => jitter,
       resumeResponseTimeout:
           resumeResponseTimeout ?? const Duration(seconds: 15),
+      helloTimeout: helloTimeout,
       now: now,
       prepareReady: prepareReady,
       openSocket: (Uri uri, {Map<String, String>? headers}) {
-        final FakeGatewaySocket socket = FakeGatewaySocket();
+        final FakeGatewaySocket socket = FakeGatewaySocket(
+          ready: handshake?.call(sockets.length),
+        );
         sockets.add(socket);
         return socket;
       },

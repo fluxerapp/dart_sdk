@@ -1,7 +1,7 @@
 class SessionManager {
   SessionManager({DateTime Function()? now}) : _now = now ?? DateTime.now;
 
-  static const Duration resumeWindow = Duration(seconds: 55);
+  static const Duration resumeWindow = Duration(minutes: 3);
 
   final DateTime Function() _now;
   String? _sessionId;

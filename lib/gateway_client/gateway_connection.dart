@@ -27,6 +27,8 @@ const double kGatewayReconnectJitterFactor = 0.25;
 const Duration kGatewayLivenessTimeout = Duration(seconds: 3);
 const int kGatewayWorkerFrameBytes = 32 * 1024;
 const int kGatewayMaxReadyParseFailures = 3;
+const int kGatewayMaxDroppedResumes = 3;
+const Duration kGatewaySlowReadyGrace = Duration(seconds: 75);
 
 final Converter<List<int>, Object?> _utf8JsonDecoder = utf8.decoder.fuse(
   json.decoder,
@@ -166,6 +168,7 @@ class GatewayConnection {
     double Function()? nextJitter,
     GatewaySocketConnect? openSocket,
     Duration resumeResponseTimeout = const Duration(seconds: 15),
+    Duration helloTimeout = const Duration(seconds: 20),
     DateTime Function()? now,
     GatewayReadyPreparer? prepareReady,
   }) : _token = token,
@@ -189,7 +192,9 @@ class GatewayConnection {
        _nextJitter = nextJitter ?? Random().nextDouble,
        _openSocket = openSocket ?? openGatewayWebSocket,
        _resumeResponseTimeout = resumeResponseTimeout,
+       _helloTimeout = helloTimeout,
        _prepareReady = prepareReady,
+       _now = now ?? DateTime.now,
        _session = SessionManager(now: now);
 
   String _token;
@@ -208,6 +213,8 @@ class GatewayConnection {
   final double Function() _nextJitter;
   final GatewaySocketConnect _openSocket;
   final Duration _resumeResponseTimeout;
+  final Duration _helloTimeout;
+  final DateTime Function() _now;
   final GatewayReadyPreparer? _prepareReady;
 
   final SessionManager _session;
@@ -233,6 +240,9 @@ class GatewayConnection {
   Timer? _reconnectTimer;
   Timer? _invalidSessionTimer;
   Timer? _resumeTimer;
+  Timer? _helloTimer;
+  DateTime? _identifiedAt;
+  int _consecutiveDroppedResumes = 0;
   Completer<void>? _livenessAck;
   Future<void>? _connectInFlight;
   DateTime? _lastReconnectScheduledAt;
@@ -270,12 +280,18 @@ class GatewayConnection {
     compressionNegotiated: _compressionNegotiated,
   );
 
-  bool get isLikelyStale => computeIsLikelyStale(
-    lastAckAt: _session.lastAckAt,
-    heartbeatInterval: _lastHeartbeatInterval,
-    connectedAt: _connectedAt,
-    now: DateTime.now(),
-  );
+  bool get isLikelyStale {
+    final DateTime? ackAt = _session.lastAckAt;
+    final DateTime? connectedAt = _connectedAt;
+    final bool ackIsFromThisSocket =
+        ackAt != null && (connectedAt == null || ackAt.isAfter(connectedAt));
+    return computeIsLikelyStale(
+      lastAckAt: ackIsFromThisSocket ? ackAt : null,
+      heartbeatInterval: _lastHeartbeatInterval,
+      connectedAt: connectedAt,
+      now: _now(),
+    );
+  }
 
   static bool computeIsLikelyStale({
     required DateTime? lastAckAt,
@@ -324,6 +340,7 @@ class GatewayConnection {
     _heartbeat ??= HeartbeatManager(
       onSendHeartbeat: _sendHeartbeat,
       onTimeout: _onHeartbeatTimeout,
+      toleratesMissingAck: () => _isReceivingReady,
     );
     try {
       await _traceAsyncPhase('gateway.ws.open', () async {
@@ -364,6 +381,11 @@ class GatewayConnection {
     await connect();
   }
 
+  Future<void> restartConnect() {
+    _connectInFlight = null;
+    return reconnectNow();
+  }
+
   void invalidateSession() {
     if (_disposed) {
       return;
@@ -377,6 +399,7 @@ class GatewayConnection {
 
   Future<void> _closeTransport() async {
     _cancelResumeTimer();
+    _cancelHelloTimer();
     _heartbeat?.stop();
     await _subscription?.cancel();
     _subscription = null;
@@ -430,7 +453,8 @@ class GatewayConnection {
     _reconnectSuspended = true;
     _cancelReconnectTimer();
     _reconnectAttempts = 0;
-    await _closeTransport();
+    _connectedAt = null;
+    await _tearDownSocket();
     _setState(GatewayState.disconnected);
   }
 
@@ -690,9 +714,13 @@ class GatewayConnection {
     final wsUrl = Uri.parse(
       '$url?v=1&encoding=json&compress=$_activeCompress$streamQuery',
     );
+    final WebSocketChannel channel = _openSocket(
+      wsUrl,
+      headers: _webSocketHeaders(),
+    );
+    _channel = channel;
     try {
-      _channel = _openSocket(wsUrl, headers: _webSocketHeaders());
-      await _channel!.ready.timeout(
+      await channel.ready.timeout(
         webSocketReadyTimeout,
         onTimeout: () {
           throw TimeoutException(
@@ -701,19 +729,25 @@ class GatewayConnection {
           );
         },
       );
-      if (generation != _connectGeneration) {
-        await _tearDownSocket();
-        return;
-      }
-      _subscription = _channel!.stream.listen(
-        _onMessage,
-        onError: _onError,
-        onDone: _onDone,
-      );
     } catch (_) {
-      await _tearDownSocket();
+      if (identical(_channel, channel)) {
+        await _tearDownSocket();
+      }
       rethrow;
     }
+    if (generation != _connectGeneration || !identical(_channel, channel)) {
+      await _closeChannel(channel);
+      if (generation != _connectGeneration) {
+        return;
+      }
+      throw StateError('Gateway socket was closed during the handshake');
+    }
+    _subscription = channel.stream.listen(
+      _onMessage,
+      onError: _onError,
+      onDone: _onDone,
+    );
+    _startHelloTimer();
   }
 
   Future<void> _onMessage(dynamic raw) async {
@@ -822,6 +856,9 @@ class GatewayConnection {
         _livenessAck?.complete();
         _livenessAck = null;
       case GatewayOpcodes.dispatch:
+        if (_resumeTimer != null) {
+          _startResumeTimer();
+        }
         final GatewayEvent? event = frame.event;
         if (t != null && event != null) {
           _handleDispatch(t, event);
@@ -884,9 +921,16 @@ class GatewayConnection {
   void _onSocketClosed(int? closeCode) {
     final bool resumeWasPending = _resumeTimer != null;
     _cancelResumeTimer();
+    _cancelHelloTimer();
     _heartbeat?.stop();
     if (resumeWasPending) {
-      _session.clear();
+      _consecutiveDroppedResumes++;
+      final bool refusedByGateway = closeCode != null && closeCode >= 4000;
+      if (refusedByGateway ||
+          _consecutiveDroppedResumes >= kGatewayMaxDroppedResumes) {
+        _consecutiveDroppedResumes = 0;
+        _session.clear();
+      }
     }
 
     _reconnectThrottledByServer =
@@ -910,6 +954,7 @@ class GatewayConnection {
   }
 
   void _handleHello(Map<String, dynamic> data) {
+    _cancelHelloTimer();
     final intervalMs = data['heartbeat_interval'] as int;
     _lastHeartbeatInterval = Duration(milliseconds: intervalMs);
     _heartbeat!.start(Duration(milliseconds: intervalMs));
@@ -932,6 +977,8 @@ class GatewayConnection {
     }
     if (event is ReadyEvent) {
       _consecutiveReadyParseFailures = 0;
+      _consecutiveDroppedResumes = 0;
+      _identifiedAt = null;
       _session.setSession(event.sessionId);
       if (event.latitude case final String latitude) {
         _readyLatitude = latitude;
@@ -940,12 +987,13 @@ class GatewayConnection {
         _readyLongitude = longitude;
       }
       _reconnectAttempts = 0;
-      _connectedAt = DateTime.now();
+      _connectedAt = _now();
       _setState(GatewayState.connected);
     } else if (eventType == 'RESUMED') {
       _cancelResumeTimer();
+      _consecutiveDroppedResumes = 0;
       _reconnectAttempts = 0;
-      _connectedAt = DateTime.now();
+      _connectedAt = _now();
       _setState(GatewayState.connected);
     }
 
@@ -976,12 +1024,22 @@ class GatewayConnection {
   }
 
   void _handleInvalidSession(bool resumable) {
+    final bool resumeRefused = !resumable && _resumeTimer != null;
     _cancelResumeTimer();
     if (!resumable) {
       _session.clear();
     }
     _invalidSessionTimer?.cancel();
     final int jitterMs = (_nextJitter() * 1000).round();
+    if (resumeRefused) {
+      _invalidSessionTimer = Timer(Duration(milliseconds: jitterMs), () {
+        _invalidSessionTimer = null;
+        if (!_disposed && _channel != null) {
+          _sendIdentify();
+        }
+      });
+      return;
+    }
     final Duration delay = Duration(milliseconds: 2500 + jitterMs);
     _invalidSessionTimer = Timer(delay, () {
       _invalidSessionTimer = null;
@@ -1000,6 +1058,7 @@ class GatewayConnection {
   }
 
   void _sendIdentify() {
+    _identifiedAt = _now();
     _traceSyncPhase('gateway.identify', () {
       final payload = <String, Object?>{
         'token': _token,
@@ -1051,6 +1110,10 @@ class GatewayConnection {
         'seq': _session.lastSequence,
       },
     });
+    _startResumeTimer();
+  }
+
+  void _startResumeTimer() {
     _resumeTimer?.cancel();
     _resumeTimer = Timer(_resumeResponseTimeout, _onResumeTimeout);
   }
@@ -1067,6 +1130,27 @@ class GatewayConnection {
   void _cancelResumeTimer() {
     _resumeTimer?.cancel();
     _resumeTimer = null;
+  }
+
+  void _startHelloTimer() {
+    _cancelHelloTimer();
+    _helloTimer = Timer(_helloTimeout, () {
+      _helloTimer = null;
+      if (!_disposed) {
+        _closeAndReconnect();
+      }
+    });
+  }
+
+  void _cancelHelloTimer() {
+    _helloTimer?.cancel();
+    _helloTimer = null;
+  }
+
+  bool get _isReceivingReady {
+    final DateTime? identifiedAt = _identifiedAt;
+    return identifiedAt != null &&
+        _now().difference(identifiedAt) < kGatewaySlowReadyGrace;
   }
 
   void _sendHeartbeat() {
@@ -1098,6 +1182,8 @@ class GatewayConnection {
 
   Future<void> _tearDownSocket() async {
     _cancelResumeTimer();
+    _cancelHelloTimer();
+    _identifiedAt = null;
     _heartbeat?.stop();
     await _subscription?.cancel();
     _subscription = null;
@@ -1107,9 +1193,12 @@ class GatewayConnection {
     _zstdEncoder = null;
     final WebSocketChannel? channel = _channel;
     _channel = null;
-    if (channel == null) {
-      return;
+    if (channel != null) {
+      unawaited(_closeChannel(channel));
     }
+  }
+
+  Future<void> _closeChannel(WebSocketChannel channel) async {
     try {
       await channel.sink
           .close(4000)

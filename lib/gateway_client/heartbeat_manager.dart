@@ -2,11 +2,17 @@ import 'dart:async';
 import 'dart:math';
 
 class HeartbeatManager {
-  HeartbeatManager({required this.onSendHeartbeat, required this.onTimeout});
+  HeartbeatManager({
+    required this.onSendHeartbeat,
+    required this.onTimeout,
+    this.toleratesMissingAck,
+  });
 
   final void Function() onSendHeartbeat;
 
   final void Function() onTimeout;
+
+  final bool Function()? toleratesMissingAck;
 
   static const Duration _ackTimeout = Duration(seconds: 15);
 
@@ -50,6 +56,9 @@ class HeartbeatManager {
     _lastAckAt = null;
   }
 
+  bool get _isAckOverdue =>
+      _waitingForAck && !(toleratesMissingAck?.call() ?? false);
+
   void _scheduleHeartbeat() {
     final Duration? interval = _interval;
     if (interval == null) {
@@ -64,7 +73,7 @@ class HeartbeatManager {
   }
 
   void _sendHeartbeat() {
-    if (_waitingForAck) {
+    if (_isAckOverdue) {
       onTimeout();
       return;
     }
@@ -76,7 +85,7 @@ class HeartbeatManager {
   void _startAckTimer() {
     _ackTimer?.cancel();
     _ackTimer = Timer(_ackTimeout, () {
-      if (_waitingForAck) {
+      if (_isAckOverdue) {
         onTimeout();
       }
     });

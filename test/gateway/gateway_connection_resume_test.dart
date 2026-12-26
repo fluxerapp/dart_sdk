@@ -17,22 +17,118 @@ void main() {
     await gateway.connection.dispose();
   });
 
-  test('suspend closes with 1000 and the next connect identifies, since the '
-      'gateway ends a session closed with 1000', () async {
+  test('suspend keeps the session, so a quick return resumes it', () async {
     await gateway.connectReady();
     gateway.socket.heartbeatAck();
     await pump();
 
     await gateway.connection.suspend();
-    expect(gateway.sockets.first.clientCloseCode, 1000);
-    expect(gateway.connection.sessionId, isNull);
+    expect(gateway.sockets.first.clientCloseCode, 4000);
+    expect(gateway.connection.state, GatewayState.disconnected);
+    expect(gateway.connection.sessionId, 'session-1');
 
     await gateway.connection.unsuspendAndReconnect();
     gateway.socket.hello();
     await pump();
 
     expect(gateway.sockets, hasLength(2));
-    expect(gateway.socket.sentOps, <int>[GatewayOpcodes.identify]);
+    expect(gateway.socket.sentOps, <int>[GatewayOpcodes.resume]);
+  });
+
+  test('disconnect closes with 1000 and ends the session', () async {
+    await gateway.connectReady();
+
+    await gateway.connection.disconnect();
+
+    expect(gateway.sockets.first.clientCloseCode, 1000);
+    expect(gateway.connection.sessionId, isNull);
+  });
+
+  test('a freshly resumed socket is not stale after a long suspend', () async {
+    DateTime clock = DateTime.utc(2026, 10, 11);
+    final FakeGateway slept = FakeGateway(now: () => clock);
+    addTearDown(slept.connection.dispose);
+    await slept.connectReady();
+    slept.socket.heartbeatAck();
+    await pump();
+    await slept.connection.suspend();
+    clock = clock.add(const Duration(minutes: 2));
+
+    await slept.connection.unsuspendAndReconnect();
+    slept.socket
+      ..hello()
+      ..resumed();
+    await pump();
+
+    expect(slept.connection.state, GatewayState.connected);
+    expect(slept.connection.isLikelyStale, isFalse);
+  });
+
+  test('a socket that never says HELLO is replaced', () async {
+    final FakeGateway silent = FakeGateway(
+      helloTimeout: const Duration(milliseconds: 100),
+    );
+    addTearDown(silent.connection.dispose);
+    await silent.connection.connect();
+
+    await waitFor(() => silent.sockets.length == 2);
+
+    expect(silent.sockets.first.clientCloseCode, 4000);
+  });
+
+  test('a HELLO stops the HELLO timer', () async {
+    final FakeGateway greeted = FakeGateway(
+      helloTimeout: const Duration(milliseconds: 100),
+    );
+    addTearDown(greeted.connection.dispose);
+    await greeted.connection.connect();
+    greeted.socket.hello();
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+
+    expect(greeted.sockets, hasLength(1));
+    expect(greeted.socket.clientCloseCode, isNull);
+  });
+
+  test(
+    'network drops while resuming keep the session until the third',
+    () async {
+      await gateway.connectReady();
+      await gateway.socket.serverClose(1006);
+      for (int drop = 1; drop <= 3; drop++) {
+        await waitFor(
+          () => gateway.sockets.length == drop + 1,
+          timeout: const Duration(seconds: 12),
+        );
+        gateway.socket.hello();
+        await pump();
+        expect(gateway.socket.sentOps, <int>[GatewayOpcodes.resume]);
+        await gateway.socket.serverClose(1006);
+        await pump();
+      }
+
+      expect(gateway.connection.sessionId, isNull);
+    },
+    timeout: const Timeout(Duration(seconds: 40)),
+  );
+
+  test('a refused RESUME identifies on the same socket', () async {
+    await gateway.connectReady();
+    await gateway.socket.serverClose(1006);
+    await waitFor(() => gateway.sockets.length == 2);
+    gateway.socket.hello();
+    await pump();
+    gateway.socket.serverSend(<String, Object?>{
+      'op': GatewayOpcodes.invalidSession,
+      'd': false,
+    });
+
+    await waitFor(() => gateway.socket.sentOps.length == 2);
+
+    expect(gateway.sockets, hasLength(2));
+    expect(gateway.socket.sentOps, <int>[
+      GatewayOpcodes.resume,
+      GatewayOpcodes.identify,
+    ]);
   });
 
   test(
@@ -54,7 +150,7 @@ void main() {
     },
   );
 
-  test('a reconnect after the 55s resume window identifies, since the '
+  test('a reconnect after the resume window identifies, since the '
       "new socket's HELLO does not refresh the dead session", () async {
     DateTime clock = DateTime.utc(2026, 10, 11);
     final FakeGateway offline = FakeGateway(now: () => clock);
@@ -150,6 +246,23 @@ void main() {
 
       expect(held.connection.sessionId, isNull);
       expect(held.socket.sentOps, <int>[GatewayOpcodes.identify]);
+    });
+
+    test('replayed events keep a slow RESUME alive', () async {
+      for (int seq = 2; seq < 8; seq++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        held.socket.serverSend(<String, Object?>{
+          'op': GatewayOpcodes.dispatch,
+          't': 'TYPING_START',
+          's': seq,
+          'd': <String, Object?>{'channel_id': '1', 'user_id': '2'},
+        });
+      }
+      held.socket.resumed(seq: 8);
+      await pump();
+
+      expect(held.sockets, hasLength(2));
+      expect(held.connection.state, GatewayState.connected);
     });
 
     test('RESUMED stops the resume response timer', () async {
