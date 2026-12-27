@@ -9,7 +9,7 @@ import 'test_config.dart';
 bool skipIfNotConfigured() {
   if (!TestConfig.isConfigured) {
     markTestSkipped(
-      'No credentials set — provide FLUXER_TEST_TOKEN or EMAIL/PASSWORD in .env',
+      'No credentials set: provide FLUXER_TEST_TOKEN or EMAIL/PASSWORD in .env',
     );
     return true;
   }
