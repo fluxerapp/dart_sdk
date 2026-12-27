@@ -20,8 +20,8 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
 FLUXER_DIR="${FLUXER_DIR:-../fluxer}"
-[[ -f "$FLUXER_DIR/packages/constants/package.json" ]] \
-  || fail "upstream constants not found in $FLUXER_DIR/packages/constants; set FLUXER_DIR to a fluxer checkout"
+[[ -f "$FLUXER_DIR/fluxer_common/js/fluxer-constants/package.json" ]] \
+  || fail "upstream constants not found in $FLUXER_DIR/fluxer_common/js/fluxer-constants; set FLUXER_DIR to a fluxer checkout"
 FLUXER_DIR="$(cd "$FLUXER_DIR" && pwd)"
 
 command -v dart >/dev/null 2>&1 || fail "dart not found"
@@ -40,7 +40,7 @@ cat > "$tmp/tsconfig.json" <<JSON
 {
   "compilerOptions": {
     "paths": {
-      "@fluxer/constants/*": ["$FLUXER_DIR/packages/constants/*"]
+      "@fluxer/constants/*": ["$FLUXER_DIR/fluxer_common/js/fluxer-constants/*"]
     }
   }
 }
@@ -58,7 +58,7 @@ if [[ "$MODE" == "generate" ]]; then
     mkdir -p "$(dirname "$path")"
     cp -R "$tmp/$path" "$path"
   done
-  echo "Generated constants from $FLUXER_DIR/packages/constants."
+  echo "Generated constants from $FLUXER_DIR/fluxer_common/js/fluxer-constants."
   exit 0
 fi
 
