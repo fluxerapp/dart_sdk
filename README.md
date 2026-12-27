@@ -115,7 +115,7 @@ dio.options.headers['Authorization'] = 'Bot $botToken';
 
 ## SDK Generation
 
-This SDK is generated from the [Fluxer OpenAPI spec](https://github.com/fluxerapp/fluxer) using [`openapi_sdk_gen`](https://github.com/fluxerapp/openapi_sdk_gen) (Retrofit + json_serializable).
+This SDK is generated from the [Fluxer OpenAPI spec](https://github.com/fluxerapp/fluxer) using [`openapi_sdk_gen`](https://github.com/fluxerapp/openapi_sdk_gen_dart) (Retrofit + json_serializable).
 
 The Regenerate SDK workflow is used to synchronise.
 
