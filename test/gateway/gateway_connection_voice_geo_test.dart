@@ -19,8 +19,10 @@ const GatewayVoiceStateUpdate _join = GatewayVoiceStateUpdate(
 );
 
 Future<Map<String, dynamic>> _sendVoiceStateAfterReady(
-  Map<String, Object?> ready,
-) async {
+  Map<String, Object?> ready, {
+  bool supportsFluxerVoice = false,
+  GatewayVoiceStateUpdate update = _join,
+}) async {
   final List<Map<String, dynamic>> inbound = <Map<String, dynamic>>[];
   final HttpServer server = await HttpServer.bind(
     InternetAddress.loopbackIPv4,
@@ -72,7 +74,8 @@ Future<Map<String, dynamic>> _sendVoiceStateAfterReady(
 
   await connection.connect();
   await _waitFor(() => connection.sessionId != null);
-  expect(connection.updateVoiceState(_join), isTrue);
+  connection.supportsFluxerVoice = supportsFluxerVoice;
+  expect(connection.updateVoiceState(update), isTrue);
   await _waitFor(
     () => inbound.any(
       (Map<String, dynamic> payload) =>
@@ -87,6 +90,60 @@ Future<Map<String, dynamic>> _sendVoiceStateAfterReady(
 }
 
 void main() {
+  test('a join says it supports the Fluxer voice server', () async {
+    const GatewayVoiceStateUpdate join = GatewayVoiceStateUpdate(
+      guildId: 'guild-1',
+      channelId: 'channel-1',
+      selfMute: false,
+      selfDeaf: false,
+      selfVideo: false,
+      selfStream: false,
+    );
+    final Map<String, dynamic> plain = await _sendVoiceStateAfterReady(
+      <String, Object?>{'session_id': 'session'},
+      update: join,
+    );
+    expect(plain.containsKey('fluxer_voice'), isFalse);
+    final Map<String, dynamic> capable = await _sendVoiceStateAfterReady(
+      <String, Object?>{'session_id': 'session'},
+      supportsFluxerVoice: true,
+      update: join,
+    );
+    expect(capable['fluxer_voice'], isTrue);
+  });
+
+  test('a P2P join never asks for the Fluxer voice server', () async {
+    final Map<String, dynamic> data = await _sendVoiceStateAfterReady(
+      <String, Object?>{'session_id': 'session'},
+      supportsFluxerVoice: true,
+      update: const GatewayVoiceStateUpdate(
+        channelId: 'channel-1',
+        selfMute: false,
+        selfDeaf: false,
+        selfVideo: false,
+        selfStream: false,
+        p2p: true,
+      ),
+    );
+    expect(data.containsKey('fluxer_voice'), isFalse);
+  });
+
+  test('an update during a call never asks for a new voice server', () async {
+    final Map<String, dynamic> data = await _sendVoiceStateAfterReady(
+      <String, Object?>{'session_id': 'session'},
+      supportsFluxerVoice: true,
+      update: const GatewayVoiceStateUpdate(
+        channelId: 'channel-1',
+        selfMute: true,
+        selfDeaf: false,
+        selfVideo: false,
+        selfStream: false,
+        connectionId: 'connection-1',
+      ),
+    );
+    expect(data.containsKey('fluxer_voice'), isFalse);
+  });
+
   test('voice state updates send the READY coordinates', () async {
     final Map<String, dynamic> payload =
         await _sendVoiceStateAfterReady(<String, Object?>{

@@ -620,6 +620,8 @@ class GatewayConnection {
     });
   }
 
+  bool supportsFluxerVoice = false;
+
   bool updateVoiceState(GatewayVoiceStateUpdate update) {
     if (_state != GatewayState.connected || _channel == null) {
       return false;
@@ -631,7 +633,48 @@ class GatewayConnection {
     if (_readyLongitude case final String longitude) {
       data.putIfAbsent('longitude', () => longitude);
     }
+    final bool joins = update.connectionId == null || update.p2p == false;
+    if (supportsFluxerVoice &&
+        joins &&
+        update.channelId != null &&
+        update.p2p != true) {
+      data['fluxer_voice'] = true;
+    }
     _send({'op': GatewayOpcodes.voiceStateUpdate, 'd': data});
+    return true;
+  }
+
+  bool createStream({String? guildId, required String channelId}) {
+    return _sendStream(GatewayOpcodes.streamCreate, <String, Object?>{
+      'type': guildId == null ? 'call' : 'guild',
+      'guild_id': guildId,
+      'channel_id': channelId,
+    });
+  }
+
+  bool deleteStream(String streamKey) {
+    return _sendStream(GatewayOpcodes.streamDelete, <String, Object?>{
+      'stream_key': streamKey,
+    });
+  }
+
+  bool watchStream(String streamKey) {
+    return _sendStream(GatewayOpcodes.streamWatch, <String, Object?>{
+      'stream_key': streamKey,
+    });
+  }
+
+  bool pingStream(String streamKey) {
+    return _sendStream(GatewayOpcodes.streamPing, <String, Object?>{
+      'stream_key': streamKey,
+    });
+  }
+
+  bool _sendStream(int opcode, Map<String, Object?> data) {
+    if (_state != GatewayState.connected || _channel == null) {
+      return false;
+    }
+    _send({'op': opcode, 'd': data});
     return true;
   }
 
@@ -1054,7 +1097,13 @@ class GatewayConnection {
     final Object? rawCode = data['code'];
     final String code = rawCode is String ? rawCode : rawCode.toString();
     final message = data['message'] as String;
-    _eventController.add(GatewayErrorEvent(code: code, message: message));
+    _eventController.add(
+      GatewayErrorEvent(
+        code: code,
+        message: message,
+        fluxerVoice: data['fluxer_voice'] == true,
+      ),
+    );
   }
 
   void _sendIdentify() {

@@ -1648,6 +1648,65 @@ void main() {
       expect(e.channelId, 'ch1');
     });
 
+    test('VOICE_SERVER_UPDATE on the Fluxer voice server', () {
+      final event = parser.parse('VOICE_SERVER_UPDATE', <String, Object?>{
+        'fluxer_voice': true,
+        'token': 'tok',
+        'endpoint': 'wss://voice.example.com',
+        'connection_id': 'conn1',
+        'region_id': 'eu-central',
+        'channel_id': 'ch1',
+      });
+
+      expect(event, isA<VoiceServerFluxerUpdateEvent>());
+      final e = event as VoiceServerFluxerUpdateEvent;
+      expect(e.endpoint, 'wss://voice.example.com');
+      expect(e.regionId, 'eu-central');
+      expect(e.guildId, isNull);
+      expect(e.channelId, 'ch1');
+    });
+
+    test('STREAM_CREATE → StreamCreateEvent', () {
+      final event = parser.parse('STREAM_CREATE', <String, Object?>{
+        'stream_key': 'guild:1:2:3',
+        'rtc_server_id': '9',
+        'rtc_channel_id': '2',
+        'region': 'eu-central',
+        'viewer_ids': <String>['4', '5'],
+        'paused': false,
+      });
+
+      expect(event, isA<StreamCreateEvent>());
+      final e = event as StreamCreateEvent;
+      expect(e.streamKey, 'guild:1:2:3');
+      expect(e.rtcChannelId, '2');
+      expect(e.viewerIds, <String>['4', '5']);
+    });
+
+    test('STREAM_SERVER_UPDATE without an endpoint', () {
+      final event = parser.parse('STREAM_SERVER_UPDATE', <String, Object?>{
+        'stream_key': 'call:2:3',
+        'token': '',
+        'guild_id': null,
+        'endpoint': null,
+      });
+
+      expect(event, isA<StreamServerUpdateEvent>());
+      expect((event as StreamServerUpdateEvent).endpoint, isNull);
+    });
+
+    test('STREAM_DELETE → StreamDeleteEvent', () {
+      final event = parser.parse('STREAM_DELETE', <String, Object?>{
+        'stream_key': 'call:2:3',
+        'reason': 'stream_full',
+      });
+
+      expect(event, isA<StreamDeleteEvent>());
+      final e = event as StreamDeleteEvent;
+      expect(e.reason, 'stream_full');
+      expect(e.unavailable, isFalse);
+    });
+
     test('VOICE_SERVER_UPDATE with null guildId and channelId', () {
       final data = <String, Object?>{
         'token': 'tok',

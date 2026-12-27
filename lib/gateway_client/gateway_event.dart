@@ -847,6 +847,66 @@ class VoiceServerP2pUpdateEvent extends GatewayEvent {
   final String? channelId;
 }
 
+class VoiceServerFluxerUpdateEvent extends GatewayEvent {
+  const VoiceServerFluxerUpdateEvent({
+    required this.token,
+    required this.endpoint,
+    required this.connectionId,
+    this.regionId,
+    this.guildId,
+    this.channelId,
+  });
+
+  final String token;
+  final String? endpoint;
+  final String connectionId;
+  final String? regionId;
+  final String? guildId;
+  final String? channelId;
+}
+
+class StreamCreateEvent extends GatewayEvent {
+  const StreamCreateEvent({
+    required this.streamKey,
+    required this.rtcServerId,
+    required this.rtcChannelId,
+    required this.viewerIds,
+    required this.paused,
+  });
+
+  final String streamKey;
+  final String rtcServerId;
+  final String rtcChannelId;
+  final List<String> viewerIds;
+  final bool paused;
+}
+
+class StreamServerUpdateEvent extends GatewayEvent {
+  const StreamServerUpdateEvent({
+    required this.streamKey,
+    required this.token,
+    required this.endpoint,
+    this.guildId,
+  });
+
+  final String streamKey;
+  final String token;
+  final String? endpoint;
+  final String? guildId;
+}
+
+class StreamDeleteEvent extends GatewayEvent {
+  const StreamDeleteEvent({
+    required this.streamKey,
+    required this.reason,
+    this.unavailable = false,
+  });
+
+  final String streamKey;
+  final String reason;
+  final bool unavailable;
+}
+
 class VoiceSignalEvent extends GatewayEvent {
   const VoiceSignalEvent({
     required this.channelId,
@@ -1177,10 +1237,15 @@ class VoiceJoinQueuedEvent extends GatewayEvent {
 }
 
 class GatewayErrorEvent extends GatewayEvent {
-  const GatewayErrorEvent({required this.code, required this.message});
+  const GatewayErrorEvent({
+    required this.code,
+    required this.message,
+    this.fluxerVoice = false,
+  });
 
   final String code;
   final String message;
+  final bool fluxerVoice;
 }
 
 class UnknownGatewayEvent extends GatewayEvent {

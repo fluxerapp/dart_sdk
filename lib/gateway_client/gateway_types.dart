@@ -24,6 +24,7 @@ class VoiceState {
     this.isMobile = false,
     this.e2eeCapable,
     this.p2p = false,
+    this.fluxerVoice = false,
     this.version,
     this.member,
   });
@@ -44,6 +45,7 @@ class VoiceState {
   final bool isMobile;
   final bool? e2eeCapable;
   final bool p2p;
+  final bool fluxerVoice;
   final int? version;
   final GuildMemberResponse? member;
 
@@ -68,6 +70,7 @@ class VoiceState {
           isMobile == other.isMobile &&
           e2eeCapable == other.e2eeCapable &&
           p2p == other.p2p &&
+          fluxerVoice == other.fluxerVoice &&
           version == other.version;
   @override
   int get hashCode => Object.hash(
@@ -87,6 +90,7 @@ class VoiceState {
     isMobile,
     e2eeCapable,
     p2p,
+    fluxerVoice,
     version,
   );
 
@@ -108,6 +112,7 @@ class VoiceState {
       isMobile: json['is_mobile'] as bool? ?? false,
       e2eeCapable: json['e2ee_capable'] as bool?,
       p2p: json['p2p'] as bool? ?? false,
+      fluxerVoice: json['fluxer_voice'] == true,
       version: (json['version'] as num?)?.toInt(),
       member: _voiceStateMember(json['member']),
     );
@@ -139,6 +144,7 @@ extension VoiceStateCopy on VoiceState {
         isMobile: isMobile,
         e2eeCapable: e2eeCapable,
         p2p: p2p,
+        fluxerVoice: fluxerVoice,
         version: version,
         member: member,
       );

@@ -406,6 +406,33 @@ class EventParser {
             guildId: data['guild_id'] as String?,
             channelId: data['channel_id'] as String?,
           ),
+        'VOICE_SERVER_UPDATE' when data['fluxer_voice'] == true =>
+          VoiceServerFluxerUpdateEvent(
+            token: data['token'] as String? ?? '',
+            endpoint: data['endpoint'] as String?,
+            connectionId: data['connection_id'] as String,
+            regionId: data['region_id'] as String?,
+            guildId: data['guild_id'] as String?,
+            channelId: data['channel_id'] as String?,
+          ),
+        'STREAM_CREATE' => StreamCreateEvent(
+          streamKey: data['stream_key'] as String,
+          rtcServerId: data['rtc_server_id'] as String,
+          rtcChannelId: data['rtc_channel_id'] as String,
+          viewerIds: _snowflakeIds(data['viewer_ids']),
+          paused: data['paused'] == true,
+        ),
+        'STREAM_SERVER_UPDATE' => StreamServerUpdateEvent(
+          streamKey: data['stream_key'] as String,
+          token: data['token'] as String? ?? '',
+          endpoint: data['endpoint'] as String?,
+          guildId: data['guild_id'] as String?,
+        ),
+        'STREAM_DELETE' => StreamDeleteEvent(
+          streamKey: data['stream_key'] as String,
+          reason: data['reason'] as String? ?? '',
+          unavailable: data['unavailable'] == true,
+        ),
         'VOICE_SERVER_UPDATE' => VoiceServerUpdateEvent(
           token: data['token'] as String,
           endpoint: data['endpoint'] as String,
