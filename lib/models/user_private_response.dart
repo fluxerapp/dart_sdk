@@ -78,6 +78,7 @@ class UserPrivateResponse {
     this.emailBounced,
     this.mentionReplyFlags,
     this.mentionFlags,
+    this.pendingDeletionAt,
     this.matureContentUnlocked,
     this.system,
     this.bot,
@@ -319,6 +320,10 @@ class UserPrivateResponse {
   @JsonKey(includeIfNull: true, name: 'pending_bulk_message_deletion')
   final UserPrivateResponsePendingBulkMessageDeletion?
   pendingBulkMessageDeletion;
+
+  /// ISO8601 timestamp of when the account is scheduled to be permanently deleted, if a deletion is pending
+  @JsonKey(includeIfNull: false, name: 'pending_deletion_at')
+  final String? pendingDeletionAt;
 
   /// Whether media in 18+ channels shows without blur for the account in regions where it is blurred by default. It is true when the iOS or Android app confirmed the account's age, when staff set it, or when the account already had it before. The app confirmation never applies on a self-hosted instance
   @JsonKey(includeIfNull: false, name: 'mature_content_unlocked')

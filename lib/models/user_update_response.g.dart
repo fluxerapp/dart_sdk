@@ -13,7 +13,7 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
   json,
   ($checkedConvert) {
     final val = UserUpdateResponse(
-      mfaEnabled: $checkedConvert('mfa_enabled', (v) => v as bool? ?? false),
+      bannerColor: $checkedConvert('banner_color', (v) => (v as num?)?.toInt()),
       username: $checkedConvert('username', (v) => v as String? ?? ''),
       discriminator: $checkedConvert(
         'discriminator',
@@ -22,7 +22,10 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
       globalName: $checkedConvert('global_name', (v) => v as String?),
       avatar: $checkedConvert('avatar', (v) => v as String?),
       avatarColor: $checkedConvert('avatar_color', (v) => (v as num?)?.toInt()),
-      termsAgreedAt: $checkedConvert('terms_agreed_at', (v) => v as String?),
+      privacyAgreedAt: $checkedConvert(
+        'privacy_agreed_at',
+        (v) => v as String?,
+      ),
       pendingBulkMessageDeletion: $checkedConvert(
         'pending_bulk_message_deletion',
         (v) => v == null
@@ -67,8 +70,8 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
       ),
       nsfwAllowed: $checkedConvert('nsfw_allowed', (v) => v as bool? ?? false),
       banner: $checkedConvert('banner', (v) => v as String?),
-      bannerColor: $checkedConvert('banner_color', (v) => (v as num?)?.toInt()),
       id: $checkedConvert('id', (v) => v as SnowflakeStringType? ?? ''),
+      mfaEnabled: $checkedConvert('mfa_enabled', (v) => v as bool? ?? false),
       requiredActions: $checkedConvert(
         'required_actions',
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
@@ -136,20 +139,17 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
         'premium_perks_disabled',
         (v) => v as bool? ?? false,
       ),
-      privacyAgreedAt: $checkedConvert(
-        'privacy_agreed_at',
-        (v) => v as String?,
-      ),
+      termsAgreedAt: $checkedConvert('terms_agreed_at', (v) => v as String?),
       passwordLastChangedAt: $checkedConvert(
         'password_last_changed_at',
         (v) => v as String?,
       ),
+      operatorPassBadgeCountHidden: $checkedConvert(
+        'operator_pass_badge_count_hidden',
+        (v) => v as bool?,
+      ),
       authSessionIdHash: $checkedConvert(
         'auth_session_id_hash',
-        (v) => v as String?,
-      ),
-      operatorPassSince: $checkedConvert(
-        'operator_pass_since',
         (v) => v as String?,
       ),
       operatorPassBadgeHidden: $checkedConvert(
@@ -182,15 +182,19 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
             : LegacyMentionReplyPreferences.fromJson((v as num).toInt()),
       ),
       system: $checkedConvert('system', (v) => v as bool?),
+      pendingDeletionAt: $checkedConvert(
+        'pending_deletion_at',
+        (v) => v as String?,
+      ),
       matureContentUnlocked: $checkedConvert(
         'mature_content_unlocked',
         (v) => v as bool?,
       ),
-      bot: $checkedConvert('bot', (v) => v as bool?),
-      operatorPassBadgeCountHidden: $checkedConvert(
-        'operator_pass_badge_count_hidden',
-        (v) => v as bool?,
+      operatorPassSince: $checkedConvert(
+        'operator_pass_since',
+        (v) => v as String?,
       ),
+      bot: $checkedConvert('bot', (v) => v as bool?),
       extensions: $checkedConvert(
         'extensions',
         (v) => (v as Map<String, dynamic>?)?.map(
@@ -231,10 +235,10 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
     return val;
   },
   fieldKeyMap: const {
-    'mfaEnabled': 'mfa_enabled',
+    'bannerColor': 'banner_color',
     'globalName': 'global_name',
     'avatarColor': 'avatar_color',
-    'termsAgreedAt': 'terms_agreed_at',
+    'privacyAgreedAt': 'privacy_agreed_at',
     'pendingBulkMessageDeletion': 'pending_bulk_message_deletion',
     'unreadGiftInventoryCount': 'unread_gift_inventory_count',
     'hasUnreadGiftInventory': 'has_unread_gift_inventory',
@@ -244,7 +248,7 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
     'accentColor': 'accent_color',
     'hasDismissedPremiumOnboarding': 'has_dismissed_premium_onboarding',
     'nsfwAllowed': 'nsfw_allowed',
-    'bannerColor': 'banner_color',
+    'mfaEnabled': 'mfa_enabled',
     'requiredActions': 'required_actions',
     'lastVoiceActivitySharingChangeAt': 'last_voice_activity_sharing_change_at',
     'premiumType': 'premium_type',
@@ -263,10 +267,10 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
     'premiumPurchaseDisabled': 'premium_purchase_disabled',
     'premiumEnabledOverride': 'premium_enabled_override',
     'premiumPerksDisabled': 'premium_perks_disabled',
-    'privacyAgreedAt': 'privacy_agreed_at',
+    'termsAgreedAt': 'terms_agreed_at',
     'passwordLastChangedAt': 'password_last_changed_at',
+    'operatorPassBadgeCountHidden': 'operator_pass_badge_count_hidden',
     'authSessionIdHash': 'auth_session_id_hash',
-    'operatorPassSince': 'operator_pass_since',
     'operatorPassBadgeHidden': 'operator_pass_badge_hidden',
     'accountLimited': 'account_limited',
     'authenticatorTypes': 'authenticator_types',
@@ -274,8 +278,9 @@ UserUpdateResponse _$UserUpdateResponseFromJson(
     'emailBounced': 'email_bounced',
     'mentionReplyFlags': 'mention_reply_flags',
     'mentionFlags': 'mention_flags',
+    'pendingDeletionAt': 'pending_deletion_at',
     'matureContentUnlocked': 'mature_content_unlocked',
-    'operatorPassBadgeCountHidden': 'operator_pass_badge_count_hidden',
+    'operatorPassSince': 'operator_pass_since',
     'accountTier': 'account_tier',
     'verificationNeed': 'verification_need',
     'hasPassword': 'has_password',
@@ -349,6 +354,7 @@ Map<String, dynamic> _$UserUpdateResponseToJson(
   'has_unread_gift_inventory': instance.hasUnreadGiftInventory,
   'unread_gift_inventory_count': instance.unreadGiftInventoryCount,
   'pending_bulk_message_deletion': instance.pendingBulkMessageDeletion,
+  'pending_deletion_at': ?instance.pendingDeletionAt,
   'mature_content_unlocked': ?instance.matureContentUnlocked,
   'terms_agreed_at': instance.termsAgreedAt,
   'privacy_agreed_at': instance.privacyAgreedAt,

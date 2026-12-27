@@ -21,13 +21,13 @@ part 'user_update_response.g.dart';
 @JsonSerializable()
 class UserUpdateResponse {
   const UserUpdateResponse({
-    required this.mfaEnabled,
+    required this.bannerColor,
     required this.username,
     required this.discriminator,
     required this.globalName,
     required this.avatar,
     required this.avatarColor,
-    required this.termsAgreedAt,
+    required this.privacyAgreedAt,
     required this.pendingBulkMessageDeletion,
     required this.flags,
     required this.unreadGiftInventoryCount,
@@ -44,8 +44,8 @@ class UserUpdateResponse {
     required this.hasDismissedPremiumOnboarding,
     required this.nsfwAllowed,
     required this.banner,
-    required this.bannerColor,
     required this.id,
+    required this.mfaEnabled,
     required this.requiredActions,
     required this.verified,
     required this.lastVoiceActivitySharingChangeAt,
@@ -65,10 +65,10 @@ class UserUpdateResponse {
     required this.premiumPurchaseDisabled,
     required this.premiumEnabledOverride,
     required this.premiumPerksDisabled,
-    required this.privacyAgreedAt,
+    required this.termsAgreedAt,
     required this.passwordLastChangedAt,
+    this.operatorPassBadgeCountHidden,
     this.authSessionIdHash,
-    this.operatorPassSince,
     this.operatorPassBadgeHidden,
     this.accountLimited,
     this.authenticatorTypes,
@@ -78,9 +78,10 @@ class UserUpdateResponse {
     this.mentionReplyFlags,
     this.mentionFlags,
     this.system,
+    this.pendingDeletionAt,
     this.matureContentUnlocked,
+    this.operatorPassSince,
     this.bot,
-    this.operatorPassBadgeCountHidden,
     this.extensions,
     this.claimed,
     this.accountTier,
@@ -321,6 +322,10 @@ class UserUpdateResponse {
   @JsonKey(includeIfNull: true, name: 'pending_bulk_message_deletion')
   final UserUpdateResponsePendingBulkMessageDeletion?
   pendingBulkMessageDeletion;
+
+  /// ISO8601 timestamp of when the account is scheduled to be permanently deleted, if a deletion is pending
+  @JsonKey(includeIfNull: false, name: 'pending_deletion_at')
+  final String? pendingDeletionAt;
 
   /// Whether media in 18+ channels shows without blur for the account in regions where it is blurred by default. It is true when the iOS or Android app confirmed the account's age, when staff set it, or when the account already had it before. The app confirmation never applies on a self-hosted instance
   @JsonKey(includeIfNull: false, name: 'mature_content_unlocked')

@@ -185,6 +185,10 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
             ? null
             : LegacyMentionReplyPreferences.fromJson((v as num).toInt()),
       ),
+      pendingDeletionAt: $checkedConvert(
+        'pending_deletion_at',
+        (v) => v as String?,
+      ),
       matureContentUnlocked: $checkedConvert(
         'mature_content_unlocked',
         (v) => v as bool?,
@@ -270,6 +274,7 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
     'emailBounced': 'email_bounced',
     'mentionReplyFlags': 'mention_reply_flags',
     'mentionFlags': 'mention_flags',
+    'pendingDeletionAt': 'pending_deletion_at',
     'matureContentUnlocked': 'mature_content_unlocked',
     'accountTier': 'account_tier',
     'verificationNeed': 'verification_need',
@@ -343,6 +348,7 @@ Map<String, dynamic> _$UserPrivateResponseToJson(
   'has_unread_gift_inventory': instance.hasUnreadGiftInventory,
   'unread_gift_inventory_count': instance.unreadGiftInventoryCount,
   'pending_bulk_message_deletion': instance.pendingBulkMessageDeletion,
+  'pending_deletion_at': ?instance.pendingDeletionAt,
   'mature_content_unlocked': ?instance.matureContentUnlocked,
   'terms_agreed_at': instance.termsAgreedAt,
   'privacy_agreed_at': instance.privacyAgreedAt,
