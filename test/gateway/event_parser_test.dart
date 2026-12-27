@@ -2308,7 +2308,7 @@ void main() {
       expect(event.relationships.single.user.id, '100');
     });
 
-    test('notes — Map<String, String> parsed correctly', () {
+    test('notes: Map<String, String> parsed correctly', () {
       final data = minimalReadyPayload({
         'notes': {'user1': 'A friend', 'user2': 'A colleague'},
       });
@@ -2346,7 +2346,7 @@ void main() {
       },
     );
 
-    test('pinned_dms — List<String> parsed correctly', () {
+    test('pinned_dms: List<String> parsed correctly', () {
       final data = minimalReadyPayload({
         'pinned_dms': ['ch1', 'ch2', 'ch3'],
       });
@@ -2356,21 +2356,21 @@ void main() {
       expect(event.pinnedDms, ['ch1', 'ch2', 'ch3']);
     });
 
-    test('country_code — String parsed correctly', () {
+    test('country_code: String parsed correctly', () {
       final data = minimalReadyPayload({'country_code': 'US'});
       final event = parser.parse('READY', data) as ReadyEvent;
 
       expect(event.countryCode, 'US');
     });
 
-    test('auth_session_id_hash — String parsed correctly', () {
+    test('auth_session_id_hash: String parsed correctly', () {
       final data = minimalReadyPayload({'auth_session_id_hash': 'abc123hash'});
       final event = parser.parse('READY', data) as ReadyEvent;
 
       expect(event.authSessionIdHash, 'abc123hash');
     });
 
-    test('read_states — List<GatewayReadState> with field access', () {
+    test('read_states: List<GatewayReadState> with field access', () {
       final data = minimalReadyPayload({
         'read_states': [
           {
@@ -2396,7 +2396,7 @@ void main() {
     });
 
     test(
-      'favorite_memes — List<Map<String, dynamic>> preserved as raw maps',
+      'favorite_memes: List<Map<String, dynamic>> preserved as raw maps',
       () {
         final data = minimalReadyPayload({
           'favorite_memes': [
@@ -2413,7 +2413,7 @@ void main() {
       },
     );
 
-    test('users — List<Map<String, dynamic>> preserved as raw maps', () {
+    test('users: List<Map<String, dynamic>> preserved as raw maps', () {
       final data = minimalReadyPayload({
         'users': [
           {'id': 'u1', 'username': 'alice'},
@@ -2428,7 +2428,7 @@ void main() {
       expect(event.users![1]['username'], 'bob');
     });
 
-    test('rtc_regions — List<Map<String, dynamic>> preserved as raw maps', () {
+    test('rtc_regions: List<Map<String, dynamic>> preserved as raw maps', () {
       final data = minimalReadyPayload({
         'rtc_regions': [
           {'id': 'us-east', 'name': 'US East', 'optimal': true},
@@ -2444,7 +2444,7 @@ void main() {
     });
 
     test(
-      'user_guild_settings — List<UserGuildSettingsResponse> parsed correctly',
+      'user_guild_settings: List<UserGuildSettingsResponse> parsed correctly',
       () {
         final data = minimalReadyPayload({
           'user_guild_settings': [
