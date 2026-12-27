@@ -51,6 +51,7 @@ VoiceStateResponse _$VoiceStateResponseFromJson(Map<String, dynamic> json) =>
           version: $checkedConvert('version', (v) => (v as num?)?.toInt()),
           p2p: $checkedConvert('p2p', (v) => v as bool?),
           e2eeCapable: $checkedConvert('e2ee_capable', (v) => v as bool?),
+          fluxerVoice: $checkedConvert('fluxer_voice', (v) => v as bool?),
         );
         return val;
       },
@@ -68,6 +69,7 @@ VoiceStateResponse _$VoiceStateResponseFromJson(Map<String, dynamic> json) =>
         'isMobile': 'is_mobile',
         'viewerStreamKeys': 'viewer_stream_keys',
         'e2eeCapable': 'e2ee_capable',
+        'fluxerVoice': 'fluxer_voice',
       },
     );
 
@@ -93,4 +95,5 @@ Map<String, dynamic> _$VoiceStateResponseToJson(VoiceStateResponse instance) =>
       'version': ?instance.version,
       'p2p': ?instance.p2p,
       'e2ee_capable': ?instance.e2eeCapable,
+      'fluxer_voice': ?instance.fluxerVoice,
     };

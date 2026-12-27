@@ -4,6 +4,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'guild_role_tags.dart';
 import 'int32_type.dart';
 import 'permissions.dart';
 import 'snowflake_string_type.dart';
@@ -22,7 +23,9 @@ class GuildRoleResponse {
     required this.mentionable,
     required this.icon,
     required this.unicodeEmoji,
+    required this.managed,
     this.hoistPosition,
+    this.tags,
   });
 
   factory GuildRoleResponse.fromJson(Map<String, Object?> json) =>
@@ -67,6 +70,14 @@ class GuildRoleResponse {
   /// The Unicode emoji used as the role icon, or null
   @JsonKey(includeIfNull: true, name: 'unicode_emoji')
   final String? unicodeEmoji;
+
+  /// Whether this role belongs to a bot and cannot be added to members, removed from them or deleted by hand
+  @JsonKey(defaultValue: false)
+  final bool managed;
+
+  /// What manages this role. Only present on managed roles
+  @JsonKey(includeIfNull: false)
+  final GuildRoleTags? tags;
 
   Map<String, Object?> toJson() => _$GuildRoleResponseToJson(this);
 }

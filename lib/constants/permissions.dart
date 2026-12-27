@@ -35,7 +35,9 @@ abstract final class PermissionBits {
   static const int requestToSpeak = 1 << 32;
   static const int useExternalStickers = 1 << 37;
   static const int moderateMembers = 1 << 40;
+  static const int useSoundboard = 1 << 42;
   static const int createExpressions = 1 << 43;
+  static const int useExternalSounds = 1 << 45;
   static const int sendPolls = 1 << 49;
   static const int pinMessages = 1 << 51;
   static const int bypassSlowmode = 1 << 52;
@@ -77,7 +79,9 @@ abstract final class PermissionBits {
       requestToSpeak |
       useExternalStickers |
       moderateMembers |
+      useSoundboard |
       createExpressions |
+      useExternalSounds |
       sendPolls |
       pinMessages |
       bypassSlowmode |

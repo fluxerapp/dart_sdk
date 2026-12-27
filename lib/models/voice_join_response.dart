@@ -17,6 +17,7 @@ class VoiceJoinResponse {
     required this.webhookUrl,
     required this.nodeUrl,
     required this.turnServers,
+    this.eventsUrl,
   });
 
   factory VoiceJoinResponse.fromJson(Map<String, Object?> json) =>
@@ -37,6 +38,10 @@ class VoiceJoinResponse {
   /// URL the server sends LiveKit webhooks to
   @JsonKey(name: 'webhook_url', defaultValue: '')
   final String webhookUrl;
+
+  /// URL a fluxer_voice server sends its events to, present only for a fluxer_voice server
+  @JsonKey(includeIfNull: false, name: 'events_url')
+  final String? eventsUrl;
 
   /// URL of the node routes for this server
   @JsonKey(name: 'node_url', defaultValue: '')

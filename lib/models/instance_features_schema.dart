@@ -27,6 +27,8 @@ class InstanceFeaturesSchema {
     required this.emailsEnabled,
     required this.phoneVerificationEnabled,
     this.proxyAttachmentsThroughApi,
+    this.soundboard,
+    this.fluxerVoice,
     this.discoveryEnabled,
     this.discoveryApplicationsPaused,
     this.desktopModulesEnabled,
@@ -74,6 +76,14 @@ class InstanceFeaturesSchema {
   /// Whether attachment links point at the API and need the viewer to be signed in. Missing means false
   @JsonKey(includeIfNull: false, name: 'proxy_attachments_through_api')
   final bool? proxyAttachmentsThroughApi;
+
+  /// Whether the guild soundboard and join sounds are on. Missing means false, where the old entrance sounds apply
+  @JsonKey(includeIfNull: false)
+  final bool? soundboard;
+
+  /// Whether the fluxer_voice experiment is on, so clients show its voice settings. Missing means false
+  @JsonKey(includeIfNull: false, name: 'fluxer_voice')
+  final bool? fluxerVoice;
 
   /// Whether the instance sends emails (verification, password reset, etc.)
   @JsonKey(name: 'emails_enabled', defaultValue: false)

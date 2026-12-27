@@ -191,6 +191,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'CurrentSubscriptionPriceResponse': CurrentSubscriptionPriceResponse.fromJson,
   'CurrentSubscriptionPriceResponseVariant1':
       CurrentSubscriptionPriceResponseVariant1.fromJson,
+  'CustomCallSoundRequest': CustomCallSoundRequest.fromJson,
   'CustomStatusPayload': CustomStatusPayload.fromJson,
   'CustomStatusResponse': CustomStatusResponse.fromJson,
   'DateOfBirthUpdateRequest': DateOfBirthUpdateRequest.fromJson,
@@ -296,6 +297,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'FavoritesAssignmentResponse': FavoritesAssignmentResponse.fromJson,
   'FavoritesSearchResponse': FavoritesSearchResponse.fromJson,
   'FavoritesStateResponse': FavoritesStateResponse.fromJson,
+  'FluxerVoiceAssignmentResponse': FluxerVoiceAssignmentResponse.fromJson,
   'FollowedChannelResponse': FollowedChannelResponse.fromJson,
   'ForgotPasswordRequest': ForgotPasswordRequest.fromJson,
   'ForumTagRequest': ForumTagRequest.fromJson,
@@ -420,6 +422,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
       GuildRoleHoistPositionsRequestItem.fromJson,
   'GuildRolePositionsRequestItem': GuildRolePositionsRequestItem.fromJson,
   'GuildRoleResponse': GuildRoleResponse.fromJson,
+  'GuildRoleTags': GuildRoleTags.fromJson,
   'GuildRoleUpdateRequest': GuildRoleUpdateRequest.fromJson,
   'GuildSelfAssignableRoleResponse': GuildSelfAssignableRoleResponse.fromJson,
   'GuildSelfAssignableRoleSectionResponse':
@@ -430,6 +433,11 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
       GuildSelfAssignableRoleSectionsUpdateRequestSections.fromJson,
   'GuildSelfAssignableRoleSectionsUpdateRequestSectionsRoles':
       GuildSelfAssignableRoleSectionsUpdateRequestSectionsRoles.fromJson,
+  'GuildSoundboardSoundCreateRequest':
+      GuildSoundboardSoundCreateRequest.fromJson,
+  'GuildSoundboardSoundListResponse': GuildSoundboardSoundListResponse.fromJson,
+  'GuildSoundboardSoundUpdateRequest':
+      GuildSoundboardSoundUpdateRequest.fromJson,
   'GuildStageVoiceChannelCreateRequest':
       GuildStageVoiceChannelCreateRequest.fromJson,
   'GuildStageVoiceChannelCreateRequestPermissionOverwrites':
@@ -536,6 +544,8 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'InviteResponseSchemaGuildInviteResponse':
       InviteResponseSchemaGuildInviteResponse.fromJson,
   'IpAuthorizationPollResponse': IpAuthorizationPollResponse.fromJson,
+  'JoinSound': JoinSound.fromJson,
+  'JoinSoundInput': JoinSoundInput.fromJson,
   'LibredeskWebhook': LibredeskWebhook.fromJson,
   'LibredeskWebhookPayload': LibredeskWebhookPayload.fromJson,
   'LibredeskWebhookPayloadAttachments':
@@ -862,6 +872,8 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'SlackWebhookRequestAttachments': SlackWebhookRequestAttachments.fromJson,
   'SlackWebhookRequestAttachmentsFields':
       SlackWebhookRequestAttachmentsFields.fromJson,
+  'SoundboardSoundResponse': SoundboardSoundResponse.fromJson,
+  'SoundboardSoundSendRequest': SoundboardSoundSendRequest.fromJson,
   'SsoCompleteRequest': SsoCompleteRequest.fromJson,
   'SsoCompleteResponse': SsoCompleteResponse.fromJson,
   'SsoCompleteResponseVariant1': SsoCompleteResponseVariant1.fromJson,
@@ -939,6 +951,8 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'ThrottledError': ThrottledError.fromJson,
   'ThrottledErrorErrors': ThrottledErrorErrors.fromJson,
   'TicketResponse': TicketResponse.fromJson,
+  'TokenSendWarningAssignmentResponse':
+      TokenSendWarningAssignmentResponse.fromJson,
   'TypingCooldownResponse': TypingCooldownResponse.fromJson,
   'UnfurlRequest': UnfurlRequest.fromJson,
   'UnregisterMobileDeviceRequest': UnregisterMobileDeviceRequest.fromJson,
@@ -994,6 +1008,16 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'VerifyEmailRequest': VerifyEmailRequest.fromJson,
   'VoiceActivitySharingUpdateRequest':
       VoiceActivitySharingUpdateRequest.fromJson,
+  'VoiceDavePublicKeyMatchRequest': VoiceDavePublicKeyMatchRequest.fromJson,
+  'VoiceDavePublicKeyMatchResponse': VoiceDavePublicKeyMatchResponse.fromJson,
+  'VoiceDavePublicKeyUploadRequest': VoiceDavePublicKeyUploadRequest.fromJson,
+  'VoiceFluxerVoiceOutcomeReportQoe': VoiceFluxerVoiceOutcomeReportQoe.fromJson,
+  'VoiceFluxerVoiceOutcomeReportRequest':
+      VoiceFluxerVoiceOutcomeReportRequest.fromJson,
+  'VoiceFluxerVoiceServerCheckRequest':
+      VoiceFluxerVoiceServerCheckRequest.fromJson,
+  'VoiceFluxerVoiceServerCheckResponse':
+      VoiceFluxerVoiceServerCheckResponse.fromJson,
   'VoiceJoinPreviewRequest': VoiceJoinPreviewRequest.fromJson,
   'VoiceJoinPreviewResponse': VoiceJoinPreviewResponse.fromJson,
   'VoiceJoinPreviewResponseRegion': VoiceJoinPreviewResponseRegion.fromJson,

@@ -4,7 +4,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-import 'favorite_item_response_send_as_send_as.dart';
 import 'favorite_item_response_source.dart';
 import 'favorite_item_status.dart';
 import 'favorite_kind.dart';
@@ -37,6 +36,8 @@ class FavoriteItemResponse {
     required this.sendAs,
     required this.status,
     required this.stored,
+    required this.keptUntil,
+    required this.copyExpired,
     required this.size,
     required this.favoritedAt,
     required this.lastUsedAt,
@@ -87,18 +88,23 @@ class FavoriteItemResponse {
   @JsonKey(defaultValue: _$missingFavoriteItemResponseSource)
   final FavoriteItemResponseSource source;
 
-  /// Send with favorite_item_id, or put the link in the message
-  @JsonKey(
-    name: 'send_as',
-    defaultValue: FavoriteItemResponseSendAsSendAs.$unknown,
-  )
-  final FavoriteItemResponseSendAsSendAs sendAs;
+  /// Always link. Clients put the link in the message
+  @JsonKey(name: 'send_as', defaultValue: '')
+  final String sendAs;
   @JsonKey(defaultValue: FavoriteItemStatus.$unknown)
   final FavoriteItemStatus status;
 
   /// Whether the file is kept by Fluxer, for saved media copies and restored files
   @JsonKey(defaultValue: false)
   final bool stored;
+
+  /// When the kept file expires unless the favorite is sent again, null when there is no expiry
+  @JsonKey(includeIfNull: true, name: 'kept_until')
+  final DateTime? keptUntil;
+
+  /// Whether the kept file expired and was removed
+  @JsonKey(name: 'copy_expired', defaultValue: false)
+  final bool copyExpired;
 
   /// Size in bytes, 0 while unknown
   @JsonKey(defaultValue: 0)

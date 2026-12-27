@@ -83,6 +83,12 @@ enum AuditLogActionType {
   stageInstanceUpdate(84),
   @JsonValue(85)
   stageInstanceDelete(85),
+  @JsonValue(130)
+  soundboardSoundCreate(130),
+  @JsonValue(131)
+  soundboardSoundUpdate(131),
+  @JsonValue(132)
+  soundboardSoundDelete(132),
   @JsonValue(110)
   threadCreate(110),
   @JsonValue(111)

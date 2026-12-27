@@ -135,6 +135,8 @@ enum ApiErrorCode {
   conflict('CONFLICT'),
   @JsonValue('CONTENT_BLOCKED')
   contentBlocked('CONTENT_BLOCKED'),
+  @JsonValue('DAVE_INVALID_PUBLIC_KEY_SELF_SIGNATURE')
+  daveInvalidPublicKeySelfSignature('DAVE_INVALID_PUBLIC_KEY_SELF_SIGNATURE'),
   @JsonValue('DELETION_FAILED')
   deletionFailed('DELETION_FAILED'),
   @JsonValue('DISCOVERY_ALREADY_APPLIED')
@@ -359,16 +361,12 @@ enum ApiErrorCode {
   maxApplications('MAX_APPLICATIONS'),
   @JsonValue('MAX_BADGES')
   maxBadges('MAX_BADGES'),
-  @JsonValue('MAX_BOOKMARKS')
-  maxBookmarks('MAX_BOOKMARKS'),
   @JsonValue('MAX_ACTIVE_THREADS')
   maxActiveThreads('MAX_ACTIVE_THREADS'),
   @JsonValue('MAX_CATEGORY_CHANNELS')
   maxCategoryChannels('MAX_CATEGORY_CHANNELS'),
   @JsonValue('MAX_EMOJIS')
   maxEmojis('MAX_EMOJIS'),
-  @JsonValue('MAX_FAVORITE_MEMES')
-  maxFavoriteMemes('MAX_FAVORITE_MEMES'),
   @JsonValue('MAX_FRIENDS')
   maxFriends('MAX_FRIENDS'),
   @JsonValue('MAX_FORUM_TAGS')
@@ -399,6 +397,8 @@ enum ApiErrorCode {
   maxReactions('MAX_REACTIONS'),
   @JsonValue('MAX_SELF_ASSIGNED_ROLES')
   maxSelfAssignedRoles('MAX_SELF_ASSIGNED_ROLES'),
+  @JsonValue('MAX_GUILD_SOUNDBOARD_SOUNDS')
+  maxGuildSoundboardSounds('MAX_GUILD_SOUNDBOARD_SOUNDS'),
   @JsonValue('MAX_STICKERS')
   maxStickers('MAX_STICKERS'),
   @JsonValue('MAX_THREAD_MEMBERS')
@@ -451,8 +451,6 @@ enum ApiErrorCode {
   passkeyConfirmationRequired('PASSKEY_CONFIRMATION_REQUIRED'),
   @JsonValue('POLL_EXPIRED')
   pollExpired('POLL_EXPIRED'),
-  @JsonValue('POLLS_UNAVAILABLE')
-  pollsUnavailable('POLLS_UNAVAILABLE'),
   @JsonValue('PREMIUM_PURCHASE_BLOCKED')
   premiumPurchaseBlocked('PREMIUM_PURCHASE_BLOCKED'),
   @JsonValue('PREVIEW_MUST_BE_JPEG')
@@ -533,6 +531,10 @@ enum ApiErrorCode {
   stripeWebhookSignatureInvalid('STRIPE_WEBHOOK_SIGNATURE_INVALID'),
   @JsonValue('STRIPE_WEBHOOK_SIGNATURE_MISSING')
   stripeWebhookSignatureMissing('STRIPE_WEBHOOK_SIGNATURE_MISSING'),
+  @JsonValue('SUPPORT_RESOURCES_BLOCKED')
+  supportResourcesBlocked('SUPPORT_RESOURCES_BLOCKED'),
+  @JsonValue('SUPPORT_RESOURCES_SEND_FAILED')
+  supportResourcesSendFailed('SUPPORT_RESOURCES_SEND_FAILED'),
   @JsonValue('DIRECT_MESSAGES_DISABLED')
   directMessagesDisabled('DIRECT_MESSAGES_DISABLED'),
   @JsonValue('FRIENDS_DISABLED')
@@ -721,6 +723,8 @@ enum ApiErrorCode {
   unknownReport('UNKNOWN_REPORT'),
   @JsonValue('UNKNOWN_ROLE')
   unknownRole('UNKNOWN_ROLE'),
+  @JsonValue('UNKNOWN_SOUNDBOARD_SOUND')
+  unknownSoundboardSound('UNKNOWN_SOUNDBOARD_SOUND'),
   @JsonValue('UNKNOWN_STICKER')
   unknownSticker('UNKNOWN_STICKER'),
   @JsonValue('UNKNOWN_THREAD_MEMBER')
@@ -729,6 +733,12 @@ enum ApiErrorCode {
   unknownUserFlag('UNKNOWN_USER_FLAG'),
   @JsonValue('UNKNOWN_USER')
   unknownUser('UNKNOWN_USER'),
+  @JsonValue('UNKNOWN_VOICE_OPS_JOB')
+  unknownVoiceOpsJob('UNKNOWN_VOICE_OPS_JOB'),
+  @JsonValue('UNKNOWN_VOICE_OPS_PIN')
+  unknownVoiceOpsPin('UNKNOWN_VOICE_OPS_PIN'),
+  @JsonValue('UNKNOWN_VOICE_QOS_RULE')
+  unknownVoiceQosRule('UNKNOWN_VOICE_QOS_RULE'),
   @JsonValue('UNKNOWN_VOICE_REGION')
   unknownVoiceRegion('UNKNOWN_VOICE_REGION'),
   @JsonValue('UNKNOWN_VOICE_SERVER')
@@ -739,6 +749,28 @@ enum ApiErrorCode {
   unknownApplication('UNKNOWN_APPLICATION'),
   @JsonValue('UNKNOWN_WEBHOOK')
   unknownWebhook('UNKNOWN_WEBHOOK'),
+  @JsonValue('VOICE_MIGRATION_API_NOT_READY')
+  voiceMigrationApiNotReady('VOICE_MIGRATION_API_NOT_READY'),
+  @JsonValue('VOICE_MIGRATION_CONFLICT')
+  voiceMigrationConflict('VOICE_MIGRATION_CONFLICT'),
+  @JsonValue('VOICE_MOVES_DISABLED')
+  voiceMovesDisabled('VOICE_MOVES_DISABLED'),
+  @JsonValue('VOICE_MOVE_P2P_CHANNEL')
+  voiceMoveP2pChannel('VOICE_MOVE_P2P_CHANNEL'),
+  @JsonValue('VOICE_MOVE_TARGET_AGE_RESTRICTED')
+  voiceMoveTargetAgeRestricted('VOICE_MOVE_TARGET_AGE_RESTRICTED'),
+  @JsonValue('VOICE_MOVE_TARGET_UNSUPPORTED')
+  voiceMoveTargetUnsupported('VOICE_MOVE_TARGET_UNSUPPORTED'),
+  @JsonValue('VOICE_OPS_CANARY_NOT_RUNNING')
+  voiceOpsCanaryNotRunning('VOICE_OPS_CANARY_NOT_RUNNING'),
+  @JsonValue('VOICE_OPS_JOB_STATE_CONFLICT')
+  voiceOpsJobStateConflict('VOICE_OPS_JOB_STATE_CONFLICT'),
+  @JsonValue('VOICE_OPS_PIN_VERSION_CONFLICT')
+  voiceOpsPinVersionConflict('VOICE_OPS_PIN_VERSION_CONFLICT'),
+  @JsonValue('VOICE_OPS_STATE_TRANSITION_INVALID')
+  voiceOpsStateTransitionInvalid('VOICE_OPS_STATE_TRANSITION_INVALID'),
+  @JsonValue('VOICE_OPS_TABLES_MISSING')
+  voiceOpsTablesMissing('VOICE_OPS_TABLES_MISSING'),
   @JsonValue('WEBHOOK_FORUM_TARGET_CONFLICT')
   webhookForumTargetConflict('WEBHOOK_FORUM_TARGET_CONFLICT'),
   @JsonValue('WEBHOOK_FORUM_TARGET_REQUIRED')
@@ -781,10 +813,14 @@ enum ApiErrorCode {
   voiceNodeTokenExpired('VOICE_NODE_TOKEN_EXPIRED'),
   @JsonValue('VOICE_NODE_UNKNOWN')
   voiceNodeUnknown('VOICE_NODE_UNKNOWN'),
+  @JsonValue('VOICE_QOS_RULE_VERSION_CONFLICT')
+  voiceQosRuleVersionConflict('VOICE_QOS_RULE_VERSION_CONFLICT'),
   @JsonValue('VOICE_SERVER_API_KEY_IN_USE')
   voiceServerApiKeyInUse('VOICE_SERVER_API_KEY_IN_USE'),
   @JsonValue('VOICE_SERVER_ID_IN_USE')
   voiceServerIdInUse('VOICE_SERVER_ID_IN_USE'),
+  @JsonValue('VOICE_SERVER_UNSUPPORTED_BACKEND')
+  voiceServerUnsupportedBackend('VOICE_SERVER_UNSUPPORTED_BACKEND'),
   @JsonValue('WEBAUTHN_CREDENTIAL_LIMIT_REACHED')
   webauthnCredentialLimitReached('WEBAUTHN_CREDENTIAL_LIMIT_REACHED'),
   @JsonValue('ACCOUNT_VERIFICATION_REQUIRED')
@@ -855,6 +891,10 @@ enum ApiErrorCode {
   stageChannelsUnavailable('STAGE_CHANNELS_UNAVAILABLE'),
   @JsonValue('SELF_ASSIGNABLE_ROLES_UNAVAILABLE')
   selfAssignableRolesUnavailable('SELF_ASSIGNABLE_ROLES_UNAVAILABLE'),
+  @JsonValue('MANAGED_ROLE_CANNOT_BE_ASSIGNED')
+  managedRoleCannotBeAssigned('MANAGED_ROLE_CANNOT_BE_ASSIGNED'),
+  @JsonValue('MANAGED_ROLE_CANNOT_BE_DELETED')
+  managedRoleCannotBeDeleted('MANAGED_ROLE_CANNOT_BE_DELETED'),
   @JsonValue('STAGE_CLIENT_UNSUPPORTED')
   stageClientUnsupported('STAGE_CLIENT_UNSUPPORTED'),
   @JsonValue('STAGE_UNAVAILABLE')
@@ -865,8 +905,6 @@ enum ApiErrorCode {
   favoriteItemUnavailable('FAVORITE_ITEM_UNAVAILABLE'),
   @JsonValue('FAVORITE_FILE_MISMATCH')
   favoriteFileMismatch('FAVORITE_FILE_MISMATCH'),
-  @JsonValue('FAVORITES_UNAVAILABLE')
-  favoritesUnavailable('FAVORITES_UNAVAILABLE'),
 
   /// Default value for all unparsed values, allows backward compatibility when adding new values on the backend.
   $unknown(null);

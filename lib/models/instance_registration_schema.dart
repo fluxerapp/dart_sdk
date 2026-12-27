@@ -14,6 +14,7 @@ class InstanceRegistrationSchema {
   const InstanceRegistrationSchema({
     required this.mode,
     required this.adminRegistrationUrlsEnabled,
+    required this.pendingApprovalMessage,
   });
 
   factory InstanceRegistrationSchema.fromJson(Map<String, Object?> json) =>
@@ -26,6 +27,10 @@ class InstanceRegistrationSchema {
   /// Whether admin-issued registration URLs are accepted
   @JsonKey(name: 'admin_registration_urls_enabled', defaultValue: false)
   final bool adminRegistrationUrlsEnabled;
+
+  /// Plain text to show while a new account waits for admin approval, or null for the default notice
+  @JsonKey(includeIfNull: true, name: 'pending_approval_message')
+  final String? pendingApprovalMessage;
 
   Map<String, Object?> toJson() => _$InstanceRegistrationSchemaToJson(this);
 }

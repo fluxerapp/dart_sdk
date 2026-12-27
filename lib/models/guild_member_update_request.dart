@@ -169,7 +169,7 @@ class GuildMemberUpdateRequest {
     );
   }
 
-  /// Array of role IDs to assign to the member (max 250)
+  /// Array of role IDs to assign to the member (max 250). Roles that belong to a bot stay on the member when left out and can't be added
   @JsonKey(includeIfNull: false)
   final List<SnowflakeType>? roles;
 

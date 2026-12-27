@@ -28,6 +28,7 @@ VoiceJoinResponse _$VoiceJoinResponseFromJson(Map<String, dynamic> json) =>
                     .toList() ??
                 [],
           ),
+          eventsUrl: $checkedConvert('events_url', (v) => v as String?),
         );
         return val;
       },
@@ -37,6 +38,7 @@ VoiceJoinResponse _$VoiceJoinResponseFromJson(Map<String, dynamic> json) =>
         'webhookUrl': 'webhook_url',
         'nodeUrl': 'node_url',
         'turnServers': 'turn_servers',
+        'eventsUrl': 'events_url',
       },
     );
 
@@ -46,6 +48,7 @@ Map<String, dynamic> _$VoiceJoinResponseToJson(VoiceJoinResponse instance) =>
       'region_id': instance.regionId,
       'endpoint': instance.endpoint,
       'webhook_url': instance.webhookUrl,
+      'events_url': ?instance.eventsUrl,
       'node_url': instance.nodeUrl,
       'turn_servers': instance.turnServers,
     };

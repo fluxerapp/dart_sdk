@@ -43,7 +43,7 @@ class StreamPreviewUploadUrlResponseSchema {
   @JsonKey(name: 'expires_in', defaultValue: 0)
   final Int32Type expiresIn;
 
-  /// Maximum supported preview image size in bytes
+  /// Maximum supported preview size in bytes
   @JsonKey(name: 'max_bytes', defaultValue: 0)
   final Int32Type maxBytes;
 

@@ -25,6 +25,7 @@ class VoiceJoinPreviewResponse {
     required this.release,
     required this.expiresAt,
     required this.turnServers,
+    this.eventsUrl,
   });
 
   factory VoiceJoinPreviewResponse.fromJson(Map<String, Object?> json) =>
@@ -63,6 +64,10 @@ class VoiceJoinPreviewResponse {
   /// URL the server sends LiveKit webhooks to
   @JsonKey(name: 'webhook_url', defaultValue: '')
   final String webhookUrl;
+
+  /// URL a fluxer_voice server sends its events to, present only for a fluxer_voice server
+  @JsonKey(includeIfNull: false, name: 'events_url')
+  final String? eventsUrl;
 
   /// Version of the API server code
   @JsonKey(name: 'api_code_version', defaultValue: 0)

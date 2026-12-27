@@ -6,6 +6,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 import 'channel_overrides.dart';
 import 'int32_type.dart';
+import 'join_sound.dart';
 import 'snowflake_string_type.dart';
 import 'user_guild_settings_response_mute_config.dart';
 import 'user_notification_settings.dart';
@@ -26,6 +27,7 @@ class UserGuildSettingsResponse {
     required this.channelOverrides,
     required this.version,
     this.unreadBadges,
+    this.joinSound,
   });
 
   factory UserGuildSettingsResponse.fromJson(Map<String, Object?> json) =>
@@ -73,6 +75,10 @@ class UserGuildSettingsResponse {
   /// Default unread badges level for the guild
   @JsonKey(includeIfNull: false, name: 'unread_badges')
   final UserNotificationSettings? unreadBadges;
+
+  /// Soundboard sound played when joining a voice channel in this guild, or in every guild for the null guild row, left out when none is set
+  @JsonKey(includeIfNull: false, name: 'join_sound')
+  final JoinSound? joinSound;
 
   /// The version number of these settings for sync
   @JsonKey(defaultValue: 0)

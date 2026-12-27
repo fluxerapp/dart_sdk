@@ -54,6 +54,7 @@ VoiceJoinPreviewResponse _$VoiceJoinPreviewResponseFromJson(
                 .toList() ??
             [],
       ),
+      eventsUrl: $checkedConvert('events_url', (v) => v as String?),
     );
     return val;
   },
@@ -66,6 +67,7 @@ VoiceJoinPreviewResponse _$VoiceJoinPreviewResponseFromJson(
     'apiCodeVersion': 'api_code_version',
     'expiresAt': 'expires_at',
     'turnServers': 'turn_servers',
+    'eventsUrl': 'events_url',
   },
 );
 
@@ -81,6 +83,7 @@ Map<String, dynamic> _$VoiceJoinPreviewResponseToJson(
   'suggested_hostname': instance.suggestedHostname,
   'soft_connection_limit': instance.softConnectionLimit,
   'webhook_url': instance.webhookUrl,
+  'events_url': ?instance.eventsUrl,
   'api_code_version': instance.apiCodeVersion,
   'release': instance.release,
   'expires_at': instance.expiresAt,

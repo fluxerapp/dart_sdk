@@ -15,6 +15,7 @@ class VoiceStateUpdateSelfRequest {
   VoiceStateUpdateSelfRequest({
     required this.channelId,
     this.suppress,
+    this.silent,
     JsonNullable<DateTime> requestToSpeakTimestamp =
         const JsonNullable<DateTime>.undefined(),
   }) : requestToSpeakTimestamp = requestToSpeakTimestamp,
@@ -25,6 +26,7 @@ class VoiceStateUpdateSelfRequest {
     required this.channelId,
     this.suppress,
     this.requestToSpeakTimestampValue,
+    this.silent,
   }) : requestToSpeakTimestamp = const JsonNullable<DateTime>.undefined(),
        _requestToSpeakTimestampPresent = false;
   factory VoiceStateUpdateSelfRequest.patch(Map<String, Object?> json) =>
@@ -38,6 +40,7 @@ class VoiceStateUpdateSelfRequest {
       requestToSpeakTimestamp: json.containsKey('request_to_speak_timestamp')
           ? JsonNullable<DateTime>.of(value.requestToSpeakTimestampValue)
           : const JsonNullable<DateTime>.undefined(),
+      silent: value.silent,
     );
   }
 
@@ -48,6 +51,10 @@ class VoiceStateUpdateSelfRequest {
   /// Whether the user is in the audience. Setting false needs MUTE_MEMBERS or MODERATE_STAGE
   @JsonKey(includeIfNull: false)
   final bool? suppress;
+
+  /// Accept an invite to speak without posting a speaker message
+  @JsonKey(includeIfNull: false)
+  final bool? silent;
   @JsonKey(includeFromJson: false, includeToJson: false)
   final JsonNullable<DateTime> requestToSpeakTimestamp;
   @JsonKey(includeIfNull: false, name: 'request_to_speak_timestamp')

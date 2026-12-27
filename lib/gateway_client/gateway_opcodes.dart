@@ -19,5 +19,11 @@ abstract final class GatewayOpcodes {
   static const int lazyRequest = 14;
   static const int requestGuildCounts = 15;
   static const int requestChannelMemberCounts = 16;
+  static const int streamCreate = 18;
+  static const int streamDelete = 19;
+  static const int streamWatch = 20;
+  static const int streamPing = 21;
+  static const int streamSetPaused = 22;
   static const int requestForumUnreads = 28;
+  static const int requestSoundboardSounds = 31;
 }

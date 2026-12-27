@@ -4,21 +4,22 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// Send with favorite_item_id, or put the link in the message
+/// The voice engine that ran the session
 @JsonEnum()
-enum FavoriteItemResponseSendAsSendAs {
-  @JsonValue('attachment')
-  attachment('attachment'),
-  @JsonValue('link')
-  link('link'),
+enum VoiceFluxerVoiceOutcomeReportRequestEngineEngine {
+  @JsonValue('native')
+  native('native'),
+  @JsonValue('web')
+  web('web'),
 
   /// Default value for all unparsed values, allows backward compatibility when adding new values on the backend.
   $unknown(null);
 
-  const FavoriteItemResponseSendAsSendAs(this.json);
+  const VoiceFluxerVoiceOutcomeReportRequestEngineEngine(this.json);
 
-  factory FavoriteItemResponseSendAsSendAs.fromJson(String json) =>
-      values.firstWhere((e) => e.json == json, orElse: () => $unknown);
+  factory VoiceFluxerVoiceOutcomeReportRequestEngineEngine.fromJson(
+    String json,
+  ) => values.firstWhere((e) => e.json == json, orElse: () => $unknown);
 
   final String? json;
 
@@ -28,6 +29,6 @@ enum FavoriteItemResponseSendAsSendAs {
   String toString() => json ?? super.toString();
 
   /// Returns all defined enum values excluding the $unknown value.
-  static List<FavoriteItemResponseSendAsSendAs> get $valuesDefined =>
-      values.where((value) => value != $unknown).toList();
+  static List<VoiceFluxerVoiceOutcomeReportRequestEngineEngine>
+  get $valuesDefined => values.where((value) => value != $unknown).toList();
 }

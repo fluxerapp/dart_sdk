@@ -22,6 +22,7 @@ VoiceStateUpdateSelfRequest _$VoiceStateUpdateSelfRequestFromJson(
         'request_to_speak_timestamp',
         (v) => v == null ? null : DateTime.parse(v as String),
       ),
+      silent: $checkedConvert('silent', (v) => v as bool?),
     );
     return val;
   },
@@ -36,6 +37,7 @@ Map<String, dynamic> _$VoiceStateUpdateSelfRequestToJson(
 ) => <String, dynamic>{
   'channel_id': instance.channelId,
   'suppress': ?instance.suppress,
+  'silent': ?instance.silent,
   'request_to_speak_timestamp': ?instance.requestToSpeakTimestampValue
       ?.toIso8601String(),
 };

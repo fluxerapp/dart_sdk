@@ -74,7 +74,7 @@ class VoiceNodeResponse {
   @JsonKey(name: 'turn_servers', defaultValue: <VoiceTurnServer>[])
   final List<VoiceTurnServer> turnServers;
 
-  /// What this API supports for voice servers. server_addresses means it accepts public_ipv4 and public_ipv6 in updates
+  /// What this API supports for voice servers. server_addresses means it accepts public_ipv4 and public_ipv6 in updates, stopping means it accepts stopping in updates, evacuate means it moves calls off a stopping server that requests it, migrate means participant events may have topology and owner epochs, operator_state means the operator state of the server is stored on the API
   @JsonKey(defaultValue: <String>[])
   final List<String> features;
 

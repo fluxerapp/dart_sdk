@@ -7,6 +7,7 @@ import 'package:json_annotation/json_annotation.dart';
 import 'json_nullable.dart';
 
 import 'channel_overrides.dart';
+import 'join_sound_input.dart';
 import 'user_guild_settings_update_request_mute_config.dart';
 import 'user_notification_settings_input.dart';
 
@@ -29,6 +30,8 @@ class UserGuildSettingsUpdateRequest {
         const JsonNullable<Map<String, ChannelOverrides>>.undefined(),
     JsonNullable<UserNotificationSettingsInput> unreadBadges =
         const JsonNullable<UserNotificationSettingsInput>.undefined(),
+    JsonNullable<JoinSoundInput> joinSound =
+        const JsonNullable<JoinSoundInput>.undefined(),
   }) : muteConfig = muteConfig,
        muteConfigValue = muteConfig.value,
        _muteConfigPresent = muteConfig.isPresent,
@@ -37,7 +40,10 @@ class UserGuildSettingsUpdateRequest {
        _channelOverridesPresent = channelOverrides.isPresent,
        unreadBadges = unreadBadges,
        unreadBadgesValue = unreadBadges.value,
-       _unreadBadgesPresent = unreadBadges.isPresent;
+       _unreadBadgesPresent = unreadBadges.isPresent,
+       joinSound = joinSound,
+       joinSoundValue = joinSound.value,
+       _joinSoundPresent = joinSound.isPresent;
 
   const UserGuildSettingsUpdateRequest._({
     this.messageNotifications,
@@ -49,6 +55,7 @@ class UserGuildSettingsUpdateRequest {
     this.hideMutedChannels,
     this.channelOverridesValue,
     this.unreadBadgesValue,
+    this.joinSoundValue,
   }) : muteConfig =
            const JsonNullable<
              UserGuildSettingsUpdateRequestMuteConfig
@@ -59,7 +66,9 @@ class UserGuildSettingsUpdateRequest {
        _channelOverridesPresent = false,
        unreadBadges =
            const JsonNullable<UserNotificationSettingsInput>.undefined(),
-       _unreadBadgesPresent = false;
+       _unreadBadgesPresent = false,
+       joinSound = const JsonNullable<JoinSoundInput>.undefined(),
+       _joinSoundPresent = false;
   factory UserGuildSettingsUpdateRequest.patch(Map<String, Object?> json) =>
       UserGuildSettingsUpdateRequest.fromJson(json);
 
@@ -89,6 +98,9 @@ class UserGuildSettingsUpdateRequest {
               value.unreadBadgesValue,
             )
           : const JsonNullable<UserNotificationSettingsInput>.undefined(),
+      joinSound: json.containsKey('join_sound')
+          ? JsonNullable<JoinSoundInput>.of(value.joinSoundValue)
+          : const JsonNullable<JoinSoundInput>.undefined(),
     );
   }
 
@@ -130,6 +142,11 @@ class UserGuildSettingsUpdateRequest {
   @JsonKey(includeIfNull: false, name: 'unread_badges')
   final UserNotificationSettingsInput? unreadBadgesValue;
   final bool _unreadBadgesPresent;
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final JsonNullable<JoinSoundInput> joinSound;
+  @JsonKey(includeIfNull: false, name: 'join_sound')
+  final JoinSoundInput? joinSoundValue;
+  final bool _joinSoundPresent;
 
   Map<String, Object?> toJson() {
     final json = _$UserGuildSettingsUpdateRequestToJson(this);
@@ -141,6 +158,9 @@ class UserGuildSettingsUpdateRequest {
     }
     if (_unreadBadgesPresent) {
       json.putIfAbsent('unread_badges', () => unreadBadgesValue);
+    }
+    if (_joinSoundPresent) {
+      json.putIfAbsent('join_sound', () => joinSoundValue);
     }
     return json;
   }

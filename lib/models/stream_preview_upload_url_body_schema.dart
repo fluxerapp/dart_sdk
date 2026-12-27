@@ -23,7 +23,7 @@ class StreamPreviewUploadUrlBodySchema {
   @JsonKey(name: 'channel_id', defaultValue: '')
   final SnowflakeType channelId;
 
-  /// MIME type of the thumbnail image
+  /// MIME type of the thumbnail: image/jpeg, or application/vnd.fluxer.stream-preview for a thumbnail sealed with the call group keys of an end-to-end encrypted stream
   @JsonKey(includeIfNull: false, name: 'content_type')
   final String? contentType;
 

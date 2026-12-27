@@ -56,6 +56,10 @@ UserGuildSettingsResponse _$UserGuildSettingsResponseFromJson(
             ? null
             : UserNotificationSettings.fromJson((v as num).toInt()),
       ),
+      joinSound: $checkedConvert(
+        'join_sound',
+        (v) => v == null ? null : JoinSound.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -69,6 +73,7 @@ UserGuildSettingsResponse _$UserGuildSettingsResponseFromJson(
     'hideMutedChannels': 'hide_muted_channels',
     'channelOverrides': 'channel_overrides',
     'unreadBadges': 'unread_badges',
+    'joinSound': 'join_sound',
   },
 );
 
@@ -85,5 +90,6 @@ Map<String, dynamic> _$UserGuildSettingsResponseToJson(
   'hide_muted_channels': instance.hideMutedChannels,
   'channel_overrides': instance.channelOverrides,
   'unread_badges': ?instance.unreadBadges,
+  'join_sound': ?instance.joinSound,
   'version': instance.version,
 };

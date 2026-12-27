@@ -49,12 +49,7 @@ FavoriteItemResponse _$FavoriteItemResponseFromJson(
             ? _$missingFavoriteItemResponseSource()
             : FavoriteItemResponseSource.fromJson(v as Map<String, dynamic>),
       ),
-      sendAs: $checkedConvert(
-        'send_as',
-        (v) => v == null
-            ? FavoriteItemResponseSendAsSendAs.$unknown
-            : FavoriteItemResponseSendAsSendAs.fromJson(v as String),
-      ),
+      sendAs: $checkedConvert('send_as', (v) => v as String? ?? ''),
       status: $checkedConvert(
         'status',
         (v) => v == null
@@ -62,6 +57,11 @@ FavoriteItemResponse _$FavoriteItemResponseFromJson(
             : FavoriteItemStatus.fromJson(v as String),
       ),
       stored: $checkedConvert('stored', (v) => v as bool? ?? false),
+      keptUntil: $checkedConvert(
+        'kept_until',
+        (v) => v == null ? null : DateTime.parse(v as String),
+      ),
+      copyExpired: $checkedConvert('copy_expired', (v) => v as bool? ?? false),
       size: $checkedConvert('size', (v) => (v as num?)?.toInt() ?? 0),
       favoritedAt: $checkedConvert(
         'favorited_at',
@@ -81,6 +81,8 @@ FavoriteItemResponse _$FavoriteItemResponseFromJson(
     'contentHash': 'content_hash',
     'isGifv': 'is_gifv',
     'sendAs': 'send_as',
+    'keptUntil': 'kept_until',
+    'copyExpired': 'copy_expired',
     'favoritedAt': 'favorited_at',
     'lastUsedAt': 'last_used_at',
   },
@@ -109,6 +111,8 @@ Map<String, dynamic> _$FavoriteItemResponseToJson(
   'send_as': instance.sendAs,
   'status': instance.status,
   'stored': instance.stored,
+  'kept_until': instance.keptUntil?.toIso8601String(),
+  'copy_expired': instance.copyExpired,
   'size': instance.size,
   'favorited_at': instance.favoritedAt.toIso8601String(),
   'last_used_at': instance.lastUsedAt?.toIso8601String(),

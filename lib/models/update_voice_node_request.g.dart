@@ -23,6 +23,12 @@ UpdateVoiceNodeRequest _$UpdateVoiceNodeRequestFromJson(
       ),
       publicIpv4: $checkedConvert('public_ipv4', (v) => v as String?),
       publicIpv6: $checkedConvert('public_ipv6', (v) => v as String?),
+      stopping: $checkedConvert('stopping', (v) => v as bool?),
+      evacuate: $checkedConvert('evacuate', (v) => v as bool?),
+      stopGraceMs: $checkedConvert(
+        'stop_grace_ms',
+        (v) => (v as num?)?.toInt(),
+      ),
     );
     return val;
   },
@@ -32,6 +38,7 @@ UpdateVoiceNodeRequest _$UpdateVoiceNodeRequestFromJson(
     'softConnectionLimitValue': 'soft_connection_limit',
     'publicIpv4': 'public_ipv4',
     'publicIpv6': 'public_ipv6',
+    'stopGraceMs': 'stop_grace_ms',
   },
 );
 
@@ -42,6 +49,9 @@ Map<String, dynamic> _$UpdateVoiceNodeRequestToJson(
   'draining': ?instance.draining,
   'public_ipv4': ?instance.publicIpv4,
   'public_ipv6': ?instance.publicIpv6,
+  'stopping': ?instance.stopping,
+  'evacuate': ?instance.evacuate,
+  'stop_grace_ms': ?instance.stopGraceMs,
   'latitude': ?instance.latitudeValue,
   'longitude': ?instance.longitudeValue,
   'soft_connection_limit': ?instance.softConnectionLimitValue,

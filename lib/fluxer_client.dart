@@ -9,6 +9,7 @@ import 'o_auth2/o_auth2_api.dart';
 import 'messages/messages_api.dart';
 import 'auth/auth_api.dart';
 import 'channels/channels_api.dart';
+import 'soundboard/soundboard_api.dart';
 import 'invites/invites_api.dart';
 import 'saved_media/saved_media_api.dart';
 import 'webhooks/webhooks_api.dart';
@@ -53,6 +54,7 @@ class FluxerClient {
   MessagesApi? _messages;
   AuthApi? _auth;
   ChannelsApi? _channels;
+  SoundboardApi? _soundboard;
   InvitesApi? _invites;
   SavedMediaApi? _savedMedia;
   WebhooksApi? _webhooks;
@@ -93,6 +95,9 @@ class FluxerClient {
 
   ChannelsApi get channels =>
       _channels ??= ChannelsApi(_dio, baseUrl: _baseUrl);
+
+  SoundboardApi get soundboard =>
+      _soundboard ??= SoundboardApi(_dio, baseUrl: _baseUrl);
 
   InvitesApi get invites => _invites ??= InvitesApi(_dio, baseUrl: _baseUrl);
 

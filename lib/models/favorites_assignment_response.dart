@@ -16,11 +16,11 @@ class FavoritesAssignmentResponse {
   factory FavoritesAssignmentResponse.fromJson(Map<String, Object?> json) =>
       _$FavoritesAssignmentResponseFromJson(json);
 
-  /// Whether the client shows Favorites in place of Saved Media and favourite GIFs
+  /// Always true. Favorites is available to every account
   @JsonKey(defaultValue: false)
   final bool enabled;
 
-  /// Whether Favorites is on for the instance. While false, every client shows Saved Media
+  /// Always true. Kept for older clients
   @JsonKey(name: 'experiment_enabled')
   final bool experimentEnabled;
 

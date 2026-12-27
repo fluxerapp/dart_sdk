@@ -10,12 +10,20 @@ enum OperatorPassCurrencySchema {
   usd('USD'),
   @JsonValue('EUR')
   eur('EUR'),
+  @JsonValue('AUD')
+  aud('AUD'),
   @JsonValue('BRL')
   brl('BRL'),
+  @JsonValue('CAD')
+  cad('CAD'),
   @JsonValue('DKK')
   dkk('DKK'),
+  @JsonValue('GBP')
+  gbp('GBP'),
   @JsonValue('INR')
   inr('INR'),
+  @JsonValue('ISK')
+  isk('ISK'),
   @JsonValue('NOK')
   nok('NOK'),
   @JsonValue('PLN')

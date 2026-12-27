@@ -1194,7 +1194,7 @@ abstract class ChannelsApi {
 
   /// Get stream preview image.
   ///
-  /// Returns the current preview image of a stream.
+  /// Returns the current preview image of a stream. The preview of an end-to-end encrypted stream is sealed with the call's group keys and is only returned when the Accept header lists application/vnd.fluxer.stream-preview.
   ///
   /// [streamKey] - The stream key.
   @GET('/streams/{stream_key}/preview')

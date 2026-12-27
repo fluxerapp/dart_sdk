@@ -48,6 +48,12 @@ UserGuildSettingsUpdateRequest _$UserGuildSettingsUpdateRequestFromJson(
             ? null
             : UserNotificationSettingsInput.fromJson((v as num).toInt()),
       ),
+      joinSoundValue: $checkedConvert(
+        'join_sound',
+        (v) => v == null
+            ? null
+            : JoinSoundInput.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -60,6 +66,7 @@ UserGuildSettingsUpdateRequest _$UserGuildSettingsUpdateRequestFromJson(
     'hideMutedChannels': 'hide_muted_channels',
     'channelOverridesValue': 'channel_overrides',
     'unreadBadgesValue': 'unread_badges',
+    'joinSoundValue': 'join_sound',
   },
 );
 
@@ -75,4 +82,5 @@ Map<String, dynamic> _$UserGuildSettingsUpdateRequestToJson(
   'mute_config': ?instance.muteConfigValue,
   'channel_overrides': ?instance.channelOverridesValue,
   'unread_badges': ?instance.unreadBadgesValue,
+  'join_sound': ?instance.joinSoundValue,
 };

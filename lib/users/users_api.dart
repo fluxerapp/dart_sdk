@@ -58,6 +58,7 @@ import '../models/harvest_download_url_response.dart';
 import '../models/harvest_self_data_request.dart';
 import '../models/harvest_status_response_schema.dart';
 import '../models/harvest_status_response_schema_nullable.dart';
+import '../models/legacy_sound_list_response.dart';
 import '../models/mark_mentions_read_request.dart';
 import '../models/message_list_response.dart';
 import '../models/mfa_backup_codes_challenge_regenerate_request.dart';
@@ -605,6 +606,22 @@ abstract class UsersApi {
   @GET('/users/@me/harvest/{harvest_id}/download')
   Future<HarvestDownloadUrlResponse> getDataHarvestDownloadUrl({
     @Path('harvest_id') required SnowflakeType harvestId,
+  });
+
+  /// List your legacy sounds.
+  ///
+  /// Returns the entrance sounds you had before the soundboard as soundboard sound objects without a guild_id. A legacy sound can only be your own join_sound, with guild_id 0. It cannot be sent, shared or used by anyone else, and no route creates or edits one. Empty for users who never had an entrance sound.
+  @GET('/users/@me/legacy-sounds')
+  Future<LegacySoundListResponse> listLegacySounds();
+
+  /// Delete a legacy sound.
+  ///
+  /// Deletes one of your legacy sounds and its audio, and clears every join_sound of yours that pointed at it, with a USER_GUILD_SETTINGS_UPDATE for each changed settings row.
+  ///
+  /// [soundId] - The ID of the soundboard sound.
+  @DELETE('/users/@me/legacy-sounds/{sound_id}')
+  Future<void> deleteLegacySound({
+    @Path('sound_id') required SnowflakeType soundId,
   });
 
   /// List mentions for current user.

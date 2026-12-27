@@ -25,9 +25,16 @@ GuildRoleResponse _$GuildRoleResponseFromJson(
       mentionable: $checkedConvert('mentionable', (v) => v as bool? ?? false),
       icon: $checkedConvert('icon', (v) => v as String?),
       unicodeEmoji: $checkedConvert('unicode_emoji', (v) => v as String?),
+      managed: $checkedConvert('managed', (v) => v as bool? ?? false),
       hoistPosition: $checkedConvert(
         'hoist_position',
         (v) => (v as num?)?.toInt(),
+      ),
+      tags: $checkedConvert(
+        'tags',
+        (v) => v == null
+            ? null
+            : GuildRoleTags.fromJson(v as Map<String, dynamic>),
       ),
     );
     return val;
@@ -50,4 +57,6 @@ Map<String, dynamic> _$GuildRoleResponseToJson(GuildRoleResponse instance) =>
       'mentionable': instance.mentionable,
       'icon': instance.icon,
       'unicode_emoji': instance.unicodeEmoji,
+      'managed': instance.managed,
+      'tags': ?instance.tags,
     };

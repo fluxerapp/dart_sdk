@@ -34,6 +34,7 @@ import '../models/guild_response.dart';
 import '../models/guild_role_create_request.dart';
 import '../models/guild_role_hoist_positions_request.dart';
 import '../models/guild_role_list_response.dart';
+import '../models/guild_role_member_counts_response.dart';
 import '../models/guild_role_positions_request.dart';
 import '../models/guild_role_response.dart';
 import '../models/guild_role_update_request.dart';
@@ -370,7 +371,7 @@ abstract class GuildsApi {
 
   /// Remove role from current guild member.
   ///
-  /// Removes a self-assignable role from the current member. Fails with MISSING_PERMISSIONS for other roles unless you have MANAGE_ROLES.
+  /// Removes a self-assignable role from the current member. Removing a role that is in any self-assignable role section always works, also when the member can't use that section anymore. Fails with MISSING_PERMISSIONS for other roles unless you have MANAGE_ROLES.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -514,6 +515,16 @@ abstract class GuildsApi {
     @Path('guild_id') required SnowflakeType guildId,
   });
 
+  /// Get role member counts.
+  ///
+  /// Returns how many members have each role, keyed by role ID. @everyone is left out. Counts can be up to 30 seconds old. Requires the MANAGE_ROLES permission.
+  ///
+  /// [guildId] - The ID of the guild.
+  @GET('/guilds/{guild_id}/roles/member-counts')
+  Future<GuildRoleMemberCountsResponse> getGuildRoleMemberCounts({
+    @Path('guild_id') required SnowflakeType guildId,
+  });
+
   /// Update guild role.
   ///
   /// Updates the settings of a role. Requires the MANAGE_ROLES permission.
@@ -545,7 +556,7 @@ abstract class GuildsApi {
 
   /// Update self-assignable role sections.
   ///
-  /// Replaces the self-assignable role sections of the guild. Requires the MANAGE_GUILD and MANAGE_ROLES permissions, and either the SELF_ASSIGNABLE_ROLES feature on the guild or the self_assignable_roles experiment for the caller.
+  /// Replaces the self-assignable role sections of the guild. Requires the MANAGE_GUILD and MANAGE_ROLES permissions, and either the SELF_ASSIGNABLE_ROLES feature on the guild or the self_assignable_roles experiment for the caller. Any role except @everyone can be in a section. Problems with single roles fail with INVALID_FORM_BODY and one error per role, for example SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR for a role at or above the caller's highest role that the request adds or shows to more members.
   ///
   /// [guildId] - The ID of the guild.
   ///

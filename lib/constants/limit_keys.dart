@@ -24,14 +24,14 @@ abstract final class LimitKeys {
       'guild_visit_history_days_unverified';
   static const String maxAttachmentsPerMessage = 'max_attachments_per_message';
   static const String maxBioLength = 'max_bio_length';
-  static const String maxBookmarks = 'max_bookmarks';
   static const String maxBotAttachmentFileSize = 'max_bot_attachment_file_size';
+  static const String maxCameraBitrate = 'max_camera_bitrate';
+  static const String maxCameraFrameRate = 'max_camera_frame_rate';
   static const String maxCameraResolution = 'max_camera_resolution';
   static const String maxChannelsPerCategory = 'max_channels_per_category';
   static const String maxCustomBackgrounds = 'max_custom_backgrounds';
   static const String maxEmbedsPerMessage = 'max_embeds_per_message';
   static const String maxFavoriteMemeTags = 'max_favorite_meme_tags';
-  static const String maxFavoriteMemes = 'max_favorite_memes';
   static const String maxGroupDmRecipients = 'max_group_dm_recipients';
   static const String maxGroupDmsPerUser = 'max_group_dms_per_user';
   static const String maxGuildChannels = 'max_guild_channels';
@@ -44,6 +44,9 @@ abstract final class LimitKeys {
   static const String maxGuildInvites = 'max_guild_invites';
   static const String maxGuildMembers = 'max_guild_members';
   static const String maxGuildRoles = 'max_guild_roles';
+  static const String maxGuildSoundboardSoundsMore =
+      'max_guild_soundboard_sounds_more';
+  static const String maxGuildSoundboardSounds = 'max_guild_soundboard_sounds';
   static const String maxGuildStickersMore = 'max_guild_stickers_more';
   static const String maxGuildStickers = 'max_guild_stickers';
   static const String maxGuildVisits = 'max_guild_visits';
@@ -59,6 +62,8 @@ abstract final class LimitKeys {
       'max_private_channels_per_user';
   static const String maxReactionsPerMessage = 'max_reactions_per_message';
   static const String maxRelationships = 'max_relationships';
+  static const String maxScreenShareAudioBitrate =
+      'max_screen_share_audio_bitrate';
   static const String maxScreenShareBitrate = 'max_screen_share_bitrate';
   static const String maxScreenShareFrameRate = 'max_screen_share_frame_rate';
   static const String maxScreenShareResolution = 'max_screen_share_resolution';
@@ -69,6 +74,7 @@ abstract final class LimitKeys {
   static const String maxWebhooksPerGuild = 'max_webhooks_per_guild';
   static const String maxFavoriteTags = 'max_favorite_tags';
   static const String stickerMaxSize = 'sticker_max_size';
+  static const String voiceQosClass = 'voice_qos_class';
 
   static const List<String> values = <String>[
     avatarMaxSize,
@@ -86,14 +92,14 @@ abstract final class LimitKeys {
     guildVisitHistoryDaysUnverified,
     maxAttachmentsPerMessage,
     maxBioLength,
-    maxBookmarks,
     maxBotAttachmentFileSize,
+    maxCameraBitrate,
+    maxCameraFrameRate,
     maxCameraResolution,
     maxChannelsPerCategory,
     maxCustomBackgrounds,
     maxEmbedsPerMessage,
     maxFavoriteMemeTags,
-    maxFavoriteMemes,
     maxGroupDmRecipients,
     maxGroupDmsPerUser,
     maxGuildChannels,
@@ -105,6 +111,8 @@ abstract final class LimitKeys {
     maxGuildInvites,
     maxGuildMembers,
     maxGuildRoles,
+    maxGuildSoundboardSoundsMore,
+    maxGuildSoundboardSounds,
     maxGuildStickersMore,
     maxGuildStickers,
     maxGuildVisits,
@@ -119,6 +127,7 @@ abstract final class LimitKeys {
     maxPrivateChannelsPerUser,
     maxReactionsPerMessage,
     maxRelationships,
+    maxScreenShareAudioBitrate,
     maxScreenShareBitrate,
     maxScreenShareFrameRate,
     maxScreenShareResolution,
@@ -128,6 +137,7 @@ abstract final class LimitKeys {
     maxWebhooksPerGuild,
     maxFavoriteTags,
     stickerMaxSize,
+    voiceQosClass,
   ];
 
   static const Map<String, LimitScope> scopes = <String, LimitScope>{
@@ -146,14 +156,14 @@ abstract final class LimitKeys {
     guildVisitHistoryDaysUnverified: LimitScope.user,
     maxAttachmentsPerMessage: LimitScope.both,
     maxBioLength: LimitScope.user,
-    maxBookmarks: LimitScope.user,
     maxBotAttachmentFileSize: LimitScope.both,
+    maxCameraBitrate: LimitScope.user,
+    maxCameraFrameRate: LimitScope.user,
     maxCameraResolution: LimitScope.user,
     maxChannelsPerCategory: LimitScope.guild,
     maxCustomBackgrounds: LimitScope.user,
     maxEmbedsPerMessage: LimitScope.both,
     maxFavoriteMemeTags: LimitScope.user,
-    maxFavoriteMemes: LimitScope.user,
     maxGroupDmRecipients: LimitScope.user,
     maxGroupDmsPerUser: LimitScope.user,
     maxGuildChannels: LimitScope.guild,
@@ -165,6 +175,8 @@ abstract final class LimitKeys {
     maxGuildInvites: LimitScope.guild,
     maxGuildMembers: LimitScope.guild,
     maxGuildRoles: LimitScope.guild,
+    maxGuildSoundboardSoundsMore: LimitScope.guild,
+    maxGuildSoundboardSounds: LimitScope.guild,
     maxGuildStickersMore: LimitScope.guild,
     maxGuildStickers: LimitScope.guild,
     maxGuildVisits: LimitScope.user,
@@ -179,6 +191,7 @@ abstract final class LimitKeys {
     maxPrivateChannelsPerUser: LimitScope.user,
     maxReactionsPerMessage: LimitScope.guild,
     maxRelationships: LimitScope.user,
+    maxScreenShareAudioBitrate: LimitScope.user,
     maxScreenShareBitrate: LimitScope.user,
     maxScreenShareFrameRate: LimitScope.user,
     maxScreenShareResolution: LimitScope.user,
@@ -188,5 +201,6 @@ abstract final class LimitKeys {
     maxWebhooksPerGuild: LimitScope.guild,
     maxFavoriteTags: LimitScope.user,
     stickerMaxSize: LimitScope.guild,
+    voiceQosClass: LimitScope.user,
   };
 }

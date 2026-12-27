@@ -4,6 +4,8 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'voice_join_request_backend_backend.dart';
+
 part 'voice_join_request.g.dart';
 
 @JsonSerializable()
@@ -19,6 +21,7 @@ class VoiceJoinRequest {
     this.softConnectionLimit,
     this.publicIpv4,
     this.publicIpv6,
+    this.backend,
   });
 
   factory VoiceJoinRequest.fromJson(Map<String, Object?> json) =>
@@ -57,6 +60,10 @@ class VoiceJoinRequest {
   /// Public IPv6 address of the voice machine
   @JsonKey(includeIfNull: false, name: 'public_ipv6')
   final String? publicIpv6;
+
+  /// Voice server software of the server, livekit when omitted. A join token made for one backend refuses the other
+  @JsonKey(includeIfNull: false)
+  final VoiceJoinRequestBackendBackend? backend;
 
   Map<String, Object?> toJson() => _$VoiceJoinRequestToJson(this);
 }

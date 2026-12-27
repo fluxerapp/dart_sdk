@@ -48,7 +48,7 @@ class InstanceAccountIdentityUpdateRequest {
   @JsonKey(defaultValue: AccountIdentityModeSchema.$unknown)
   final AccountIdentityModeSchema mode;
 
-  /// How usernames are tagged. Defaults to none. Username sign-in accepts only none
+  /// How usernames are tagged. Defaults to none
   @JsonKey(includeIfNull: false, name: 'tag_style')
   final TagStyleSchema? tagStyle;
   @JsonKey(includeFromJson: false, includeToJson: false)

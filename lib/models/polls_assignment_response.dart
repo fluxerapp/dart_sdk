@@ -16,11 +16,11 @@ class PollsAssignmentResponse {
   factory PollsAssignmentResponse.fromJson(Map<String, Object?> json) =>
       _$PollsAssignmentResponseFromJson(json);
 
-  /// Whether this person can create polls outside guilds with the POLLS feature
+  /// Always true. Polls are available to every account, bot and webhook
   @JsonKey(defaultValue: false)
   final bool enabled;
 
-  /// Whether polls are on for the instance. While false, nobody can create polls, even in POLLS guilds
+  /// Always true. Kept for older clients
   @JsonKey(name: 'experiment_enabled')
   final bool experimentEnabled;
 

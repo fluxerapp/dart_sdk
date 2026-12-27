@@ -15,6 +15,9 @@ class UpdateVoiceNodeRequest {
     this.draining,
     this.publicIpv4,
     this.publicIpv6,
+    this.stopping,
+    this.evacuate,
+    this.stopGraceMs,
     JsonNullable<num> latitude = const JsonNullable<num>.undefined(),
     JsonNullable<num> longitude = const JsonNullable<num>.undefined(),
     JsonNullable<int> softConnectionLimit = const JsonNullable<int>.undefined(),
@@ -36,6 +39,9 @@ class UpdateVoiceNodeRequest {
     this.softConnectionLimitValue,
     this.publicIpv4,
     this.publicIpv6,
+    this.stopping,
+    this.evacuate,
+    this.stopGraceMs,
   }) : latitude = const JsonNullable<num>.undefined(),
        _latitudePresent = false,
        longitude = const JsonNullable<num>.undefined(),
@@ -61,6 +67,9 @@ class UpdateVoiceNodeRequest {
           : const JsonNullable<int>.undefined(),
       publicIpv4: value.publicIpv4,
       publicIpv6: value.publicIpv6,
+      stopping: value.stopping,
+      evacuate: value.evacuate,
+      stopGraceMs: value.stopGraceMs,
     );
   }
 
@@ -79,6 +88,18 @@ class UpdateVoiceNodeRequest {
   /// Public IPv6 address, or an empty string for none
   @JsonKey(includeIfNull: false, name: 'public_ipv6')
   final String? publicIpv6;
+
+  /// Sent once by a server that is about to exit. Placement treats it as draining and down until it sends draining false again
+  @JsonKey(includeIfNull: false)
+  final bool? stopping;
+
+  /// Sent with stopping by a server that asks the API to move its calls to other servers before it exits. Only sent when the features list evacuate
+  @JsonKey(includeIfNull: false)
+  final bool? evacuate;
+
+  /// Time left before the server is killed, sent with evacuate
+  @JsonKey(includeIfNull: false, name: 'stop_grace_ms')
+  final int? stopGraceMs;
   @JsonKey(includeFromJson: false, includeToJson: false)
   final JsonNullable<num> latitude;
   @JsonKey(includeIfNull: false, name: 'latitude')

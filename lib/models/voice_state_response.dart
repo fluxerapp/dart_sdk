@@ -32,6 +32,7 @@ class VoiceStateResponse {
     this.version,
     this.p2p,
     this.e2eeCapable,
+    this.fluxerVoice,
   });
 
   factory VoiceStateResponse.fromJson(Map<String, Object?> json) =>
@@ -112,6 +113,10 @@ class VoiceStateResponse {
   /// Whether the client that produced this voice state advertised E2EE support in IDENTIFY. A channel is end-to-end encrypted iff every connected voice state in it has e2ee_capable=true.
   @JsonKey(includeIfNull: false, name: 'e2ee_capable')
   final bool? e2eeCapable;
+
+  /// Whether this connection runs on Fluxer's new voice system. The key appears only on voice states in rooms that run on it.
+  @JsonKey(includeIfNull: false, name: 'fluxer_voice')
+  final bool? fluxerVoice;
 
   Map<String, Object?> toJson() => _$VoiceStateResponseToJson(this);
 }

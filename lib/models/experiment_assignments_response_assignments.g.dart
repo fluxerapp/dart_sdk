@@ -58,6 +58,14 @@ _$ExperimentAssignmentsResponseAssignmentsFromJson(
                 v as Map<String, dynamic>,
               ),
       ),
+      tokenSendWarning: $checkedConvert(
+        'token_send_warning',
+        (v) => v == null
+            ? null
+            : TokenSendWarningAssignmentResponse.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
       polls: $checkedConvert(
         'polls',
         (v) => v == null
@@ -70,6 +78,12 @@ _$ExperimentAssignmentsResponseAssignmentsFromJson(
             ? null
             : FavoritesAssignmentResponse.fromJson(v as Map<String, dynamic>),
       ),
+      fluxerVoice: $checkedConvert(
+        'fluxer_voice',
+        (v) => v == null
+            ? null
+            : FluxerVoiceAssignmentResponse.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -80,6 +94,8 @@ _$ExperimentAssignmentsResponseAssignmentsFromJson(
     'voiceP2p': 'voice_p2p',
     'guildVisits': 'guild_visits',
     'selfAssignableRoles': 'self_assignable_roles',
+    'tokenSendWarning': 'token_send_warning',
+    'fluxerVoice': 'fluxer_voice',
   },
 );
 
@@ -92,6 +108,8 @@ Map<String, dynamic> _$ExperimentAssignmentsResponseAssignmentsToJson(
   'voice_p2p': ?instance.voiceP2p,
   'guild_visits': ?instance.guildVisits,
   'self_assignable_roles': ?instance.selfAssignableRoles,
+  'token_send_warning': ?instance.tokenSendWarning,
   'polls': ?instance.polls,
   'favorites': ?instance.favorites,
+  'fluxer_voice': ?instance.fluxerVoice,
 };

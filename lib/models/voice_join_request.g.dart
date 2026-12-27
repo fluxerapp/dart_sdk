@@ -25,6 +25,12 @@ VoiceJoinRequest _$VoiceJoinRequestFromJson(Map<String, dynamic> json) =>
           ),
           publicIpv4: $checkedConvert('public_ipv4', (v) => v as String?),
           publicIpv6: $checkedConvert('public_ipv6', (v) => v as String?),
+          backend: $checkedConvert(
+            'backend',
+            (v) => v == null
+                ? null
+                : VoiceJoinRequestBackendBackend.fromJson(v as String),
+          ),
         );
         return val;
       },
@@ -51,4 +57,5 @@ Map<String, dynamic> _$VoiceJoinRequestToJson(VoiceJoinRequest instance) =>
       'soft_connection_limit': ?instance.softConnectionLimit,
       'public_ipv4': ?instance.publicIpv4,
       'public_ipv6': ?instance.publicIpv6,
+      'backend': ?instance.backend,
     };

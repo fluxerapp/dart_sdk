@@ -7,6 +7,7 @@ abstract final class GatewayIdentifyFlagBits {
   static const int guildVisits = 1 << 3;
   static const int stageChannels = 1 << 4;
   static const int favorites = 1 << 5;
+  static const int stageVoiceStates = 1 << 6;
 }
 
 abstract final class GatewayErrorCodes {
@@ -19,6 +20,7 @@ abstract final class GatewayErrorCodes {
       'VOICE_CONNECTION_LIMIT_REACHED';
   static const String voiceConnectionNotFound = 'VOICE_CONNECTION_NOT_FOUND';
   static const String voiceE2eeRequired = 'VOICE_E2EE_REQUIRED';
+  static const String voiceEngineUnavailable = 'VOICE_ENGINE_UNAVAILABLE';
   static const String voiceGuildIdMissing = 'VOICE_GUILD_ID_MISSING';
   static const String voiceGuildNotFound = 'VOICE_GUILD_NOT_FOUND';
   static const String voiceInvalidChannelId = 'VOICE_INVALID_CHANNEL_ID';
@@ -29,6 +31,7 @@ abstract final class GatewayErrorCodes {
   static const String voiceMemberNotFound = 'VOICE_MEMBER_NOT_FOUND';
   static const String voiceMemberTimedOut = 'VOICE_MEMBER_TIMED_OUT';
   static const String voiceMissingConnectionId = 'VOICE_MISSING_CONNECTION_ID';
+  static const String voiceNotConfigured = 'VOICE_NOT_CONFIGURED';
   static const String voiceP2pConsentRequired = 'VOICE_P2P_CONSENT_REQUIRED';
   static const String voiceP2pUnavailable = 'VOICE_P2P_UNAVAILABLE';
   static const String voicePermissionDenied = 'VOICE_PERMISSION_DENIED';
@@ -36,6 +39,7 @@ abstract final class GatewayErrorCodes {
   static const String voiceUnclaimedAccount = 'VOICE_UNCLAIMED_ACCOUNT';
   static const String voiceAccountVerificationRequired =
       'VOICE_ACCOUNT_VERIFICATION_REQUIRED';
+  static const String voiceAgeRestricted = 'VOICE_AGE_RESTRICTED';
   static const String voiceUserMismatch = 'VOICE_USER_MISMATCH';
   static const String voiceUserNotInVoice = 'VOICE_USER_NOT_IN_VOICE';
   static const String stageClientUnsupported = 'STAGE_CLIENT_UNSUPPORTED';
@@ -51,6 +55,7 @@ abstract final class GatewayErrorCodes {
     voiceConnectionLimitReached,
     voiceConnectionNotFound,
     voiceE2eeRequired,
+    voiceEngineUnavailable,
     voiceGuildIdMissing,
     voiceGuildNotFound,
     voiceInvalidChannelId,
@@ -61,12 +66,14 @@ abstract final class GatewayErrorCodes {
     voiceMemberNotFound,
     voiceMemberTimedOut,
     voiceMissingConnectionId,
+    voiceNotConfigured,
     voiceP2pConsentRequired,
     voiceP2pUnavailable,
     voicePermissionDenied,
     voiceTokenFailed,
     voiceUnclaimedAccount,
     voiceAccountVerificationRequired,
+    voiceAgeRestricted,
     voiceUserMismatch,
     voiceUserNotInVoice,
     stageClientUnsupported,

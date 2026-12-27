@@ -8,7 +8,6 @@ import 'snowflake_string_type.dart';
 import 'favorite_kind.dart';
 import 'gif_media_format.dart';
 import 'favorite_item_response_source.dart';
-import 'favorite_item_response_send_as_send_as.dart';
 import 'favorite_item_status.dart';
 import 'non_negative_safe_integer_type.dart';
 import 'saved_message_item_response_snapshot_snapshot.dart';
@@ -72,15 +71,16 @@ class AnyFavoriteItemResponseFavoriteItemResponse {
   final Map<String, GifMediaFormat>? media;
   @JsonKey(defaultValue: _$missingFavoriteItemResponseSource)
   final FavoriteItemResponseSource source;
-  @JsonKey(
-    name: 'send_as',
-    defaultValue: FavoriteItemResponseSendAsSendAs.$unknown,
-  )
-  final FavoriteItemResponseSendAsSendAs sendAs;
+  @JsonKey(name: 'send_as', defaultValue: '')
+  final String sendAs;
   @JsonKey(defaultValue: FavoriteItemStatus.$unknown)
   final FavoriteItemStatus status;
   @JsonKey(defaultValue: false)
   final bool stored;
+  @JsonKey(includeIfNull: true, name: 'kept_until')
+  final DateTime? keptUntil;
+  @JsonKey(name: 'copy_expired', defaultValue: false)
+  final bool copyExpired;
   @JsonKey(defaultValue: 0)
   final NonNegativeSafeIntegerType size;
   @JsonKey(name: 'favorited_at', defaultValue: _$missingDateTime)
@@ -109,6 +109,8 @@ class AnyFavoriteItemResponseFavoriteItemResponse {
     required this.sendAs,
     required this.status,
     required this.stored,
+    required this.keptUntil,
+    required this.copyExpired,
     required this.size,
     required this.favoritedAt,
     required this.lastUsedAt,
