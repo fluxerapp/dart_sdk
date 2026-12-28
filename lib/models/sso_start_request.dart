@@ -13,18 +13,28 @@ class SsoStartRequest {
   SsoStartRequest({
     JsonNullable<String> redirectTo = const JsonNullable<String>.undefined(),
     JsonNullable<String> redirectUri = const JsonNullable<String>.undefined(),
+    JsonNullable<String> registrationUrlCode =
+        const JsonNullable<String>.undefined(),
   }) : redirectTo = redirectTo,
        redirectToValue = redirectTo.value,
        _redirectToPresent = redirectTo.isPresent,
        redirectUri = redirectUri,
        redirectUriValue = redirectUri.value,
-       _redirectUriPresent = redirectUri.isPresent;
+       _redirectUriPresent = redirectUri.isPresent,
+       registrationUrlCode = registrationUrlCode,
+       registrationUrlCodeValue = registrationUrlCode.value,
+       _registrationUrlCodePresent = registrationUrlCode.isPresent;
 
-  const SsoStartRequest._({this.redirectToValue, this.redirectUriValue})
-    : redirectTo = const JsonNullable<String>.undefined(),
-      _redirectToPresent = false,
-      redirectUri = const JsonNullable<String>.undefined(),
-      _redirectUriPresent = false;
+  const SsoStartRequest._({
+    this.redirectToValue,
+    this.redirectUriValue,
+    this.registrationUrlCodeValue,
+  }) : redirectTo = const JsonNullable<String>.undefined(),
+       _redirectToPresent = false,
+       redirectUri = const JsonNullable<String>.undefined(),
+       _redirectUriPresent = false,
+       registrationUrlCode = const JsonNullable<String>.undefined(),
+       _registrationUrlCodePresent = false;
   factory SsoStartRequest.patch(Map<String, Object?> json) =>
       SsoStartRequest.fromJson(json);
 
@@ -36,6 +46,9 @@ class SsoStartRequest {
           : const JsonNullable<String>.undefined(),
       redirectUri: json.containsKey('redirect_uri')
           ? JsonNullable<String>.of(value.redirectUriValue)
+          : const JsonNullable<String>.undefined(),
+      registrationUrlCode: json.containsKey('registration_url_code')
+          ? JsonNullable<String>.of(value.registrationUrlCodeValue)
           : const JsonNullable<String>.undefined(),
     );
   }
@@ -50,6 +63,11 @@ class SsoStartRequest {
   @JsonKey(includeIfNull: false, name: 'redirect_uri')
   final String? redirectUriValue;
   final bool _redirectUriPresent;
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final JsonNullable<String> registrationUrlCode;
+  @JsonKey(includeIfNull: false, name: 'registration_url_code')
+  final String? registrationUrlCodeValue;
+  final bool _registrationUrlCodePresent;
 
   Map<String, Object?> toJson() {
     final json = _$SsoStartRequestToJson(this);
@@ -58,6 +76,9 @@ class SsoStartRequest {
     }
     if (_redirectUriPresent) {
       json.putIfAbsent('redirect_uri', () => redirectUriValue);
+    }
+    if (_registrationUrlCodePresent) {
+      json.putIfAbsent('registration_url_code', () => registrationUrlCodeValue);
     }
     return json;
   }

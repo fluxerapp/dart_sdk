@@ -17,12 +17,17 @@ SsoStartRequest _$SsoStartRequestFromJson(Map<String, dynamic> json) =>
             'redirect_uri',
             (v) => v as String?,
           ),
+          registrationUrlCodeValue: $checkedConvert(
+            'registration_url_code',
+            (v) => v as String?,
+          ),
         );
         return val;
       },
       fieldKeyMap: const {
         'redirectToValue': 'redirect_to',
         'redirectUriValue': 'redirect_uri',
+        'registrationUrlCodeValue': 'registration_url_code',
       },
     );
 
@@ -30,4 +35,5 @@ Map<String, dynamic> _$SsoStartRequestToJson(SsoStartRequest instance) =>
     <String, dynamic>{
       'redirect_to': ?instance.redirectToValue,
       'redirect_uri': ?instance.redirectUriValue,
+      'registration_url_code': ?instance.registrationUrlCodeValue,
     };
