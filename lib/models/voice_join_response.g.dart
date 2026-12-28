@@ -29,6 +29,12 @@ VoiceJoinResponse _$VoiceJoinResponseFromJson(Map<String, dynamic> json) =>
                 [],
           ),
           eventsUrl: $checkedConvert('events_url', (v) => v as String?),
+          directTurn: $checkedConvert(
+            'direct_turn',
+            (v) => v == null
+                ? null
+                : VoiceDirectTurn.fromJson(v as Map<String, dynamic>),
+          ),
         );
         return val;
       },
@@ -39,6 +45,7 @@ VoiceJoinResponse _$VoiceJoinResponseFromJson(Map<String, dynamic> json) =>
         'nodeUrl': 'node_url',
         'turnServers': 'turn_servers',
         'eventsUrl': 'events_url',
+        'directTurn': 'direct_turn',
       },
     );
 
@@ -51,4 +58,5 @@ Map<String, dynamic> _$VoiceJoinResponseToJson(VoiceJoinResponse instance) =>
       'events_url': ?instance.eventsUrl,
       'node_url': instance.nodeUrl,
       'turn_servers': instance.turnServers,
+      'direct_turn': ?instance.directTurn,
     };

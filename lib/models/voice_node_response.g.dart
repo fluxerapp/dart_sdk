@@ -47,6 +47,12 @@ VoiceNodeResponse _$VoiceNodeResponseFromJson(Map<String, dynamic> json) =>
                 ? _$missingVoiceServerHealthResponse()
                 : VoiceServerHealthResponse.fromJson(v as Map<String, dynamic>),
           ),
+          directTurn: $checkedConvert(
+            'direct_turn',
+            (v) => v == null
+                ? null
+                : VoiceDirectTurn.fromJson(v as Map<String, dynamic>),
+          ),
         );
         return val;
       },
@@ -58,6 +64,7 @@ VoiceNodeResponse _$VoiceNodeResponseFromJson(Map<String, dynamic> json) =>
         'publicIpv4': 'public_ipv4',
         'publicIpv6': 'public_ipv6',
         'turnServers': 'turn_servers',
+        'directTurn': 'direct_turn',
       },
     );
 
@@ -74,6 +81,7 @@ Map<String, dynamic> _$VoiceNodeResponseToJson(VoiceNodeResponse instance) =>
       'public_ipv4': instance.publicIpv4,
       'public_ipv6': instance.publicIpv6,
       'turn_servers': instance.turnServers,
+      'direct_turn': ?instance.directTurn,
       'features': instance.features,
       'health': instance.health,
     };

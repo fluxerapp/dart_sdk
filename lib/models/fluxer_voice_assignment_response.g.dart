@@ -11,10 +11,14 @@ FluxerVoiceAssignmentResponse _$FluxerVoiceAssignmentResponseFromJson(
 ) => $checkedCreate('FluxerVoiceAssignmentResponse', json, ($checkedConvert) {
   final val = FluxerVoiceAssignmentResponse(
     enabled: $checkedConvert('enabled', (v) => v as bool? ?? false),
+    soundboard: $checkedConvert('soundboard', (v) => v as bool? ?? false),
   );
   return val;
 });
 
 Map<String, dynamic> _$FluxerVoiceAssignmentResponseToJson(
   FluxerVoiceAssignmentResponse instance,
-) => <String, dynamic>{'enabled': instance.enabled};
+) => <String, dynamic>{
+  'enabled': instance.enabled,
+  'soundboard': instance.soundboard,
+};

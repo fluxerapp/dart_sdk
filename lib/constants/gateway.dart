@@ -33,6 +33,7 @@ abstract final class GatewayErrorCodes {
   static const String voiceMissingConnectionId = 'VOICE_MISSING_CONNECTION_ID';
   static const String voiceNotConfigured = 'VOICE_NOT_CONFIGURED';
   static const String voiceP2pConsentRequired = 'VOICE_P2P_CONSENT_REQUIRED';
+  static const String voiceP2pNativeRequired = 'VOICE_P2P_NATIVE_REQUIRED';
   static const String voiceP2pUnavailable = 'VOICE_P2P_UNAVAILABLE';
   static const String voicePermissionDenied = 'VOICE_PERMISSION_DENIED';
   static const String voiceTokenFailed = 'VOICE_TOKEN_FAILED';
@@ -68,6 +69,7 @@ abstract final class GatewayErrorCodes {
     voiceMissingConnectionId,
     voiceNotConfigured,
     voiceP2pConsentRequired,
+    voiceP2pNativeRequired,
     voiceP2pUnavailable,
     voicePermissionDenied,
     voiceTokenFailed,

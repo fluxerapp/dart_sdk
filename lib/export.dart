@@ -848,6 +848,7 @@ export 'models/user_status_type.dart';
 export 'models/voice_fluxer_voice_outcome_report_qoe.dart';
 export 'models/fluxer_voice_client_os_schema.dart';
 export 'models/voice_fluxer_voice_server_check_status.dart';
+export 'models/voice_direct_turn.dart';
 export 'models/voice_turn_server.dart';
 export 'models/voice_server_health_response.dart';
 export 'models/voice_public_ipv6_type.dart';

@@ -4,6 +4,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'voice_direct_turn.dart';
 import 'voice_join_preview_response_region.dart';
 import 'voice_turn_server.dart';
 
@@ -26,6 +27,7 @@ class VoiceJoinPreviewResponse {
     required this.expiresAt,
     required this.turnServers,
     this.eventsUrl,
+    this.directTurn,
   });
 
   factory VoiceJoinPreviewResponse.fromJson(Map<String, Object?> json) =>
@@ -84,6 +86,8 @@ class VoiceJoinPreviewResponse {
   /// TURN servers of the instance, for the LiveKit configuration of the voice server
   @JsonKey(name: 'turn_servers', defaultValue: <VoiceTurnServer>[])
   final List<VoiceTurnServer> turnServers;
+  @JsonKey(includeIfNull: false, name: 'direct_turn')
+  final VoiceDirectTurn? directTurn;
 
   Map<String, Object?> toJson() => _$VoiceJoinPreviewResponseToJson(this);
 }

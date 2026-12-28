@@ -1011,6 +1011,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'VoiceDavePublicKeyMatchRequest': VoiceDavePublicKeyMatchRequest.fromJson,
   'VoiceDavePublicKeyMatchResponse': VoiceDavePublicKeyMatchResponse.fromJson,
   'VoiceDavePublicKeyUploadRequest': VoiceDavePublicKeyUploadRequest.fromJson,
+  'VoiceDirectTurn': VoiceDirectTurn.fromJson,
   'VoiceFluxerVoiceOutcomeReportQoe': VoiceFluxerVoiceOutcomeReportQoe.fromJson,
   'VoiceFluxerVoiceOutcomeReportRequest':
       VoiceFluxerVoiceOutcomeReportRequest.fromJson,

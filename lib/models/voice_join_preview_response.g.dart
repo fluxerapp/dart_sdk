@@ -55,6 +55,12 @@ VoiceJoinPreviewResponse _$VoiceJoinPreviewResponseFromJson(
             [],
       ),
       eventsUrl: $checkedConvert('events_url', (v) => v as String?),
+      directTurn: $checkedConvert(
+        'direct_turn',
+        (v) => v == null
+            ? null
+            : VoiceDirectTurn.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -68,6 +74,7 @@ VoiceJoinPreviewResponse _$VoiceJoinPreviewResponseFromJson(
     'expiresAt': 'expires_at',
     'turnServers': 'turn_servers',
     'eventsUrl': 'events_url',
+    'directTurn': 'direct_turn',
   },
 );
 
@@ -88,4 +95,5 @@ Map<String, dynamic> _$VoiceJoinPreviewResponseToJson(
   'release': instance.release,
   'expires_at': instance.expiresAt,
   'turn_servers': instance.turnServers,
+  'direct_turn': ?instance.directTurn,
 };

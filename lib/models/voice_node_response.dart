@@ -4,6 +4,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'voice_direct_turn.dart';
 import 'voice_server_health_response.dart';
 import 'voice_turn_server.dart';
 
@@ -25,6 +26,7 @@ class VoiceNodeResponse {
     required this.turnServers,
     required this.features,
     required this.health,
+    this.directTurn,
   });
 
   factory VoiceNodeResponse.fromJson(Map<String, Object?> json) =>
@@ -73,6 +75,8 @@ class VoiceNodeResponse {
   /// TURN servers of the instance, for the LiveKit configuration of the voice server
   @JsonKey(name: 'turn_servers', defaultValue: <VoiceTurnServer>[])
   final List<VoiceTurnServer> turnServers;
+  @JsonKey(includeIfNull: false, name: 'direct_turn')
+  final VoiceDirectTurn? directTurn;
 
   /// What this API supports for voice servers. server_addresses means it accepts public_ipv4 and public_ipv6 in updates, stopping means it accepts stopping in updates, evacuate means it moves calls off a stopping server that requests it, migrate means participant events may have topology and owner epochs, operator_state means the operator state of the server is stored on the API
   @JsonKey(defaultValue: <String>[])
