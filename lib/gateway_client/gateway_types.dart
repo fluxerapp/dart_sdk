@@ -5,6 +5,7 @@ import 'package:fluxer_dart/models/guild_member_response.dart';
 import 'package:fluxer_dart/models/guild_response.dart';
 import 'package:fluxer_dart/models/guild_role_response.dart';
 import 'package:fluxer_dart/models/guild_sticker_response.dart';
+import 'package:fluxer_dart/models/soundboard_sound_response.dart';
 
 class VoiceState {
   const VoiceState({
@@ -478,6 +479,8 @@ class GuildCreateData {
     this.degraded,
     this.stageInstances,
     this.stageCounts,
+    this.soundboard,
+    this.soundboardSounds = const [],
   });
 
   factory GuildCreateData.fromJson(Map<String, dynamic> json) {
@@ -535,6 +538,8 @@ class GuildCreateData {
               (e) => GatewayStageCounts.fromJson(e as Map<String, dynamic>),
             )
           : null,
+      soundboard: json['soundboard'] as bool?,
+      soundboardSounds: parseSoundboardSounds(json['soundboard_sounds']),
     );
   }
 
@@ -555,6 +560,17 @@ class GuildCreateData {
   final bool? degraded;
   final List<GatewayStageInstance>? stageInstances;
   final List<GatewayStageCounts>? stageCounts;
+  final bool? soundboard;
+  final List<SoundboardSoundResponse> soundboardSounds;
+
+  static List<SoundboardSoundResponse> parseSoundboardSounds(Object? raw) =>
+      _parseListSafe(
+        raw,
+        (e) => SoundboardSoundResponse.fromJson(<String, Object?>{
+          'available': true,
+          ...e as Map<String, Object?>,
+        }),
+      );
 
   bool get shouldTreatAsUnavailable => unavailable || !hasCompletePayload;
 

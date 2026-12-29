@@ -12,6 +12,7 @@ import 'package:fluxer_dart/models/message_response_schema.dart';
 import 'package:fluxer_dart/models/operator_pass_passes_response.dart';
 import 'package:fluxer_dart/models/relationship_response.dart';
 import 'package:fluxer_dart/models/saved_message_item_response.dart';
+import 'package:fluxer_dart/models/soundboard_sound_response.dart';
 import 'package:fluxer_dart/models/thread_member_response.dart';
 import 'package:fluxer_dart/models/user_partial_response.dart';
 import 'package:fluxer_dart/models/user_private_response.dart';
@@ -943,6 +944,70 @@ class EntranceSoundPlayEvent extends GatewayEvent {
   final int durationMs;
   final String contentType;
   final String? guildId;
+}
+
+class GuildSoundboardSoundUpsertEvent extends GatewayEvent {
+  const GuildSoundboardSoundUpsertEvent({
+    required this.guildId,
+    required this.sounds,
+    this.enablesSoundboard = false,
+  });
+
+  final String guildId;
+  final List<SoundboardSoundResponse> sounds;
+  final bool enablesSoundboard;
+}
+
+class GuildSoundboardSoundDeleteEvent extends GatewayEvent {
+  const GuildSoundboardSoundDeleteEvent({
+    required this.guildId,
+    required this.soundId,
+  });
+
+  final String guildId;
+  final String soundId;
+}
+
+class SoundboardSoundsEvent extends GatewayEvent {
+  const SoundboardSoundsEvent({required this.guildId, required this.sounds});
+
+  final String guildId;
+  final List<SoundboardSoundResponse> sounds;
+}
+
+class VoiceChannelEffectEmoji {
+  const VoiceChannelEffectEmoji({this.id, this.name, this.animated = false});
+
+  factory VoiceChannelEffectEmoji.fromJson(Map<String, dynamic> json) =>
+      VoiceChannelEffectEmoji(
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        animated: json['animated'] as bool? ?? false,
+      );
+
+  final String? id;
+  final String? name;
+  final bool animated;
+}
+
+class VoiceChannelEffectSendEvent extends GatewayEvent {
+  const VoiceChannelEffectSendEvent({
+    required this.channelId,
+    required this.userId,
+    this.guildId,
+    this.soundId,
+    this.soundVolume = 1,
+    this.emoji,
+    this.animationType,
+  });
+
+  final String channelId;
+  final String userId;
+  final String? guildId;
+  final String? soundId;
+  final double soundVolume;
+  final VoiceChannelEffectEmoji? emoji;
+  final int? animationType;
 }
 
 class GuildCountEntry {

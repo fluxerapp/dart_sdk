@@ -492,6 +492,41 @@ class EventParser {
           contentType: data['content_type'] as String,
           guildId: data['guild_id'] as String?,
         ),
+        'GUILD_SOUNDBOARD_SOUND_CREATE' ||
+        'GUILD_SOUNDBOARD_SOUND_UPDATE' => GuildSoundboardSoundUpsertEvent(
+          guildId: data['guild_id'] as String,
+          sounds: GuildCreateData.parseSoundboardSounds([data]),
+        ),
+        'GUILD_SOUNDBOARD_SOUNDS_UPDATE' => GuildSoundboardSoundUpsertEvent(
+          guildId: data['guild_id'] as String,
+          sounds: GuildCreateData.parseSoundboardSounds(
+            data['soundboard_sounds'],
+          ),
+          enablesSoundboard: true,
+        ),
+        'GUILD_SOUNDBOARD_SOUND_DELETE' => GuildSoundboardSoundDeleteEvent(
+          guildId: data['guild_id'] as String,
+          soundId: data['sound_id'] as String,
+        ),
+        'SOUNDBOARD_SOUNDS' => SoundboardSoundsEvent(
+          guildId: data['guild_id'] as String,
+          sounds: GuildCreateData.parseSoundboardSounds(
+            data['soundboard_sounds'],
+          ),
+        ),
+        'VOICE_CHANNEL_EFFECT_SEND' => VoiceChannelEffectSendEvent(
+          channelId: data['channel_id'] as String,
+          userId: data['user_id'] as String,
+          guildId: data['guild_id'] as String?,
+          soundId: data['sound_id']?.toString(),
+          soundVolume: (data['sound_volume'] as num?)?.toDouble() ?? 1,
+          emoji: switch (data['emoji']) {
+            final Map<String, dynamic> emoji =>
+              VoiceChannelEffectEmoji.fromJson(emoji),
+            _ => null,
+          },
+          animationType: (data['animation_type'] as num?)?.toInt(),
+        ),
         'GUILD_HEALTH_UPDATE' => GuildHealthUpdateEvent(
           guildId: data['guild_id'] as String,
           degraded: data['degraded'] as bool? ?? false,
