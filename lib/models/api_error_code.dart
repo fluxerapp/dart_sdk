@@ -19,6 +19,8 @@ enum ApiErrorCode {
   blueskyOauthAuthorizationFailed('BLUESKY_OAUTH_AUTHORIZATION_FAILED'),
   @JsonValue('BLUESKY_OAUTH_NOT_ENABLED')
   blueskyOauthNotEnabled('BLUESKY_OAUTH_NOT_ENABLED'),
+  @JsonValue('ACCOUNT_DELETION_UNAVAILABLE')
+  accountDeletionUnavailable('ACCOUNT_DELETION_UNAVAILABLE'),
   @JsonValue('ACCOUNT_LIMITED')
   accountLimited('ACCOUNT_LIMITED'),
   @JsonValue('ACCOUNT_IDENTITY_LOCKED')
