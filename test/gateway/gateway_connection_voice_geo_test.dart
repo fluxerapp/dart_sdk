@@ -112,7 +112,7 @@ void main() {
     expect(capable['fluxer_voice'], isTrue);
   });
 
-  test('a P2P join never asks for the Fluxer voice server', () async {
+  test('a P2P join offers the Fluxer voice server too', () async {
     final Map<String, dynamic> data = await _sendVoiceStateAfterReady(
       <String, Object?>{'session_id': 'session'},
       supportsFluxerVoice: true,
@@ -123,9 +123,12 @@ void main() {
         selfVideo: false,
         selfStream: false,
         p2p: true,
+        p2pSequence: 7,
       ),
     );
-    expect(data.containsKey('fluxer_voice'), isFalse);
+    expect(data['fluxer_voice'], isTrue);
+    expect(data['p2p'], isTrue);
+    expect(data['p2p_seq'], 7);
   });
 
   test('an update during a call never asks for a new voice server', () async {

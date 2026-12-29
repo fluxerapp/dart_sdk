@@ -634,10 +634,7 @@ class GatewayConnection {
       data.putIfAbsent('longitude', () => longitude);
     }
     final bool joins = update.connectionId == null || update.p2p == false;
-    if (supportsFluxerVoice &&
-        joins &&
-        update.channelId != null &&
-        update.p2p != true) {
+    if (supportsFluxerVoice && joins && update.channelId != null) {
       data['fluxer_voice'] = true;
     }
     _send({'op': GatewayOpcodes.voiceStateUpdate, 'd': data});
