@@ -179,6 +179,7 @@ class GatewayVoiceStateUpdate {
     this.longitude,
     this.p2p,
     this.p2pSequence,
+    this.renewsGrant = false,
   });
 
   final String? guildId;
@@ -196,6 +197,7 @@ class GatewayVoiceStateUpdate {
   final String? longitude;
   final bool? p2p;
   final int? p2pSequence;
+  final bool renewsGrant;
 
   Map<String, Object?> toJson() {
     final map = <String, Object?>{

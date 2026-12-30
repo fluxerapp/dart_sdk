@@ -650,7 +650,10 @@ class GatewayConnection {
     if (_readyLongitude case final String longitude) {
       data.putIfAbsent('longitude', () => longitude);
     }
-    final bool joins = update.connectionId == null || update.p2p == false;
+    final bool joins =
+        update.connectionId == null ||
+        update.p2p == false ||
+        update.renewsGrant;
     if (supportsFluxerVoice && joins && update.channelId != null) {
       data['fluxer_voice'] = true;
     }

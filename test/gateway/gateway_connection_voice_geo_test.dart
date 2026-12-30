@@ -147,6 +147,24 @@ void main() {
     expect(data.containsKey('fluxer_voice'), isFalse);
   });
 
+  test('a connection can ask for a new grant without leaving', () async {
+    final Map<String, dynamic> data = await _sendVoiceStateAfterReady(
+      <String, Object?>{'session_id': 'session'},
+      supportsFluxerVoice: true,
+      update: const GatewayVoiceStateUpdate(
+        channelId: 'channel-1',
+        selfMute: true,
+        selfDeaf: false,
+        selfVideo: true,
+        selfStream: false,
+        connectionId: 'connection-1',
+        renewsGrant: true,
+      ),
+    );
+    expect(data['fluxer_voice'], isTrue);
+    expect(data['connection_id'], 'connection-1');
+  });
+
   test('voice state updates send the READY coordinates', () async {
     final Map<String, dynamic> payload =
         await _sendVoiceStateAfterReady(<String, Object?>{
