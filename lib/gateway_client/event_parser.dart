@@ -832,6 +832,7 @@ class EventParser {
       favoriteMemes: favoriteMemes,
       users: users,
       authSessionIdHash: data['auth_session_id_hash'] as String?,
+      staticClientSessionId: data['static_client_session_id'] as String?,
       rtcRegions: rtcRegions,
       webauthnCredentials: webauthnCredentials,
       latitude: switch (data['latitude']) {

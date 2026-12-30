@@ -42,6 +42,7 @@ class ReadyEvent extends GatewayEvent {
     this.favoriteMemes,
     this.users,
     this.authSessionIdHash,
+    this.staticClientSessionId,
     this.rtcRegions,
     this.webauthnCredentials,
     this.latitude,
@@ -69,6 +70,7 @@ class ReadyEvent extends GatewayEvent {
   final List<Map<String, dynamic>>? favoriteMemes;
   final List<Map<String, dynamic>>? users;
   final String? authSessionIdHash;
+  final String? staticClientSessionId;
   final List<Map<String, dynamic>>? rtcRegions;
   final List<WebAuthnCredentialResponse>? webauthnCredentials;
   final String? latitude;
@@ -95,6 +97,7 @@ class ReadyEvent extends GatewayEvent {
     favoriteMemes: favoriteMemes,
     users: users,
     authSessionIdHash: authSessionIdHash,
+    staticClientSessionId: staticClientSessionId,
     rtcRegions: rtcRegions,
     webauthnCredentials: webauthnCredentials,
     latitude: latitude,

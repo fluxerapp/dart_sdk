@@ -28,6 +28,7 @@ class VoiceState {
     this.fluxerVoice = false,
     this.version,
     this.member,
+    this.viewerStreamKeys = const <String>[],
   });
 
   final String userId;
@@ -49,6 +50,7 @@ class VoiceState {
   final bool fluxerVoice;
   final int? version;
   final GuildMemberResponse? member;
+  final List<String> viewerStreamKeys;
 
   @override
   bool operator ==(Object other) =>
@@ -72,7 +74,8 @@ class VoiceState {
           e2eeCapable == other.e2eeCapable &&
           p2p == other.p2p &&
           fluxerVoice == other.fluxerVoice &&
-          version == other.version;
+          version == other.version &&
+          _sameKeys(viewerStreamKeys, other.viewerStreamKeys);
   @override
   int get hashCode => Object.hash(
     userId,
@@ -93,6 +96,7 @@ class VoiceState {
     p2p,
     fluxerVoice,
     version,
+    Object.hashAll(viewerStreamKeys),
   );
 
   factory VoiceState.fromJson(Map<String, dynamic> json) {
@@ -116,6 +120,7 @@ class VoiceState {
       fluxerVoice: json['fluxer_voice'] == true,
       version: (json['version'] as num?)?.toInt(),
       member: _voiceStateMember(json['member']),
+      viewerStreamKeys: _viewerStreamKeys(json['viewer_stream_keys']),
     );
   }
 }
@@ -148,7 +153,24 @@ extension VoiceStateCopy on VoiceState {
         fluxerVoice: fluxerVoice,
         version: version,
         member: member,
+        viewerStreamKeys: viewerStreamKeys,
       );
+}
+
+List<String> _viewerStreamKeys(Object? keys) => keys is List
+    ? List<String>.unmodifiable(keys.whereType<String>())
+    : const <String>[];
+
+bool _sameKeys(List<String> a, List<String> b) {
+  if (a.length != b.length) {
+    return false;
+  }
+  for (int index = 0; index < a.length; index++) {
+    if (a[index] != b[index]) {
+      return false;
+    }
+  }
+  return true;
 }
 
 GuildMemberResponse? _voiceStateMember(Object? member) {

@@ -1589,6 +1589,22 @@ void main() {
       expect(e.state.suppress, false);
     });
 
+    test('VOICE_STATE_UPDATE carries the streams the member watches', () {
+      VoiceState parse(Object? keys) =>
+          (parser.parse('VOICE_STATE_UPDATE', <String, Object?>{
+                    'user_id': '100',
+                    'channel_id': 'ch1',
+                    'viewer_stream_keys': keys,
+                  })
+                  as VoiceStateUpdateEvent)
+              .state;
+      final VoiceState watching = parse(<String>['g1:ch1:conn']);
+      expect(watching.viewerStreamKeys, <String>['g1:ch1:conn']);
+      expect(watching, parse(<String>['g1:ch1:conn']));
+      expect(watching, isNot(parse(<String>[])));
+      expect(parse(null).viewerStreamKeys, isEmpty);
+    });
+
     test('VOICE_STATE_UPDATE carries the embedded member', () {
       final data = <String, Object?>{
         'user_id': '100',
@@ -2427,6 +2443,14 @@ void main() {
       final event = parser.parse('READY', data) as ReadyEvent;
 
       expect(event.authSessionIdHash, 'abc123hash');
+    });
+
+    test('static_client_session_id: String parsed correctly', () {
+      final data = minimalReadyPayload({'static_client_session_id': 'device'});
+      final event = parser.parse('READY', data) as ReadyEvent;
+
+      expect(event.staticClientSessionId, 'device');
+      expect(event.withPrepared(null).staticClientSessionId, 'device');
     });
 
     test('read_states: List<GatewayReadState> with field access', () {
